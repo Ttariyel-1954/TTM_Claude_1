@@ -1,0 +1,2012 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTM_TAM_Claude · 40 Sual: Analitika və Azərbaycan Qanunvericilik Hesabatları</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..700&family=Newsreader:opsz,wght@6..72,300..700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<style>
+:root {
+  --bg: #FAF6EF; --bg-alt: #F2EBDD; --bg-card: #FFFFFF;
+  --ink: #1F2330; --ink-soft: #4A5060; --ink-faint: #8A8E9C;
+  --rule: #D9CFB9; --accent: #355789; --accent2: #C04A22;
+  --legal: #6B2C5F; --legal-bg: #F2DCED;
+  --code-bg: #1E2128; --code-ink: #E8E5DC;
+  --tip: #1F6E5A; --tip-bg: #DCEEE6;
+  --warn: #B0651F; --warn-bg: #F6E6D2;
+  --note: #355789; --note-bg: #DCE6F2;
+  --success: #2D7A3F; --danger: #9B2C3D;
+  --shadow: 0 1px 0 rgba(31,35,48,0.04), 0 4px 12px rgba(31,35,48,0.06);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; }
+body { background: var(--bg); color: var(--ink); font-family: 'Newsreader', Georgia, serif;
+  font-size: 19px; line-height: 1.7; -webkit-font-smoothing: antialiased;
+  background-image: radial-gradient(circle at 90% 10%, rgba(53,87,137,0.05) 0%, transparent 40%),
+                    radial-gradient(circle at 10% 90%, rgba(192,74,34,0.04) 0%, transparent 40%);
+  background-attachment: fixed; }
+.cover { padding: 5rem 2rem 4rem; text-align: center; border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, transparent 0%, var(--bg-alt) 100%); position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; top:0; left:0; right:0; bottom:0;
+  background-image: repeating-linear-gradient(135deg, transparent, transparent 60px, rgba(53,87,137,0.03) 60px, rgba(53,87,137,0.03) 61px);
+  pointer-events: none; }
+.eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 1.4rem; position: relative; }
+.cover h1 { font-family: 'Fraunces', serif; font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 350;
+  font-style: italic; line-height: 1.05; letter-spacing: -0.02em; margin: 0 auto 1.5rem; max-width: 900px; position: relative; }
+.cover h1 em { color: var(--accent2); font-weight: 400; }
+.cover .lede { font-size: 1.25rem; color: var(--ink-soft); font-style: italic; max-width: 720px;
+  margin: 0 auto 2rem; line-height: 1.5; position: relative; }
+.cover .meta { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--ink-faint);
+  letter-spacing: 0.05em; position: relative; }
+.cover .meta strong { color: var(--ink); font-weight: 500; }
+.shell { display: grid; grid-template-columns: minmax(0, 1fr); max-width: 1400px; margin: 0 auto; }
+@media (min-width: 1024px) { .shell { grid-template-columns: 280px minmax(0, 1fr); gap: 3rem; padding: 0 2rem; } }
+.toc { display: none; position: sticky; top: 2rem; align-self: start; padding: 3rem 0; max-height: calc(100vh - 4rem); overflow-y: auto; }
+@media (min-width: 1024px) { .toc { display: block; } }
+.toc::-webkit-scrollbar { width: 4px; }
+.toc::-webkit-scrollbar-thumb { background: var(--rule); border-radius: 2px; }
+.toc h3 { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-faint);
+  margin-bottom: 1.2rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--rule); }
+.toc h4 { font-family: 'Fraunces', serif; font-size: 0.95rem; font-style: italic;
+  color: var(--accent2); margin: 1.2rem 0 0.6rem; font-weight: 500; }
+.toc h4.legal { color: var(--legal); }
+.toc ol { list-style: none; counter-reset: toc-counter; }
+.toc li { counter-increment: toc-counter; margin-bottom: 0.3rem; font-size: 0.85rem; line-height: 1.4; }
+.toc li::before { content: counter(toc-counter, decimal-leading-zero) " ";
+  font-family: 'JetBrains Mono', monospace; color: var(--ink-faint); font-size: 0.72rem; margin-right: 0.4rem; }
+.toc a { color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid transparent; transition: color 0.2s; }
+.toc a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
+main { padding: 3rem 1.5rem 6rem; max-width: 920px; }
+@media (min-width: 1024px) { main { padding: 3rem 0 6rem; } }
+section.intro { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 2rem 2.4rem; margin-bottom: 3rem; box-shadow: var(--shadow); }
+section.intro h2 { font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 400;
+  margin-bottom: 1rem; color: var(--ink); }
+section.intro p { margin-bottom: 1rem; color: var(--ink-soft); }
+section.intro p:last-child { margin-bottom: 0; }
+section.intro strong { color: var(--accent2); font-weight: 600; }
+.category-header { margin: 4rem 0 2rem; padding-bottom: 1rem; border-bottom: 2px solid var(--ink); }
+.category-header.legal { border-bottom-color: var(--legal); }
+.category-header .label { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; font-weight: 600;
+  letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent2); margin-bottom: 0.5rem; }
+.category-header.legal .label { color: var(--legal); }
+.category-header h2 { font-family: 'Fraunces', serif; font-size: 2.2rem; font-weight: 350; font-style: italic;
+  color: var(--ink); letter-spacing: -0.02em; }
+.category-header .count { font-family: 'JetBrains Mono', monospace; font-size: 0.82rem;
+  color: var(--ink-faint); margin-top: 0.5rem; }
+.subcategory { margin: 2rem 0 1.5rem; padding: 0.8rem 1.4rem; background: var(--legal-bg);
+  border-left: 4px solid var(--legal); border-radius: 0 6px 6px 0; }
+.subcategory h3 { font-family: 'Fraunces', serif; font-size: 1.3rem; font-style: italic;
+  color: var(--legal); font-weight: 500; }
+.subcategory p { font-size: 0.92rem; color: var(--ink-soft); margin-top: 0.3rem; }
+.question { margin-bottom: 3rem; scroll-margin-top: 2rem; }
+.question .q-header { display: flex; gap: 1.4rem; align-items: flex-start; margin-bottom: 1.2rem; }
+.question .q-num { flex-shrink: 0; width: 3rem; height: 3rem; border-radius: 50%;
+  background: var(--accent2); color: white; display: flex; align-items: center; justify-content: center;
+  font-family: 'Fraunces', serif; font-weight: 500; font-size: 1.1rem; box-shadow: var(--shadow); }
+.question.legal .q-num { background: var(--legal); }
+.question .q-title { flex: 1; font-family: 'Fraunces', serif; font-size: 1.5rem; font-weight: 450;
+  line-height: 1.3; color: var(--ink); padding-top: 0.4rem; }
+.q-body { background: var(--bg-card); border: 1px solid var(--rule); border-radius: 8px;
+  padding: 1.8rem 2rem; box-shadow: var(--shadow); }
+.q-section { margin-bottom: 1.6rem; }
+.q-section:last-child { margin-bottom: 0; }
+.q-section .label { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.6rem;
+  display: flex; align-items: center; gap: 0.5rem; }
+.q-section .label::before { content: ''; width: 1.6rem; height: 1px; background: var(--accent); }
+.q-section.legal-section .label { color: var(--legal); }
+.q-section.legal-section .label::before { background: var(--legal); }
+.q-section p { color: var(--ink-soft); line-height: 1.65; }
+.legal-ref { background: var(--legal-bg); border-left: 3px solid var(--legal);
+  padding: 0.8rem 1rem; margin: 0.5rem 0; border-radius: 0 6px 6px 0;
+  font-size: 0.92rem; line-height: 1.55; color: var(--ink); }
+.legal-ref strong { color: var(--legal); font-weight: 600; }
+.code-block { margin: 0.8rem 0; background: var(--code-bg); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow); }
+.code-block .head { display: flex; justify-content: space-between; align-items: center;
+  padding: 0.55rem 1rem; background: rgba(0,0,0,0.3); border-bottom: 1px solid rgba(255,255,255,0.06);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(255,255,255,0.5); }
+.code-block .lang { font-weight: 600; }
+.code-block .copy { background: transparent; border: 1px solid rgba(255,255,255,0.15);
+  color: rgba(255,255,255,0.7); padding: 0.25rem 0.7rem; border-radius: 4px;
+  font-family: inherit; font-size: 0.68rem; letter-spacing: 0.1em; cursor: pointer; transition: all 0.15s; }
+.code-block .copy:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.code-block .copy.copied { background: var(--success); color: #fff; border-color: var(--success); }
+.code-block pre { margin: 0 !important; padding: 1.1rem 1.3rem !important;
+  background: transparent !important; font-size: 0.84rem !important; line-height: 1.65 !important; overflow-x: auto; }
+.code-block code { background: transparent !important; border: none !important; padding: 0 !important; color: var(--code-ink) !important; }
+code.inline { font-family: 'JetBrains Mono', monospace; font-size: 0.86em; background: var(--bg-alt);
+  color: var(--accent2); padding: 0.12em 0.4em; border-radius: 3px; border: 1px solid var(--rule); font-weight: 500; }
+.callout { margin: 1rem 0; padding: 1rem 1.2rem; border-left: 3px solid; border-radius: 0 6px 6px 0;
+  font-size: 0.95rem; line-height: 1.6; }
+.callout.tip { background: var(--tip-bg); border-color: var(--tip); color: var(--tip); }
+.callout.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+.callout.note { background: var(--note-bg); border-color: var(--note); color: var(--note); }
+.callout strong { color: inherit; }
+.format-table { margin: 1rem 0; background: var(--bg-alt); padding: 1rem 1.2rem; border-radius: 6px; }
+.format-table h5 { font-family: 'Fraunces', serif; font-style: italic; color: var(--legal);
+  margin-bottom: 0.5rem; font-size: 1.05rem; }
+.format-table table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem; background: var(--bg-card); }
+.format-table th { background: var(--legal); color: white; padding: 0.5rem 0.7rem; text-align: left; font-weight: 600; }
+.format-table td { padding: 0.4rem 0.7rem; border-bottom: 1px solid var(--rule); }
+.q-meta { display: flex; gap: 1.5rem; margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--ink-faint); flex-wrap: wrap; }
+.q-meta span { display: inline-flex; align-items: center; gap: 0.4rem; }
+.q-meta strong { color: var(--ink-soft); font-weight: 600; }
+.difficulty-easy { color: var(--success) !important; }
+.difficulty-mid { color: var(--warn) !important; }
+.difficulty-hard { color: var(--danger) !important; }
+footer { background: var(--ink); color: var(--bg-alt); padding: 4rem 2rem; text-align: center; margin-top: 6rem; }
+footer .stats { display: flex; justify-content: center; gap: 3rem; margin-bottom: 2rem; flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace; }
+footer .stats div { text-align: center; }
+footer .stats .num { display: block; font-family: 'Fraunces', serif; font-size: 2.6rem; font-weight: 350; color: white; line-height: 1; }
+footer .stats .label { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: rgba(255,255,255,0.4); margin-top: 0.4rem; display: block; }
+footer .credits { font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+  color: rgba(255,255,255,0.4); letter-spacing: 0.08em; margin-top: 1rem; }
+@media print { .toc, .copy { display: none; } body { background: white; font-size: 11pt; } }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="eyebrow">TTM_TAM_Claude · Bütöv hesabat sənədi · 2026</div>
+  <h1>40 sual: <em>Bazə analitikası</em> və Azərbaycan qanunvericilik hesabatları</h1>
+  <p class="lede">Ümumi bazada işləyən analitik sorğular + Vergi Məcəlləsi, ƏM, DSMF və Statistika Komitəsi tələblərinə uyğun rəsmi hesabatlar üçün SQL sorğuları.</p>
+  <div class="meta">
+    <span>📊 <strong>20 analitik</strong> + <strong>20 hüquqi</strong></span>
+    <span>🗄️ <strong>TTM_TAM_Claude</strong> bazası</span>
+    <span>📅 <strong>Yan-Aprel 2026</strong> 4 ay</span>
+    <span>⚖️ <strong>Az qanunvericilik</strong></span>
+  </div>
+</header>
+
+<div class="shell">
+
+<aside class="toc">
+  <h3>Mündəricat</h3>
+  <h4>📊 A · Analitika</h4>
+  <ol>
+    <li><a href="#a1">Cəmi əmək haqqı (cari ay)</a></li>
+    <li><a href="#a2">Top 10 vəzifə üzrə orta maaş</a></li>
+    <li><a href="#a3">Top 20 ən yüksək maaşlı işçi</a></li>
+    <li><a href="#a4">Cins üzrə maaş fərqi</a></li>
+    <li><a href="#a5">Vergi və DSMF yükü</a></li>
+    <li><a href="#a6">Mükafat alanlar</a></li>
+    <li><a href="#a7">Bank kodu paylanması</a></li>
+    <li><a href="#a8">Aylıq trend (Yan-Apr)</a></li>
+    <li><a href="#a9">Maaş kateqoriyaları</a></li>
+    <li><a href="#a10">Brut/Net struktur</a></li>
+    <li><a href="#a11">Yaş qrupları və maaş</a></li>
+    <li><a href="#a12">Top 20 iş məkanı</a></li>
+    <li><a href="#a13">Müqavilə bitmələri</a></li>
+    <li><a href="#a14">İş təcrübəsi paylanması</a></li>
+    <li><a href="#a15">Yeni qoşulan işçilər</a></li>
+    <li><a href="#a16">Vəzifə paylanması</a></li>
+    <li><a href="#a17">Status kod paylanması</a></li>
+    <li><a href="#a18">İki yerdə işləyənlər</a></li>
+    <li><a href="#a19">Anomaliyalar</a></li>
+    <li><a href="#a20">İşçinin tam profili</a></li>
+  </ol>
+  <h4 class="legal">⚖️ B · Az qanunvericilik</h4>
+  <ol>
+    <li><a href="#b1">DSMF Forma 1 (aylıq)</a></li>
+    <li><a href="#b2">DSMF kişi/qadın bölgüsü</a></li>
+    <li><a href="#b3">DSMF fərdi məlumat</a></li>
+    <li><a href="#b4">Kvartal DSMF analizi</a></li>
+    <li><a href="#b5">Vergi Forma № 102</a></li>
+    <li><a href="#b6">Sıfır vergi alanlar</a></li>
+    <li><a href="#b7">14% yüksək gəlirlilər</a></li>
+    <li><a href="#b8">İllik gəlir bəyannaməsi</a></li>
+    <li><a href="#b9">ƏM 70 — 30 gün xəbərdarlıq</a></li>
+    <li><a href="#b10">ƏM 117 — məzuniyyət</a></li>
+    <li><a href="#b11">Xəstəlik müavinəti</a></li>
+    <li><a href="#b12">ƏM 117/126 — analıq</a></li>
+    <li><a href="#b13">İş vaxtı normaları</a></li>
+    <li><a href="#b14">ƏM 144 — son haqq-hesab</a></li>
+    <li><a href="#b15">DSK Forma 1-Ə</a></li>
+    <li><a href="#b16">DSK vəzifə tərkibi</a></li>
+    <li><a href="#b17">DSK Forma 1-T</a></li>
+    <li><a href="#b18">Q1 2026 kvartal hesabatı</a></li>
+    <li><a href="#b19">Aylıq büdcə icrası</a></li>
+    <li><a href="#b20">Yekun aylıq cəm</a></li>
+  </ol>
+</aside>
+
+<main>
+
+<section class="intro">
+  <h2>Bu sənəd haqqında</h2>
+  <p>Bu kolleksiya <strong>iki hissədən</strong> ibarətdir — biri sərbəst analitik, ikincisi rəsmi hüquqi hesabatlar üçündür.</p>
+  <p>📊 <strong>A hissəsi (1-20)</strong> — TTM_TAM_Claude bazasında olan Yan-Aprel 2026 məlumatları üzrə əsas analitik sorğular. Cins, yaş, vəzifə, maaş, tabel və anomaliya təhlilləri.</p>
+  <p>⚖️ <strong>B hissəsi (1-20)</strong> — <strong>Azərbaycan Respublikası qanunvericiliyinə</strong> uyğun rəsmi hesabatlar:</p>
+  <p>• <strong>DSMF (Dövlət Sosial Müdafiə Fondu)</strong> — sosial sığorta haqları<br>
+     • <strong>Vergi Məcəlləsi</strong> — DVS-yə təqdim olunan formalar<br>
+     • <strong>Əmək Məcəlləsi (ƏM)</strong> — işçi hüquqları və ödənişləri<br>
+     • <strong>Dövlət Statistika Komitəsi (DSK)</strong> — Forma 1-Ə, 1-T<br>
+     • <strong>Maliyyə Nazirliyi</strong> — kvartal və büdcə hesabatları</p>
+  <p><strong>Qeyd:</strong> Bəzi sorğular hal-hazırda mövcud schema-da olmayan sütunları (məhkəmə tutulması, kompensasiya və s.) istifadə edir. Bu sorğular <em>"sxem genişləndikcə işləyəcək"</em> qeyd edilib.</p>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<div class="category-header" id="cat-analytics">
+  <div class="label">A HİSSƏSİ · 20 sual</div>
+  <h2>📊 Bazə analitikası</h2>
+  <div class="count">Maaş, işçi, müqavilə, tabel və anomaliya təhlilləri</div>
+</div>
+
+<!-- ───────────────────── A1 ───────────────────── -->
+<div class="question" id="a1">
+  <div class="q-header">
+    <div class="q-num">A1</div>
+    <div class="q-title">Cəmi əmək haqqı və ödənişlər (cari ay)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da bütün işçilərə cəmi nə qədər brut əmək haqqı hesablanıb? Vergi və DSMF tutulduqdan sonra net olaraq nə qədər ödənilib?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>Bu sual <strong>maaş büdcəsi idarəetməsinin əsasıdır</strong>. Brut və net arasında fərq vergi yükünü göstərir.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    d.ay_adi                                    AS ay,
+    COUNT(*)                                    AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)          AS cemi_brut,
+    ROUND(SUM(eh.cemi_tutulmalar)::numeric, 2)  AS cemi_tutulma,
+    ROUND(SUM(eh.net_eh)::numeric, 2)           AS cemi_net,
+    ROUND((SUM(eh.cemi_tutulmalar) / NULLIF(SUM(eh.brut_eh), 0) * 100)::numeric, 2) AS yuk_faiz
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY d.ay_adi;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>🔗 <strong>Cədvəllər:</strong> emek_haqqi, donem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── A2 ───────────────────── -->
+<div class="question" id="a2">
+  <div class="q-header">
+    <div class="q-num">A2</div>
+    <div class="q-title">Top 10 vəzifə üzrə orta net maaş</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Hansı 10 vəzifədə orta net əmək haqqı ən yüksəkdir?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>Maaş struktur ədalətliliyini qiymətləndirir, HR strategiyası üçün lazımdır.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    v.ad                                AS vezife,
+    COUNT(eh.id)                        AS isci_sayi,
+    ROUND(AVG(eh.net_eh)::numeric, 2)   AS orta_net_eh,
+    ROUND(MIN(eh.net_eh)::numeric, 2)   AS min_eh,
+    ROUND(MAX(eh.net_eh)::numeric, 2)   AS max_eh
+FROM payroll.emek_haqqi eh
+JOIN ref.vezife v   ON v.id = eh.vezife_id
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY v.ad
+HAVING COUNT(eh.id) >= 3
+ORDER BY orta_net_eh DESC
+LIMIT 10;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>🔗 <strong>Cədvəllər:</strong> emek_haqqi, vezife, donem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── A3 ───────────────────── -->
+<div class="question" id="a3">
+  <div class="q-header">
+    <div class="q-num">A3</div>
+    <div class="q-title">Top 20 ən yüksək maaşlı işçi</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Net əmək haqqı ən yüksək olan 20 işçinin adını, vəzifəsini və net məbləğini sadala."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>Direktor üçün vacib hesabatdır. Anomaliya yoxlaması və vergi auditi üçün lazımdır.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    eh.fin, i.tam_adi, v.ad AS vezife, im.ad AS is_mekani,
+    ROUND(eh.brut_eh::numeric, 2)         AS brut_eh,
+    ROUND(eh.cemi_tutulmalar::numeric, 2) AS tutulmalar,
+    ROUND(eh.net_eh::numeric, 2)          AS net_eh
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i            ON i.fin = eh.fin
+LEFT JOIN ref.vezife v     ON v.id = eh.vezife_id
+LEFT JOIN ref.is_mekani im ON im.id = eh.is_mekani_id
+JOIN period.donem d        ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+ORDER BY eh.net_eh DESC
+LIMIT 20;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>🔗 <strong>Cədvəllər:</strong> emek_haqqi, iscci, vezife, is_mekani</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── A4 ───────────────────── -->
+<div class="question" id="a4">
+  <div class="q-header">
+    <div class="q-num">A4</div>
+    <div class="q-title">Cins üzrə maaş fərqi (gender pay gap)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Kişi və qadın işçilər arasında orta net əmək haqqı fərqi nə qədərdir?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>Beynəlxalq HR standartı. Medan da hesablanır — orta hesab anomaliyalardan təsirli olduğu üçün medan daha düzgündür.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    i.cinsi,
+    COUNT(*)                                                    AS isci_sayi,
+    ROUND(AVG(eh.net_eh)::numeric, 2)                           AS orta_net,
+    ROUND(PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY eh.net_eh)::numeric, 2) AS medan_net,
+    ROUND(MIN(eh.net_eh)::numeric, 2)                           AS min_net,
+    ROUND(MAX(eh.net_eh)::numeric, 2)                           AS max_net,
+    ROUND(STDDEV(eh.net_eh)::numeric, 2)                        AS standart_sapma
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i      ON i.fin = eh.fin
+JOIN period.donem d  ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4 AND i.cinsi IS NOT NULL
+GROUP BY i.cinsi
+ORDER BY orta_net DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>🔗 <strong>Cədvəllər:</strong> emek_haqqi, iscci, donem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── A5 ───────────────────── -->
+<div class="question" id="a5">
+  <div class="q-header">
+    <div class="q-num">A5</div>
+    <div class="q-title">Vergi və DSMF yükünün paylanması</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Cəmi gəlir vergisi, DSMF, işsizlikdən sığorta və tibbi sığortanın brut əmək haqqına nisbəti nədir?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>Vergi orqanlarına aylıq hesabat üçün — gəlir vergisi (14%), DSMF (3% işçi), işsizlik (0.5%), tibbi sığorta (2%).</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">WITH ay_xulase AS (
+  SELECT 
+    SUM(brut_eh) AS brut, SUM(gelir_vergisi) AS vergi,
+    SUM(sosial_sigorta) AS dsmf, SUM(isszedm) AS isszedm,
+    SUM(tibbi_sigorta) AS tibbi
+  FROM payroll.emek_haqqi eh
+  JOIN period.donem d ON d.id = eh.donem_id
+  WHERE d.il = 2026 AND d.ay = 4
+)
+SELECT 
+    ROUND(brut::numeric, 2)                              AS cemi_brut,
+    ROUND(vergi::numeric, 2)                             AS gelir_vergisi,
+    ROUND((vergi/NULLIF(brut,0)*100)::numeric, 2)        AS vergi_faiz,
+    ROUND(dsmf::numeric, 2)                              AS sosial_sigorta,
+    ROUND((dsmf/NULLIF(brut,0)*100)::numeric, 2)         AS dsmf_faiz,
+    ROUND(isszedm::numeric, 2)                           AS issizlik,
+    ROUND((isszedm/NULLIF(brut,0)*100)::numeric, 2)      AS issizlik_faiz,
+    ROUND(tibbi::numeric, 2)                             AS tibbi_sigorta,
+    ROUND((tibbi/NULLIF(brut,0)*100)::numeric, 2)        AS tibbi_faiz,
+    ROUND(((vergi+dsmf+isszedm+tibbi)/NULLIF(brut,0)*100)::numeric, 2) AS umumi_yuk
+FROM ay_xulase;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>🔗 <strong>Cədvəllər:</strong> emek_haqqi, donem</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── A6-A10 (qısa) ───────────────────── -->
+<div class="question" id="a6">
+  <div class="q-header"><div class="q-num">A6</div><div class="q-title">Mükafat alanlar (Top 20)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Aprel ayında kim mükafat alıb? Top 20 sırala."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT eh.fin, i.tam_adi, v.ad AS vezife,
+    ROUND(eh.mukafat::numeric, 2) AS mukafat,
+    ROUND((eh.mukafat / NULLIF(eh.brut_eh, 0) * 100)::numeric, 2) AS mukafat_faiz,
+    ROUND(eh.net_eh::numeric, 2) AS net_eh
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i ON i.fin = eh.fin
+LEFT JOIN ref.vezife v ON v.id = eh.vezife_id
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4 AND eh.mukafat > 0
+ORDER BY eh.mukafat DESC LIMIT 20;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a7">
+  <div class="q-header"><div class="q-num">A7</div><div class="q-title">Bank kodu paylanması</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"İşçilərin maaşı hansı banklara köçürülür? Hər bank üçün işçi sayı və cəmi məbləğ."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT COALESCE(eh.bank_kodu, 'göstərilməyib') AS bank_kodu,
+    COUNT(DISTINCT eh.fin) AS isci_sayi,
+    ROUND(SUM(eh.net_eh)::numeric, 2) AS cemi_kocurulen,
+    ROUND(AVG(eh.net_eh)::numeric, 2) AS orta_kocurulen
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY eh.bank_kodu ORDER BY isci_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a8">
+  <div class="q-header"><div class="q-num">A8</div><div class="q-title">Aylıq trend (Yan-Apr)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Yan-Aprel ayları üzrə işçi sayı və cəmi maaşda dəyişiklik necədir?"</p></div>
+    <div class="q-section"><div class="label">💡 Niyə vacibdir?</div>
+      <p>Trend təhlili — strateji idarəetmə üçün vacibdir.</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT d.ay_adi AS ay, d.ay AS ay_no,
+    COUNT(DISTINCT eh.fin) AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2) AS cemi_brut,
+    ROUND(SUM(eh.net_eh)::numeric, 2) AS cemi_net,
+    ROUND(AVG(eh.net_eh)::numeric, 2) AS orta_net,
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2) AS cemi_vergi
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay BETWEEN 1 AND 4
+GROUP BY d.ay_adi, d.ay ORDER BY d.ay;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a9">
+  <div class="q-header"><div class="q-num">A9</div><div class="q-title">Maaş kateqoriyaları və vergi</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Maaşı 200-dən az, 200-500, 500-1000, 1000+ qruplara böl. Hər qrupda işçi sayı və vergi faizi."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    CASE WHEN brut_eh < 200 THEN '1. < 200'
+         WHEN brut_eh < 500 THEN '2. 200-500'
+         WHEN brut_eh < 1000 THEN '3. 500-1000'
+         ELSE '4. 1000+' END AS kateqoriya,
+    COUNT(*) AS isci_sayi,
+    ROUND(AVG(brut_eh)::numeric, 2) AS orta_brut,
+    ROUND(SUM(gelir_vergisi)::numeric, 2) AS cemi_vergi,
+    ROUND((SUM(gelir_vergisi)/NULLIF(SUM(brut_eh), 0)*100)::numeric, 2) AS vergi_faiz
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4 AND eh.brut_eh > 0
+GROUP BY kateqoriya ORDER BY kateqoriya;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a10">
+  <div class="q-header"><div class="q-num">A10</div><div class="q-title">Brut/Net əmək haqqı strukturu</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Tarif, müsavi, əlavə əmək haqqı və mükafatın brut maaşa nisbəti necədir?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    ROUND(SUM(tarif_emek_haqqi)::numeric, 2) AS cemi_tarif,
+    ROUND(SUM(musavi_eh)::numeric, 2) AS cemi_musavi,
+    ROUND(SUM(elave_eh)::numeric, 2) AS cemi_elave,
+    ROUND(SUM(mukafat)::numeric, 2) AS cemi_mukafat,
+    ROUND(SUM(brut_eh)::numeric, 2) AS cemi_brut,
+    ROUND((SUM(tarif_emek_haqqi)/NULLIF(SUM(brut_eh), 0)*100)::numeric, 2) AS tarif_faiz,
+    ROUND((SUM(mukafat)/NULLIF(SUM(brut_eh), 0)*100)::numeric, 2) AS mukafat_faiz
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a11">
+  <div class="q-header"><div class="q-num">A11</div><div class="q-title">Yaş qrupları və orta maaş</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"İşçiləri yaş qruplarına böl: &lt;25, 25-34, 35-44, 45-54, 55+. Hər qrupda işçi sayı və orta net maaş."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">WITH yas AS (
+  SELECT i.fin, EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) AS yas,
+    CASE WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 25 THEN '1. < 25'
+         WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 35 THEN '2. 25-34'
+         WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 45 THEN '3. 35-44'
+         WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 55 THEN '4. 45-54'
+         ELSE '5. 55+' END AS qrup
+  FROM hr.iscci i WHERE i.dogum_tarixi IS NOT NULL
+)
+SELECT y.qrup, COUNT(DISTINCT y.fin) AS isci_sayi,
+    ROUND(AVG(y.yas)::numeric, 1) AS orta_yas,
+    ROUND(AVG(eh.net_eh)::numeric, 2) AS orta_net
+FROM yas y
+LEFT JOIN payroll.emek_haqqi eh ON eh.fin = y.fin
+LEFT JOIN period.donem d ON d.id = eh.donem_id AND d.il = 2026 AND d.ay = 4
+GROUP BY y.qrup ORDER BY y.qrup;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a12">
+  <div class="q-header"><div class="q-num">A12</div><div class="q-title">Top 20 iş məkanı işçi sayı üzrə</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Hansı 20 iş məkanında ən çox işçi qeydiyyatdadır?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT im.ad AS is_mekani,
+    COUNT(DISTINCT t.fin) AS unikal_isci,
+    ROUND(AVG(eh.net_eh)::numeric, 2) AS orta_net
+FROM hr.tabel_aylik t
+JOIN ref.is_mekani im ON im.id = t.is_mekani_id
+JOIN period.donem d ON d.id = t.donem_id
+LEFT JOIN payroll.emek_haqqi eh ON eh.fin = t.fin AND eh.donem_id = t.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY im.ad ORDER BY unikal_isci DESC LIMIT 20;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a13">
+  <div class="q-header"><div class="q-num">A13</div><div class="q-title">Yaxınlaşan müqavilə bitmələri (90 gün)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Növbəti 90 gün ərzində hansı işçilərin müqaviləsi bitir?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT r.fin, i.tam_adi, v.ad AS vezife,
+    r.muqavile_bitme_tarixi,
+    (r.muqavile_bitme_tarixi - CURRENT_DATE) AS qalan_gun,
+    r.muqavile_statusu
+FROM hr.reyestr r
+JOIN hr.iscci i ON i.fin = r.fin
+LEFT JOIN ref.vezife v ON v.id = r.vezife_id
+WHERE r.muqavile_bitme_tarixi BETWEEN CURRENT_DATE 
+                                  AND CURRENT_DATE + INTERVAL '90 days'
+ORDER BY r.muqavile_bitme_tarixi ASC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a14">
+  <div class="q-header"><div class="q-num">A14</div><div class="q-title">İş təcrübəsi paylanması</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"İşçiləri təcrübəyə görə qruplara böl: &lt;1 il, 1-3, 3-5, 5-10, 10+ il."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">WITH tecrube AS (
+  SELECT r.fin, EXTRACT(YEAR FROM AGE(CURRENT_DATE, r.ise_baslama_tarixi)) AS il,
+    CASE WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, r.ise_baslama_tarixi)) < 1 THEN '1. < 1 il'
+         WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, r.ise_baslama_tarixi)) < 3 THEN '2. 1-3 il'
+         WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, r.ise_baslama_tarixi)) < 5 THEN '3. 3-5 il'
+         WHEN EXTRACT(YEAR FROM AGE(CURRENT_DATE, r.ise_baslama_tarixi)) < 10 THEN '4. 5-10 il'
+         ELSE '5. 10+ il' END AS qrup
+  FROM hr.reyestr r
+  JOIN period.donem d ON d.id = r.donem_id
+  WHERE d.il = 2026 AND d.ay = 4 AND r.ise_baslama_tarixi IS NOT NULL
+)
+SELECT qrup, COUNT(DISTINCT fin) AS isci_sayi, ROUND(AVG(il)::numeric, 1) AS orta_il
+FROM tecrube GROUP BY qrup ORDER BY qrup;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a15">
+  <div class="q-header"><div class="q-num">A15</div><div class="q-title">Yeni qoşulan işçilər (Q1 2026)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"2026-cı ilin 1-ci kvartalında yeni qoşulan işçilər kimdir?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT DISTINCT r.fin, i.tam_adi, v.ad AS vezife,
+    r.ise_baslama_tarixi, r.muqavile_novu, r.ayliq_emek_haqqi
+FROM hr.reyestr r
+JOIN hr.iscci i ON i.fin = r.fin
+LEFT JOIN ref.vezife v ON v.id = r.vezife_id
+WHERE r.ise_baslama_tarixi BETWEEN '2026-01-01' AND '2026-03-31'
+ORDER BY r.ise_baslama_tarixi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a16">
+  <div class="q-header"><div class="q-num">A16</div><div class="q-title">Vəzifə paylanması</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Bütün vəzifələrin tam siyahısı və hər birində neçə işçi var."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT v.ad AS vezife,
+    COUNT(DISTINCT eh.fin) AS isci_sayi,
+    ROUND(AVG(eh.net_eh)::numeric, 2) AS orta_net,
+    ROUND((COUNT(DISTINCT eh.fin)::numeric / SUM(COUNT(DISTINCT eh.fin)) OVER () * 100), 2) AS faiz
+FROM payroll.emek_haqqi eh
+JOIN ref.vezife v ON v.id = eh.vezife_id
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY v.ad ORDER BY isci_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a17">
+  <div class="q-header"><div class="q-num">A17</div><div class="q-title">Status kod paylanması (günlük tabel)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Aprel ayında status kodlarının paylanması necədir?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT sk.kod, sk.ad AS aciqlama, sk.odenilir_mi,
+    COUNT(*) AS hadise_sayi,
+    COUNT(DISTINCT g.fin) AS unikal_isci,
+    ROUND((COUNT(*)::numeric / SUM(COUNT(*)) OVER () * 100), 2) AS faiz
+FROM payroll.tabel_gunluk g
+JOIN ref.status_kod sk ON sk.kod = g.status_kod
+JOIN period.donem d ON d.id = g.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY sk.kod, sk.ad, sk.odenilir_mi
+ORDER BY hadise_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a18">
+  <div class="q-header"><div class="q-num">A18</div><div class="q-title">İki iş yerində çalışanlar</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Eyni FİN-də fərqli iş məkanlarında qeyd olunan işçilər kimlərdir?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT t.fin, i.tam_adi, v.ad AS vezife,
+    COUNT(DISTINCT t.is_mekani_id) AS is_mekani_sayi,
+    STRING_AGG(DISTINCT im.ad, ', ') AS is_mekanlari,
+    SUM(t.cemi_saat) AS umumi_saat
+FROM hr.tabel_aylik t
+JOIN hr.iscci i ON i.fin = t.fin
+LEFT JOIN ref.vezife v ON v.id = t.vezife_id
+LEFT JOIN ref.is_mekani im ON im.id = t.is_mekani_id
+JOIN period.donem d ON d.id = t.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY t.fin, i.tam_adi, v.ad
+HAVING COUNT(DISTINCT t.is_mekani_id) > 1
+ORDER BY umumi_saat DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a19">
+  <div class="q-header"><div class="q-num">A19</div><div class="q-title">Anomaliyalar — qeyri-adi hallar</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Bazada qeyri-adi məlumat varmı?"</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 'Çox aşağı maaş (< 50)' AS anomaliya, eh.fin, i.tam_adi, eh.net_eh::text AS deyer
+FROM payroll.emek_haqqi eh JOIN hr.iscci i ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4 AND eh.net_eh < 50 AND eh.net_eh > 0
+UNION ALL
+SELECT 'Çox yüksək maaş (> 5000)', eh.fin, i.tam_adi, eh.net_eh::text
+FROM payroll.emek_haqqi eh JOIN hr.iscci i ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4 AND eh.net_eh > 5000
+UNION ALL
+SELECT 'Doğum tarixi yoxdur', i.fin, i.tam_adi, NULL FROM hr.iscci i WHERE i.dogum_tarixi IS NULL
+ORDER BY anomaliya, fin;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-hard">Yüksək</span></span></div>
+  </div>
+</div>
+
+<div class="question" id="a20">
+  <div class="q-header"><div class="q-num">A20</div><div class="q-title">İşçinin tam profili (drill-down)</div></div>
+  <div class="q-body">
+    <div class="q-section"><div class="label">📝 Sual</div>
+      <p>"Hər hansı işçinin tam profili."</p></div>
+    <div class="q-section"><div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Adı dəyiş: NƏRMİN → istənilən işçi
+SELECT d.ay_adi, eh.brut_eh, eh.gelir_vergisi, eh.sosial_sigorta,
+    eh.cemi_tutulmalar, eh.net_eh, eh.bank_kodu
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE i.tam_adi ILIKE '%NƏRMİN%'
+ORDER BY d.il DESC, d.ay DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta"><span>📊 <strong>Çətinlik:</strong> <span class="difficulty-hard">Yüksək</span></span></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════ -->
+<div class="category-header legal" id="cat-legal">
+  <div class="label">B HİSSƏSİ · 20 sual · Hüquqi hesabatlar</div>
+  <h2>⚖️ Azərbaycan qanunvericiliyinə uyğun hesabatlar</h2>
+  <div class="count">DSMF · Vergi Məcəlləsi · Əmək Məcəlləsi · DSK · Maliyyə Nazirliyi</div>
+</div>
+
+<!-- ───────────────── DSMF Bölməsi ───────────────── -->
+<div class="subcategory">
+  <h3>🏛️ DSMF — Dövlət Sosial Müdafiə Fondu</h3>
+  <p>Aylıq sosial sığorta haqları və fərdi məlumatların bildirilməsi. "Sosial sığorta haqqında" qanun (1997) və DSMF qaydaları əsasında.</p>
+</div>
+
+<!-- ───────────────────── B1 ───────────────────── -->
+<div class="question legal" id="b1">
+  <div class="q-header">
+    <div class="q-num">B1</div>
+    <div class="q-title">Aylıq DSMF hesabatı (Forma DSMF-1)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>"Sosial sığorta haqqında" Azərbaycan Respublikasının Qanunu</strong> (18 fevral 1997-ci il, № 250-IQ) və <strong>DSMF Forma 1</strong>-in doldurulma qaydaları.<br>
+        İşçi tərəfindən: <strong>3% sosial sığorta haqqı</strong> brut maaşdan tutulur.<br>
+        İşəgötürən tərəfindən: <strong>22% sosial sığorta haqqı</strong> əlavə olaraq köçürülür (bu sistemə daxil deyil, ayrıca hesablanır).
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da bütün işçilərin DSMF-ə köçürülən sosial sığorta haqqı (3%) cəmi nə qədərdir? Cins, vəzifə tipi və yaş qruplarına görə bölgü."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>DSMF-ə hər ay <strong>15-dək</strong> elektronik kabinet vasitəsilə bu rəqəm bildirilməlidir. Səhv hesablama ilə cərimə tutulur (sosial sığorta haqqının 50%-dək).</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- DSMF Forma 1 — Aylıq cəm
+SELECT 
+    d.ay_adi || ' ' || d.il                           AS dovr,
+    COUNT(DISTINCT eh.fin)                            AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)                AS cemi_brut_eh,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)         AS cemi_dsmf_3_faiz,
+    ROUND((SUM(eh.sosial_sigorta) / NULLIF(SUM(eh.brut_eh), 0) * 100)::numeric, 2) AS faktiki_faiz,
+    -- DSMF tələblərinə uyğun hesablama yoxlaması
+    ROUND((SUM(eh.brut_eh) * 0.03)::numeric, 2)       AS gozlenilen_3_faiz,
+    ROUND((SUM(eh.sosial_sigorta) - SUM(eh.brut_eh) * 0.03)::numeric, 2) AS fork
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY d.ay_adi, d.il, d.ay
+ORDER BY d.ay;</code></pre>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📊 Hesabat formatı (DSMF Forma 1)</div>
+      <div class="format-table">
+        <h5>Forma DSMF-1 üzrə cədvəl strukturu</h5>
+        <table>
+          <tr><th>Sahə</th><th>Açıqlama</th><th>SQL sütunu</th></tr>
+          <tr><td>Hesabat dövrü</td><td>Ay/İl</td><td>dovr</td></tr>
+          <tr><td>İşçi sayı</td><td>Cəmi heyət</td><td>isci_sayi</td></tr>
+          <tr><td>Cəmi əmək haqqı (brut)</td><td>Hesablama bazası</td><td>cemi_brut_eh</td></tr>
+          <tr><td>İşçinin payı (3%)</td><td>Sosial sığorta haqqı</td><td>cemi_dsmf_3_faiz</td></tr>
+          <tr><td>Faktiki faiz</td><td>Yoxlama üçün</td><td>faktiki_faiz</td></tr>
+          <tr><td>Yoxlama fərqi</td><td>0-a yaxın olmalıdır</td><td>fork</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">🎯 İxrac tövsiyəsi</div>
+      <div class="callout tip">
+        <strong>Excel ixracı:</strong> Bu sorğunun nəticəsini Excel-ə yığıb, üst sətirdə "Forma DSMF-1, Aprel 2026" başlığı, alt sətirdə imza yeri əlavə edin. Direktor və baş mühasib imzasından sonra DSMF e-kabinetə yükləyin.
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>⚖️ <strong>Forma:</strong> DSMF-1</span>
+      <span>📅 <strong>Müddət:</strong> Növbəti ayın 15-i</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B2 ───────────────────── -->
+<div class="question legal" id="b2">
+  <div class="q-header">
+    <div class="q-num">B2</div>
+    <div class="q-title">DSMF kişi/qadın bölgüsü (gender bölgüsü)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        DSMF-ə təqdim olunan formaların əlavəsi. <strong>Gender bərabərliyinə dair Beynəlxalq Əmək Təşkilatı (ILO) Konvensiyası № 100</strong>-ə uyğun. Azərbaycan bu konvensiyanı 1992-ci ildə ratifikasiya edib.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da kişi və qadın işçilərin DSMF köçürmələri ayrılıqda nə qədərdir?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>BMT və ILO hesabatları üçün vacibdir. Eyni zamanda ölkə daxili gender pay gap analizi üçün — DSMF rəqəmləri brutu birbaşa əks etdirir.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    COALESCE(i.cinsi, 'göstərilməyib')               AS cinsi,
+    COUNT(DISTINCT eh.fin)                            AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)                AS cemi_brut,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)         AS cemi_dsmf,
+    ROUND(AVG(eh.brut_eh)::numeric, 2)                AS orta_brut,
+    ROUND(AVG(eh.sosial_sigorta)::numeric, 2)         AS orta_dsmf,
+    ROUND((COUNT(DISTINCT eh.fin)::numeric / SUM(COUNT(DISTINCT eh.fin)) OVER () * 100), 2) AS isci_faiz,
+    ROUND((SUM(eh.sosial_sigorta) / NULLIF(SUM(SUM(eh.sosial_sigorta)) OVER (), 0) * 100)::numeric, 2) AS dsmf_faiz
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i     ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY i.cinsi
+ORDER BY isci_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Standart:</strong> ILO C100</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B3 ───────────────────── -->
+<div class="question legal" id="b3">
+  <div class="q-header">
+    <div class="q-num">B3</div>
+    <div class="q-title">DSMF fərdi məlumat (Forma DSMF-2)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        DSMF Forma 2 — hər işçi üçün ayrı-ayrılıqda fərdi sığorta hesabına köçürülməli olan məbləğ. <strong>Sosial sığorta haqqında qanun, maddə 16</strong>: "Hər sığortalanan üçün fərdi hesab açılır".
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Hər işçi üçün ayrı-ayrı: FİN, SSN, tam ad, brut maaş, DSMF məbləği. DSMF-ə xml/csv kimi yüklənir."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    eh.fin,
+    i.ssn,
+    i.tam_adi,
+    i.cinsi,
+    EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) AS yas,
+    v.ad                                AS vezife,
+    ROUND(eh.brut_eh::numeric, 2)       AS hesablama_bazasi,
+    ROUND(eh.sosial_sigorta::numeric, 2) AS dsmf_3_faiz,
+    -- DSMF kabinetinə yüklənmə formatı
+    eh.fin || ';' || COALESCE(i.ssn, '') || ';' || i.tam_adi || ';' || 
+        ROUND(eh.brut_eh::numeric, 2)::text || ';' || 
+        ROUND(eh.sosial_sigorta::numeric, 2)::text AS dsmf_kabinet_csv
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i        ON i.fin = eh.fin
+LEFT JOIN ref.vezife v ON v.id = eh.vezife_id
+JOIN period.donem d    ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND eh.sosial_sigorta > 0
+ORDER BY i.tam_adi;</code></pre>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">🎯 İxrac qaydası</div>
+      <div class="callout note">
+        <strong>DSMF e-kabinet:</strong> Son sütun (dsmf_kabinet_csv) DSMF e-kabinetinin qəbul etdiyi semicolon-separated formatdadır. Excel-ə yığın, "Mətn (CSV)" formatında saxlayın.
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Forma:</strong> DSMF-2</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B4 ───────────────────── -->
+<div class="question legal" id="b4">
+  <div class="q-header">
+    <div class="q-num">B4</div>
+    <div class="q-title">Kvartal DSMF analizi (3 ay müqayisəsi)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        DSMF-ə kvartal əsasda təqdim olunan ümumi hesabat və büdcə icrası. <strong>"DSMF-nin büdcəsi haqqında" illik qanun</strong> əsasında.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Q1 2026 (Yan, Fev, Mart) üzrə hər ayın DSMF cəmi nə qədərdir? Trendi necədir?"</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    d.ay_adi                                          AS ay,
+    d.kvartal,
+    COUNT(DISTINCT eh.fin)                            AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)                AS cemi_brut,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)         AS dsmf_3_faiz,
+    -- Aylıq dəyişiklik (LAG ilə əvvəlki ay)
+    ROUND(LAG(SUM(eh.sosial_sigorta)) OVER (ORDER BY d.ay)::numeric, 2) AS evvelki_ay,
+    ROUND((SUM(eh.sosial_sigorta) - LAG(SUM(eh.sosial_sigorta)) OVER (ORDER BY d.ay))::numeric, 2) AS deyisiklik
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.kvartal = 1
+GROUP BY d.ay_adi, d.kvartal, d.ay
+ORDER BY d.ay;
+
+-- Q1 cəmi
+SELECT 
+    'Q1 2026 CƏMİ' AS dovr,
+    COUNT(DISTINCT eh.fin)                    AS unikal_isci,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)        AS q1_brut,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2) AS q1_dsmf
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.kvartal = 1;</code></pre>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📚 Sintaksis izahı</div>
+      <p><code class="inline">LAG() OVER (ORDER BY ...)</code> — window funksiyası, bir əvvəlki sətirin dəyərini götürür. Aylıq dəyişiklik hesablamaq üçün vacibdir.</p>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Müddət:</strong> Kvartal sonu + 25 gün</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────── Vergi Məcəlləsi Bölməsi ───────────────── -->
+<div class="subcategory">
+  <h3>💰 Vergi Məcəlləsi (DVS — Dövlət Vergi Xidməti)</h3>
+  <p>Gəlir vergisi (14% standart, 0% — 200 AZN-dan az), aylıq və illik bəyannamələr.</p>
+</div>
+
+<!-- ───────────────────── B5 ───────────────────── -->
+<div class="question legal" id="b5">
+  <div class="q-header">
+    <div class="q-num">B5</div>
+    <div class="q-title">Aylıq gəlir vergisi (Forma № 102)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Azərbaycan Respublikasının Vergi Məcəlləsi, maddə 101</strong> — fiziki şəxslərin əmək haqqından gəlir vergisi:<br>
+        • <strong>200 AZN-dək — 0%</strong> (vergi azaddır)<br>
+        • <strong>200 AZN-dən artıq — 14%</strong> (təhsil/səhiyyə/elmi sahələr üçün)<br>
+        • Digər sahələrdə fərqli pillələr ola bilər (qeyri-neft sektorunda 14%)<br>
+        Forma № 102 hər ay <strong>növbəti ayın 20-dək</strong> DVS-ə təqdim olunur.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026 üçün Forma № 102 hazırlamaq: cəmi gəlir, sıfır vergi alanlar, 14% vergi alanlar, cəmi tutulmuş vergi məbləği."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Forma № 102 — Aylıq icmal
+WITH vergi_qruplari AS (
+  SELECT 
+    eh.fin,
+    eh.brut_eh,
+    eh.gelir_vergisi,
+    CASE 
+      WHEN eh.brut_eh < 200    THEN '1. 0% qrup (< 200)'
+      WHEN eh.brut_eh <= 2500  THEN '2. 14% qrup (200-2500)'
+      ELSE                          '3. 14% qrup (2500+)'
+    END AS qrup
+  FROM payroll.emek_haqqi eh
+  JOIN period.donem d ON d.id = eh.donem_id
+  WHERE d.il = 2026 AND d.ay = 4 AND eh.brut_eh > 0
+)
+SELECT 
+    qrup,
+    COUNT(*)                                    AS isci_sayi,
+    ROUND(SUM(brut_eh)::numeric, 2)             AS cemi_brut,
+    ROUND(SUM(gelir_vergisi)::numeric, 2)       AS cemi_vergi,
+    ROUND(AVG(gelir_vergisi)::numeric, 2)       AS orta_vergi,
+    ROUND((SUM(gelir_vergisi)/NULLIF(SUM(brut_eh), 0)*100)::numeric, 2) AS faktiki_faiz
+FROM vergi_qruplari
+GROUP BY qrup
+ORDER BY qrup;
+
+-- Yekun cəm (Forma 102-nin 1-ci sətri)
+SELECT 
+    COUNT(*) AS isci_cemi,
+    ROUND(SUM(brut_eh)::numeric, 2) AS gelir_cemi,
+    ROUND(SUM(gelir_vergisi)::numeric, 2) AS vergi_cemi
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Forma:</strong> № 102</span>
+      <span>📅 <strong>Müddət:</strong> Növbəti ayın 20-dək</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B6 ───────────────────── -->
+<div class="question legal" id="b6">
+  <div class="q-header">
+    <div class="q-num">B6</div>
+    <div class="q-title">Sıfır vergi alanlar (200 AZN-dan az)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Vergi Məcəlləsi, maddə 102.1.6</strong> — Aylıq əmək haqqı 200 AZN-dan az olanların vergidən azad edilməsi (təhsil, səhiyyə işçiləri üçün).
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da maaşı 200-dən az olan və vergi tutulmamış işçilərin sayı və cəmi məbləği. Adlar siyahısı."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">💡 Niyə vacibdir?</div>
+      <p>DVS yoxlamasında <strong>vergi azadlığının düzgün tətbiqi</strong> yoxlanılır. Səhvən vergi tutulanlar üçün <strong>geri qaytarma müraciəti</strong> verilməlidir.</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    eh.fin,
+    i.tam_adi,
+    v.ad                                AS vezife,
+    ROUND(eh.brut_eh::numeric, 2)       AS brut_eh,
+    ROUND(eh.gelir_vergisi::numeric, 2) AS tutulan_vergi,
+    CASE 
+      WHEN eh.gelir_vergisi > 0 THEN '⚠️ Səhvən vergi tutulub'
+      ELSE '✓ Düzgün (vergi yoxdur)'
+    END AS yoxlama
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i        ON i.fin = eh.fin
+LEFT JOIN ref.vezife v ON v.id = eh.vezife_id
+JOIN period.donem d    ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND eh.brut_eh < 200 AND eh.brut_eh > 0
+ORDER BY eh.gelir_vergisi DESC, i.tam_adi;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>⚖️ <strong>Maddə:</strong> 102.1.6</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B7 ───────────────────── -->
+<div class="question legal" id="b7">
+  <div class="q-header">
+    <div class="q-num">B7</div>
+    <div class="q-title">14% vergi pilləsi və yüksək gəlirlilər</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Vergi Məcəlləsi, maddə 101.1</strong> — Qeyri-neft sektorunda fiziki şəxsin aylıq gəlir vergisi:<br>
+        • 0–200 AZN — 0%<br>
+        • 200+ AZN — 14% (200 AZN-dən artıq hissədən)
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Top 30 ən yüksək vergi ödəyən işçi. Vergi məbləği və faktiki vergi faizi."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    eh.fin,
+    i.tam_adi,
+    v.ad                                AS vezife,
+    ROUND(eh.brut_eh::numeric, 2)       AS brut_eh,
+    ROUND(eh.gelir_vergisi::numeric, 2) AS gelir_vergisi,
+    ROUND((eh.gelir_vergisi / NULLIF(eh.brut_eh, 0) * 100)::numeric, 2) AS faktiki_faiz,
+    -- Gözlənilən vergi (200+ hissədən 14%)
+    ROUND(GREATEST((eh.brut_eh - 200) * 0.14, 0)::numeric, 2) AS gozlenilen_vergi,
+    ROUND((eh.gelir_vergisi - GREATEST((eh.brut_eh - 200) * 0.14, 0))::numeric, 2) AS fork
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i        ON i.fin = eh.fin
+LEFT JOIN ref.vezife v ON v.id = eh.vezife_id
+JOIN period.donem d    ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+ORDER BY eh.gelir_vergisi DESC
+LIMIT 30;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> 101.1</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B8 ───────────────────── -->
+<div class="question legal" id="b8">
+  <div class="q-header">
+    <div class="q-num">B8</div>
+    <div class="q-title">İllik gəlir bəyannaməsi üçün hazırlıq</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Vergi Məcəlləsi, maddə 99</strong> — İllik gəlir bəyannaməsi. <strong>Forma № 100</strong>. Hesabat ilinin sonuna qədər <strong>növbəti ilin 31 mart-dək</strong> təqdim olunur.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Hər işçinin 2026-cı ildə (4 ay üzrə) cəmi qazandığı brut, tutulmuş vergi və net məbləği."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    eh.fin,
+    i.tam_adi,
+    i.ssn,
+    COUNT(DISTINCT d.ay)                            AS ay_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)              AS illik_brut,
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2)        AS illik_vergi,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)       AS illik_dsmf,
+    ROUND(SUM(eh.cemi_tutulmalar)::numeric, 2)      AS illik_tutulma,
+    ROUND(SUM(eh.net_eh)::numeric, 2)               AS illik_net,
+    ROUND((SUM(eh.gelir_vergisi)/NULLIF(SUM(eh.brut_eh), 0)*100)::numeric, 2) AS effektiv_vergi_faiz
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i     ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026
+GROUP BY eh.fin, i.tam_adi, i.ssn
+ORDER BY illik_brut DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Forma:</strong> № 100</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────── Əmək Məcəlləsi Bölməsi ───────────────── -->
+<div class="subcategory">
+  <h3>👷 Əmək Məcəlləsi (ƏM) — İşçi hüquqları və ödənişlər</h3>
+  <p>Müqavilə xitamı, məzuniyyət, xəstəlik müavinəti, son haqq-hesab və əməyin təşkili qaydaları.</p>
+</div>
+
+<!-- ───────────────────── B9 ───────────────────── -->
+<div class="question legal" id="b9">
+  <div class="q-header">
+    <div class="q-num">B9</div>
+    <div class="q-title">ƏM 70 — Müqavilə bitməyə 30 gün xəbərdarlıq</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Əmək Məcəlləsi, maddə 70</strong> — İşəgötürən tərəfindən əmək müqaviləsinin xitamı haqqında işçiyə <strong>30 gün öncədən yazılı xəbərdarlıq</strong> verilməlidir. Xəbərdarlıq verilmədikdə, işçiyə <strong>1 aylıq orta əmək haqqı</strong> ödənilməlidir (maddə 70.7).
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Növbəti 30-60 gün ərzində müqaviləsi bitməsi gözlənilən işçilərin siyahısı və xəbərdarlıq vermə son tarixləri."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    r.fin,
+    i.tam_adi,
+    v.ad                              AS vezife,
+    r.muqavile_bitme_tarixi,
+    (r.muqavile_bitme_tarixi - CURRENT_DATE) AS qalan_gun,
+    -- ƏM 70 üzrə 30 gün öncə xəbərdarlıq tarixi
+    (r.muqavile_bitme_tarixi - INTERVAL '30 days')::date AS xeberdarliq_son_tarixi,
+    CASE 
+      WHEN (r.muqavile_bitme_tarixi - CURRENT_DATE) < 0 THEN '⚠️ Müddət keçib'
+      WHEN (r.muqavile_bitme_tarixi - CURRENT_DATE) < 30 THEN '🔴 TƏCİLİ — xəbərdarlıq verilməlidir!'
+      WHEN (r.muqavile_bitme_tarixi - CURRENT_DATE) < 60 THEN '🟡 30-60 gün, planlaşdırın'
+      ELSE '🟢 Vaxt var'
+    END AS status
+FROM hr.reyestr r
+JOIN hr.iscci i        ON i.fin = r.fin
+LEFT JOIN ref.vezife v ON v.id = r.vezife_id
+JOIN period.donem d    ON d.id = r.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND r.muqavile_bitme_tarixi BETWEEN CURRENT_DATE - INTERVAL '7 days'
+                                  AND CURRENT_DATE + INTERVAL '60 days'
+ORDER BY r.muqavile_bitme_tarixi ASC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> ƏM 70</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B10 ───────────────────── -->
+<div class="question legal" id="b10">
+  <div class="q-header">
+    <div class="q-num">B10</div>
+    <div class="q-title">ƏM 117 — Məzuniyyət istifadəsi</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Əmək Məcəlləsi, maddə 117</strong> — Hər işçinin ildə minimum <strong>21 təqvim günü əsas məzuniyyət</strong> hüququ var. <strong>Maddə 119</strong> — pedaqoji işçilər üçün 56 gün, elmi-pedaqoji işçilər üçün 56 gün məzuniyyət.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"4 ay (Yan-Apr 2026) üzrə hər işçinin istifadə etdiyi məzuniyyət günləri. Heç istifadə etməyənlər."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    t.fin,
+    i.tam_adi,
+    v.ad                              AS vezife,
+    SUM(t.mezuniyet_gunu)             AS cemi_mezuniyyet_gunu,
+    SUM(t.is_gunu_sayi)               AS cemi_is_gunu,
+    SUM(t.xestelik_gunu)              AS cemi_xestelik_gunu,
+    -- ƏM 117 üzrə xəbərdarlıq
+    CASE 
+      WHEN SUM(t.mezuniyet_gunu) = 0 THEN '⚠️ Heç məzuniyyət istifadə etməyib'
+      WHEN SUM(t.mezuniyet_gunu) < 7 THEN '🟡 Az istifadə'
+      ELSE '🟢 Normal'
+    END AS qiymetlendirme
+FROM hr.tabel_aylik t
+JOIN hr.iscci i        ON i.fin = t.fin
+LEFT JOIN ref.vezife v ON v.id = t.vezife_id
+JOIN period.donem d    ON d.id = t.donem_id
+WHERE d.il = 2026 AND d.ay BETWEEN 1 AND 4
+GROUP BY t.fin, i.tam_adi, v.ad
+ORDER BY cemi_mezuniyyet_gunu;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> ƏM 117</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B11 ───────────────────── -->
+<div class="question legal" id="b11">
+  <div class="q-header">
+    <div class="q-num">B11</div>
+    <div class="q-title">Xəstəlik müavinəti — şirkət vs DSMF bölgüsü</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>"Sosial sığorta haqqında" qanun, maddə 25</strong> — xəstəlik müavinəti:<br>
+        • <strong>İlk 14 gün — işəgötürən hesabına</strong><br>
+        • <strong>15-ci gündən sonra — DSMF tərəfindən</strong><br>
+        Müavinətin məbləği — son 12 ayın orta əmək haqqının 100%-i (ƏM 165).
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel ayında xəstəlik vərəqi alan işçilər və xəstəlik günlərinin paylanması (ilk 14 gün vs sonra)."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    t.fin,
+    i.tam_adi,
+    v.ad                                          AS vezife,
+    t.xestelik_gunu                               AS umumi_xestelik_gun,
+    LEAST(t.xestelik_gunu, 14)                    AS sirket_odeyir,
+    GREATEST(t.xestelik_gunu - 14, 0)             AS dsmf_odeyir,
+    CASE 
+      WHEN t.xestelik_gunu > 14 THEN '⚠️ DSMF müavinəti tələb olunur'
+      WHEN t.xestelik_gunu > 0  THEN '✓ Şirkət ödəyəcək'
+      ELSE 'Xəstəlik yoxdur'
+    END AS status
+FROM hr.tabel_aylik t
+JOIN hr.iscci i        ON i.fin = t.fin
+LEFT JOIN ref.vezife v ON v.id = t.vezife_id
+JOIN period.donem d    ON d.id = t.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND t.xestelik_gunu > 0
+ORDER BY t.xestelik_gunu DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> Sosial sığorta 25</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B12 ───────────────────── -->
+<div class="question legal" id="b12">
+  <div class="q-header">
+    <div class="q-num">B12</div>
+    <div class="q-title">ƏM 117/126 — Analıq və hamiləlik məzuniyyəti</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Əmək Məcəlləsi, maddə 125-126</strong> — Hamiləlik və doğum məzuniyyəti:<br>
+        • Hamiləliyə görə — <strong>70 təqvim günü</strong> (doğumdan əvvəl)<br>
+        • Doğumdan sonra — <strong>56 təqvim günü</strong><br>
+        • Hər ikisi — <strong>cəmi 126 gün</strong>; çətin/ikiz doğumda — 156 gün<br>
+        Müavinət DSMF tərəfindən ödənilir (orta əmək haqqının 100%-i).
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da analıq məzuniyyətində olan qadın işçilər. Status kodu 'AM' (Arxa məzuniyyət)."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    g.fin,
+    i.tam_adi,
+    i.cinsi,
+    EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) AS yas,
+    v.ad                              AS vezife,
+    COUNT(*)                          AS analiq_gun_sayi,
+    MIN(g.tarix)                      AS baslanma,
+    MAX(g.tarix)                      AS sonu,
+    CASE 
+      WHEN COUNT(*) > 70 THEN 'Doğumdan əvvəl + sonra fazasında'
+      ELSE 'Doğumdan əvvəl fazası'
+    END AS faza
+FROM payroll.tabel_gunluk g
+JOIN hr.iscci i        ON i.fin = g.fin
+LEFT JOIN hr.tabel_aylik t ON t.fin = g.fin AND t.donem_id = g.donem_id
+LEFT JOIN ref.vezife v ON v.id = t.vezife_id
+JOIN period.donem d    ON d.id = g.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND g.status_kod = 'AM'
+GROUP BY g.fin, i.tam_adi, i.cinsi, i.dogum_tarixi, v.ad
+ORDER BY analiq_gun_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> ƏM 125-126</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B13 ───────────────────── -->
+<div class="question legal" id="b13">
+  <div class="q-header">
+    <div class="q-num">B13</div>
+    <div class="q-title">İş vaxtı normaları (ƏM 89)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Əmək Məcəlləsi, maddə 89</strong> — İş vaxtı normaları:<br>
+        • Həftəlik — <strong>40 saat</strong> (5 günlük 8 saat və ya 6 günlük 6.66 saat)<br>
+        • Pedaqoji işçilər — <strong>maddə 90.2</strong>: 36 saat (qısaldılmış)<br>
+        • 18 yaşa qədər və əlilliyi olanlar — qısaldılmış vaxt
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026-da iş vaxtı normalarını aşan və ya çox az olan işçilər. Saatlıq norma 168 (40 × 4.2 həftə)."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    t.fin,
+    i.tam_adi,
+    v.ad                              AS vezife,
+    t.cemi_saat                       AS faktiki_saat,
+    168                               AS aylik_norma_40_saat,
+    144                               AS aylik_norma_36_saat_pedaqoji,
+    (t.cemi_saat - 168)               AS norma_fork_40,
+    CASE 
+      WHEN t.cemi_saat > 200 THEN '🔴 ƏM 89 pozulur — çox saat (200+)'
+      WHEN t.cemi_saat > 168 THEN '🟡 Norma aşılır (168+)'
+      WHEN t.cemi_saat < 80 AND t.cemi_saat > 0 THEN '🟡 Çox az saat (80-)'
+      WHEN t.cemi_saat = 0 THEN '⚪ Hesab olunmur'
+      ELSE '🟢 Normal'
+    END AS qiymet
+FROM hr.tabel_aylik t
+JOIN hr.iscci i        ON i.fin = t.fin
+LEFT JOIN ref.vezife v ON v.id = t.vezife_id
+JOIN period.donem d    ON d.id = t.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND t.cemi_saat IS NOT NULL
+ORDER BY t.cemi_saat DESC
+LIMIT 50;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> ƏM 89, 90</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B14 ───────────────────── -->
+<div class="question legal" id="b14">
+  <div class="q-header">
+    <div class="q-num">B14</div>
+    <div class="q-title">ƏM 144 — Son haqq-hesab (işdən çıxma)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>Əmək Məcəlləsi, maddə 144</strong> — İşçi işdən çıxarkən bütün hesablamalar (cari ay maaşı, istifadə edilməmiş məzuniyyət üçün kompensasiya, yaşadığı yerin ezamiyyət dəyəri və s.) <strong>iş yerinin son günündə</strong> ödənilməlidir. Yubandığı təqdirdə hər iş günü üçün <strong>orta əmək haqqının 1%-i</strong> əlavə cərimə.
+      </div>
+      <div class="callout warn">
+        <strong>Qeyd:</strong> Hal-hazırda mövcud schema-da <code>son_haqq_hesab_tarixi</code> və <code>mez_kompensasiya</code> sütunları yoxdur. Bu sorğu sxem genişləndikcə işləyəcək. Hələlik müqavilə bitmə tarixi əsasında çıxarış edə bilərik.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Müqaviləsi son ay ərzində bitmiş işçilərin son haqq-hesabı: cari maaş, məzuniyyət kompensasiyası."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Mövcud schema ilə işləyən versiya
+SELECT 
+    r.fin,
+    i.tam_adi,
+    v.ad                                AS vezife,
+    r.muqavile_bitme_tarixi,
+    r.muqavile_statusu,
+    ROUND(r.ayliq_emek_haqqi::numeric, 2) AS son_ayliq_eh,
+    ROUND(eh.brut_eh::numeric, 2)         AS son_ay_brut,
+    ROUND(eh.net_eh::numeric, 2)          AS son_ay_net,
+    -- Schema genişləndikdə əlavə olunacaq:
+    -- eh.mez_kompensasiya, eh.son_haqq_hesab_tarixi
+    (CURRENT_DATE - r.muqavile_bitme_tarixi) AS bitmedan_kecen_gun
+FROM hr.reyestr r
+JOIN hr.iscci i ON i.fin = r.fin
+LEFT JOIN ref.vezife v ON v.id = r.vezife_id
+LEFT JOIN payroll.emek_haqqi eh ON eh.fin = r.fin AND eh.donem_id = r.donem_id
+JOIN period.donem d ON d.id = r.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND r.muqavile_bitme_tarixi BETWEEN CURRENT_DATE - INTERVAL '60 days' AND CURRENT_DATE
+ORDER BY r.muqavile_bitme_tarixi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Maddə:</strong> ƏM 144</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────── DSK Bölməsi ───────────────── -->
+<div class="subcategory">
+  <h3>📊 Dövlət Statistika Komitəsi (DSK)</h3>
+  <p>Aylıq və illik forma 1-Ə, 1-T, və digər statistik hesabatlar.</p>
+</div>
+
+<!-- ───────────────────── B15 ───────────────────── -->
+<div class="question legal" id="b15">
+  <div class="q-header">
+    <div class="q-num">B15</div>
+    <div class="q-title">DSK Forma 1-Ə (Aylıq əmək haqqı)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>"Dövlət statistikası haqqında" qanun (1994) və DSK qaydaları</strong>. Forma 1-Ə (Əmək haqqı) — hər ay <strong>növbəti ayın 8-dək</strong> DSK-ya təqdim olunur. Bu, milli iqtisadi statistikanın əsasıdır.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"DSK Forma 1-Ə üçün məlumatlar: orta işçi sayı, cəmi əmək haqqı fondu, orta aylıq maaş."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    d.ay_adi || ' ' || d.il                       AS hesabat_dovru,
+    COUNT(DISTINCT eh.fin)                        AS orta_isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)            AS emek_haqqi_fondu,
+    ROUND(AVG(eh.brut_eh)::numeric, 2)            AS orta_ayliq_brut,
+    ROUND(AVG(eh.net_eh)::numeric, 2)             AS orta_ayliq_net,
+    -- DSK kateqoriyaları
+    COUNT(*) FILTER (WHERE i.cinsi = 'qadın')     AS qadin_sayi,
+    COUNT(*) FILTER (WHERE i.cinsi = 'kişi')      AS kisi_sayi,
+    -- Daimi vs müvəqqəti
+    COUNT(DISTINCT eh.fin) FILTER (WHERE r.muqavile_statusu = 'Etibarlı') AS etibarli_muqavile_sayi
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i     ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+LEFT JOIN hr.reyestr r ON r.fin = eh.fin AND r.donem_id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY d.ay_adi, d.il, d.ay
+ORDER BY d.ay;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Forma:</strong> DSK 1-Ə</span>
+      <span>📅 <strong>Müddət:</strong> 8-i ayın</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B16 ───────────────────── -->
+<div class="question legal" id="b16">
+  <div class="q-header">
+    <div class="q-num">B16</div>
+    <div class="q-title">DSK Forma 1-Ə Tərkibi (vəzifələrə görə)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        DSK Forma 1-Ə-nın "Tərkib" bölməsi. Vəzifələrin çeşidlərinə görə işçi sayı və orta əmək haqqı.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Hər vəzifə üzrə işçi sayı, cəmi əmək haqqı fondu və orta brut maaş."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    v.ad                                AS vezife,
+    COUNT(DISTINCT eh.fin)              AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)  AS cemi_brut,
+    ROUND(AVG(eh.brut_eh)::numeric, 2)  AS orta_brut,
+    ROUND(AVG(eh.net_eh)::numeric, 2)   AS orta_net,
+    -- Cins paylaması
+    COUNT(*) FILTER (WHERE i.cinsi = 'qadın') AS qadin,
+    COUNT(*) FILTER (WHERE i.cinsi = 'kişi')  AS kisi
+FROM payroll.emek_haqqi eh
+JOIN ref.vezife v   ON v.id = eh.vezife_id
+JOIN hr.iscci i     ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY v.ad
+ORDER BY isci_sayi DESC;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>⚖️ <strong>Forma:</strong> DSK 1-Ə Tərkib</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B17 ───────────────────── -->
+<div class="question legal" id="b17">
+  <div class="q-header">
+    <div class="q-num">B17</div>
+    <div class="q-title">DSK Forma 1-T (İşçi heyəti tərkibi)</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        DSK Forma 1-T (Tərkib) — işçi heyətinin yaş, cins, təhsil səviyyəsi və iş təcrübəsinə görə paylanması. Kvartal əsasında.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Heyət strukturu: cins, yaş qrupları, iş təcrübəsi paylanması."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Cins və yaş qrupları
+SELECT 
+    i.cinsi,
+    CASE 
+      WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 25 THEN '< 25'
+      WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 35 THEN '25-34'
+      WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 45 THEN '35-44'
+      WHEN EXTRACT(YEAR FROM AGE(i.dogum_tarixi)) < 55 THEN '45-54'
+      ELSE '55+'
+    END AS yas_qrupu,
+    COUNT(DISTINCT i.fin) AS isci_sayi
+FROM hr.iscci i
+JOIN payroll.emek_haqqi eh ON eh.fin = i.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+  AND i.dogum_tarixi IS NOT NULL
+GROUP BY i.cinsi, yas_qrupu
+ORDER BY i.cinsi, yas_qrupu;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Forma:</strong> DSK 1-T</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────── Maliyyə Nazirliyi Bölməsi ───────────────── -->
+<div class="subcategory">
+  <h3>📅 Maliyyə Nazirliyi — Kvartal və büdcə hesabatları</h3>
+  <p>Q1, Q2, Q3, Q4 kvartal hesabatları və aylıq büdcə icrası üzrə.</p>
+</div>
+
+<!-- ───────────────────── B18 ───────────────────── -->
+<div class="question legal" id="b18">
+  <div class="q-header">
+    <div class="q-num">B18</div>
+    <div class="q-title">Q1 2026 kvartal hesabatı</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>"Büdcə sistemi haqqında" qanun</strong> və Maliyyə Nazirliyinin əmrləri. Hər kvartalın sonundan <strong>25 gün ərzində</strong> mərkəz öz icra hesabatını AMP-yə (Azərbaycan Maliyyə Portalı) yükləməlidir.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Q1 2026 (Yan, Fev, Mart) üzrə hər ay üçün cəmi maaş, vergi, DSMF, kvartal toplamı."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Aylıq detal
+SELECT 
+    d.ay_adi,
+    d.kvartal,
+    COUNT(DISTINCT eh.fin)                       AS isci_sayi,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)           AS cemi_brut,
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2)     AS cemi_vergi,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)    AS cemi_dsmf,
+    ROUND(SUM(eh.cemi_tutulmalar)::numeric, 2)   AS cemi_tutulma,
+    ROUND(SUM(eh.net_eh)::numeric, 2)            AS cemi_net,
+    ROUND((SUM(eh.cemi_tutulmalar) / NULLIF(SUM(eh.brut_eh), 0) * 100)::numeric, 2) AS yuk_faiz
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.kvartal = 1
+GROUP BY d.ay_adi, d.kvartal, d.ay
+ORDER BY d.ay;
+
+-- Kvartal toplamı
+SELECT 
+    'Q1 2026 CƏMİ'                               AS umumi,
+    COUNT(DISTINCT eh.fin)                       AS unikal_isci,
+    ROUND(SUM(eh.brut_eh)::numeric, 2)           AS q1_brut,
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2)     AS q1_vergi,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)    AS q1_dsmf,
+    ROUND(SUM(eh.net_eh)::numeric, 2)            AS q1_net,
+    ROUND(AVG(eh.net_eh)::numeric, 2)            AS q1_orta_net
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.kvartal = 1;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-mid">Orta</span></span>
+      <span>⚖️ <strong>Müddət:</strong> Kvartal sonu + 25 gün</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B19 ───────────────────── -->
+<div class="question legal" id="b19">
+  <div class="q-header">
+    <div class="q-num">B19</div>
+    <div class="q-title">Aylıq büdcə icrası</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        <strong>"Büdcə sistemi haqqında" qanun, maddə 14</strong> — Hər büdcə təşkilatı (ARTI daxil olmaqla) aylıq icra hesabatı verir. Maliyyə Nazirliyinin <strong>"Büdcə icrası" elektronik sistemi</strong> vasitəsilə.
+      </div>
+      <div class="callout warn">
+        <strong>Qeyd:</strong> <code>budce_meblegi</code> sütunu hal-hazırda mövcud schema-da yoxdur. Sxem genişləndikdə bu sorğu daha dolğun işləyəcək.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026 üçün büdcədən maliyyələşən və özəl gəlirlər üzrə əmək haqqı bölgüsü."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">-- Mövcud schema ilə (gələcəkdə budce_meblegi əlavə olunduqda yenilənəcək)
+SELECT 
+    d.ay_adi,
+    -- İndiki: ümumi
+    ROUND(SUM(eh.brut_eh)::numeric, 2)        AS cemi_brut,
+    ROUND(SUM(eh.net_eh)::numeric, 2)         AS cemi_net,
+    -- Hesablanan vergi və tutulmalar
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2)  AS cemi_vergi,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2) AS cemi_dsmf,
+    -- Schema genişləndikdə əlavə olunacaq:
+    -- ROUND(SUM(eh.budce_meblegi)::numeric, 2)    AS budce_brut,
+    -- ROUND(SUM(eh.brut_eh - eh.budce_meblegi)::numeric, 2) AS ozel_brut,
+    COUNT(DISTINCT eh.fin)                    AS isci_sayi
+FROM payroll.emek_haqqi eh
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY d.ay_adi, d.ay
+ORDER BY d.ay;</code></pre>
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>⚖️ <strong>Müddət:</strong> Növbəti ayın 10-u</span>
+    </div>
+  </div>
+</div>
+
+<!-- ───────────────────── B20 ───────────────────── -->
+<div class="question legal" id="b20">
+  <div class="q-header">
+    <div class="q-num">B20</div>
+    <div class="q-title">Yekun aylıq cəm — direktorun imzası üçün</div>
+  </div>
+  <div class="q-body">
+    <div class="q-section legal-section">
+      <div class="label">⚖️ Hüquqi əsas</div>
+      <div class="legal-ref">
+        Hər ayın əmək haqqı yekunu — <strong>direktor və baş mühasib tərəfindən imzalanaraq</strong> maliyyə-uçot sənədlərinə əlavə edilir. <strong>"Mühasibat uçotu haqqında" qanun, maddə 15</strong> əsasında.
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">📝 Sual</div>
+      <p>"Aprel 2026 üzrə yekun cədvəl: bütün vacib rəqəmlər bir səhifədə."</p>
+    </div>
+    <div class="q-section">
+      <div class="label">🔧 SQL Sorğusu</div>
+      <div class="code-block">
+<div class="head"><span class="lang">postgresql</span><button class="copy">KOPYALA</button></div>
+<pre><code class="language-sql">SELECT 
+    -- Başlıq
+    d.ay_adi || ' ' || d.il                          AS hesabat_dovru,
+    
+    -- İşçi sayı və müqavilə statusu
+    COUNT(DISTINCT eh.fin)                           AS umumi_isci,
+    COUNT(DISTINCT eh.fin) FILTER (WHERE i.cinsi = 'qadın') AS qadin,
+    COUNT(DISTINCT eh.fin) FILTER (WHERE i.cinsi = 'kişi')  AS kisi,
+    
+    -- Maliyyə yekunu
+    ROUND(SUM(eh.brut_eh)::numeric, 2)               AS brut_cemi,
+    ROUND(SUM(eh.tarif_emek_haqqi)::numeric, 2)      AS tarif_cemi,
+    ROUND(SUM(eh.mukafat)::numeric, 2)               AS mukafat_cemi,
+    
+    -- Tutulmalar
+    ROUND(SUM(eh.gelir_vergisi)::numeric, 2)         AS gelir_vergisi,
+    ROUND(SUM(eh.sosial_sigorta)::numeric, 2)        AS dsmf_3_faiz,
+    ROUND(SUM(eh.isszedm)::numeric, 2)               AS issizlik_05_faiz,
+    ROUND(SUM(eh.tibbi_sigorta)::numeric, 2)         AS tibbi_2_faiz,
+    ROUND(SUM(eh.cemi_tutulmalar)::numeric, 2)       AS cemi_tutulma,
+    
+    -- Yekun
+    ROUND(SUM(eh.net_eh)::numeric, 2)                AS net_odenis_cemi,
+    ROUND((SUM(eh.cemi_tutulmalar)/NULLIF(SUM(eh.brut_eh), 0)*100)::numeric, 2) AS umumi_yuk_faiz
+    
+FROM payroll.emek_haqqi eh
+JOIN hr.iscci i     ON i.fin = eh.fin
+JOIN period.donem d ON d.id = eh.donem_id
+WHERE d.il = 2026 AND d.ay = 4
+GROUP BY d.ay_adi, d.il, d.ay;</code></pre>
+      </div>
+    </div>
+    <div class="q-section">
+      <div class="label">🎯 İmza yeri</div>
+      <div class="callout note">
+        <strong>Yekun sənəd qaydası:</strong><br>
+        ───────────────────────<br>
+        Direktor: ___________________ (imza, möhür)<br>
+        Baş mühasib: ___________________ (imza)<br>
+        Tarix: __________________<br>
+        ───────────────────────
+      </div>
+    </div>
+    <div class="q-meta">
+      <span>📊 <strong>Çətinlik:</strong> <span class="difficulty-easy">Sadə</span></span>
+      <span>⚖️ <strong>Sənəd:</strong> Aylıq yekun</span>
+    </div>
+  </div>
+</div>
+
+</main>
+</div>
+
+<footer>
+  <div class="stats">
+    <div><span class="num">40</span><span class="label">Sual</span></div>
+    <div><span class="num">20+20</span><span class="label">Analitik+Hüquqi</span></div>
+    <div><span class="num">5</span><span class="label">Qanun mənbəsi</span></div>
+    <div><span class="num">7</span><span class="label">Schema</span></div>
+    <div><span class="num">10K+</span><span class="label">Sətir</span></div>
+  </div>
+  <p style="font-family:'Fraunces',serif;font-size:1.2rem;font-style:italic;margin-bottom:0.5rem;">TTM_TAM_Claude · Az qanunvericiliyinə uyğun</p>
+  <p style="opacity:0.7;font-size:0.9rem;max-width:580px;margin:1rem auto;">
+    Hər sorğu mövcud schema-ya uyğundur (bəzi sxem genişləndikcə işləyəcək sütunlarla şərh əlavə olunub). Sual mətnini online_api agentinə yapışdırıb birbaşa cavab ala bilərsiniz.
+  </p>
+  <div class="credits">ARTI · Təlim Texnologiyaları Mərkəzi · 2026 · TTM_TAM_Claude v2.0</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+<script>
+document.querySelectorAll('.code-block .copy').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const code = btn.closest('.code-block').querySelector('code').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const original = btn.textContent;
+      btn.textContent = '✓ KOPYALANDI';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = original; btn.classList.remove('copied'); }, 1800);
+    }).catch(err => console.error('Kopyalama xətası:', err));
+  });
+});
+const sections = document.querySelectorAll('.question[id]');
+const tocLinks = document.querySelectorAll('.toc a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      tocLinks.forEach(l => { l.style.color = ''; l.style.fontWeight = ''; });
+      const link = document.querySelector(`.toc a[href="#${entry.target.id}"]`);
+      if (link) { link.style.color = 'var(--accent2)'; link.style.fontWeight = '600'; }
+    }
+  });
+}, { rootMargin: '-20% 0% -70% 0%' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

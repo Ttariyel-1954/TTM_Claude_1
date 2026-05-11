@@ -1,0 +1,176 @@
+/* ═══════════════════════════════════════════════════════════════
+   TTM Hesabatları — Editorial print-ready dizayn
+   A4 portret · Times New Roman + Inter · imza yerli
+═══════════════════════════════════════════════════════════════ */
+
+@page {
+  size: A4 portrait;
+  margin: 20mm 18mm 22mm 18mm;
+  @bottom-center {
+    content: "Səhifə " counter(page) " / " counter(pages);
+    font-family: Inter, sans-serif;
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #1a1a1a;
+  background: white;
+}
+
+.page { min-height: 257mm; padding: 0; }
+
+/* ── Header — rəsmi başlıq ── */
+.doc-header {
+  border-bottom: 2px solid #1a1a1a;
+  padding-bottom: 12pt;
+  margin-bottom: 18pt;
+}
+
+.doc-header .org-line-1 {
+  font-size: 10pt; color: #555;
+  font-family: Inter, sans-serif; letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.doc-header .org-line-2 {
+  font-size: 14pt; font-weight: bold; margin-top: 2pt;
+}
+.doc-header .meta {
+  display: flex; justify-content: space-between;
+  margin-top: 12pt; font-size: 9.5pt; color: #444;
+  font-family: Inter, sans-serif;
+}
+.doc-header .meta div { line-height: 1.4; }
+.doc-header .meta strong { color: #1a1a1a; }
+
+/* ── Title ── */
+.doc-title {
+  text-align: center; margin: 24pt 0 8pt;
+}
+.doc-title .form-no {
+  font-family: Inter, sans-serif; font-size: 9pt;
+  letter-spacing: 0.15em; text-transform: uppercase;
+  color: #C04A22; font-weight: 600;
+}
+.doc-title h1 {
+  font-size: 18pt; font-weight: bold; margin: 4pt 0;
+  letter-spacing: -0.01em;
+}
+.doc-title .period {
+  font-style: italic; color: #555; font-size: 12pt;
+}
+.doc-title hr {
+  border: none; border-top: 1px solid #999;
+  width: 60mm; margin: 14pt auto;
+}
+
+/* ── Hüquqi istinad qutusu ── */
+.legal-ref {
+  background: #F8F4ED; border-left: 3pt solid #6B2C5F;
+  padding: 8pt 12pt; margin: 12pt 0;
+  font-size: 9.5pt; color: #333;
+}
+.legal-ref strong { color: #6B2C5F; }
+
+/* ── Cədvəl ── */
+table.report-table {
+  width: 100%; border-collapse: collapse;
+  margin: 14pt 0; font-size: 10pt;
+}
+table.report-table th {
+  background: #1a1a1a; color: white;
+  padding: 7pt 9pt; text-align: left;
+  font-family: Inter, sans-serif; font-size: 9.5pt;
+  letter-spacing: 0.03em;
+}
+table.report-table td {
+  padding: 6pt 9pt;
+  border-bottom: 0.5pt solid #ccc;
+}
+table.report-table tr:nth-child(even) { background: #FAFAF7; }
+table.report-table .num {
+  text-align: right; font-family: 'Courier New', monospace;
+  font-size: 10pt;
+}
+table.report-table tr.total {
+  background: #F2EBDD; font-weight: bold;
+  border-top: 1.5pt solid #1a1a1a;
+}
+
+/* ── KPI grid ── */
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 8pt; margin: 14pt 0;
+}
+.kpi-card {
+  border: 1pt solid #ccc; padding: 10pt 12pt; border-radius: 3pt;
+  background: #FAFAF7;
+}
+.kpi-card .label {
+  font-family: Inter, sans-serif; font-size: 8.5pt;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #666;
+}
+.kpi-card .value {
+  font-size: 14pt; font-weight: bold; margin-top: 3pt;
+  color: #1a1a1a;
+}
+
+/* ── İmza yeri ── */
+.signature-block {
+  margin-top: 32pt; page-break-inside: avoid;
+}
+.signature-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 30pt;
+  margin-top: 16pt;
+}
+.signature-box {
+  border-top: 1pt solid #1a1a1a; padding-top: 6pt;
+  font-size: 10pt; min-height: 50pt;
+}
+.signature-box .role {
+  font-weight: bold; margin-bottom: 4pt;
+  font-family: Inter, sans-serif; font-size: 9.5pt;
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+.signature-box .name {
+  font-style: italic; color: #555; min-height: 24pt;
+}
+.muher-yeri {
+  margin-top: 18pt; font-size: 9.5pt; color: #666;
+  font-family: Inter, sans-serif; text-align: center;
+  border: 1pt dashed #999; padding: 14pt;
+  border-radius: 50%; width: 80pt; height: 80pt;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* ── Footer ── */
+.doc-footer {
+  margin-top: 30pt; padding-top: 12pt;
+  border-top: 0.5pt solid #999;
+  font-size: 8.5pt; color: #666;
+  font-family: Inter, sans-serif;
+  display: flex; justify-content: space-between;
+}
+
+/* ── Print ── */
+@media print {
+  body { font-size: 10.5pt; }
+  .no-print { display: none; }
+  table.report-table { font-size: 9.5pt; }
+  .kpi-card { background: #FAFAF7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  table.report-table th { background: #1a1a1a !important; color: white !important; -webkit-print-color-adjust: exact; }
+  tr:nth-child(even) { background: #FAFAF7 !important; -webkit-print-color-adjust: exact; }
+  .legal-ref { background: #F8F4ED !important; -webkit-print-color-adjust: exact; }
+}
+
+/* ── Screen-only enhancements ── */
+@media screen {
+  body { max-width: 210mm; margin: 20pt auto; padding: 25mm 20mm;
+         box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+}

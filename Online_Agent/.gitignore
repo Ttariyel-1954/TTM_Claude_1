@@ -1,0 +1,6 @@
+.env
+.Rhistory
+.RData
+.Ruserdata
+logs/*.log
+*.bak

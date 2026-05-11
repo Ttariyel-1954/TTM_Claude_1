@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head><meta charset="UTF-8"><title>ƏM 70 — {{hesabat_dovru}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css"></head>
+<body><div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>Növ:</strong> Daxili HR sənəd</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">ƏM MADDƏ 70</div>
+  <h1>30 günlük xəbərdarlıq tələb olunan işçilər</h1>
+  <div class="period">{{hesabat_dovru}}</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> Əmək Məcəlləsi, maddə 70 — işəgötürən tərəfindən əmək müqaviləsinin xitamı haqqında işçiyə 30 gün öncədən yazılı xəbərdarlıq verilməlidir.
+  Xəbərdarlıq verilmədikdə, işçiyə <strong>1 aylıq orta əmək haqqı</strong> ödənilir (maddə 70.7).
+</div>
+
+<p style="margin: 12pt 0;"><strong>Cəmi:</strong> {{isci_sayi}} işçi diqqət tələb edir.</p>
+
+<table class="report-table">
+  <thead>
+    <tr><th>FİN</th><th>Tam ad</th><th>Vəzifə</th><th>Bitmə tarixi</th><th class="num">Qalan gün</th><th>Xəbərdarlıq son tarixi</th></tr>
+  </thead>
+  <tbody>{{isci_satirlari}}</tbody>
+</table>
+
+<div class="signature-block">
+  <div class="signature-grid">
+    <div class="signature-box"><div class="role">Direktor</div><div class="name">_____________________</div></div>
+    <div class="signature-box"><div class="role">İnsan resursları rəisi</div><div class="name">_____________________</div></div>
+  </div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div></body></html>

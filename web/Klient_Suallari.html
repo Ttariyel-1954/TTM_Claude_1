@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTM_TAM · Klient sualları siyahısı</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;1,400&family=Newsreader:wght@400;500&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C04A22; --cream: #FAF6EF; --paper: #FFFFFF;
+    --ink: #1F2330; --soft: #5A6175; --rule: #D9CFB9;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Newsreader', serif;
+    background: var(--cream); color: var(--ink);
+    line-height: 1.7; padding: 2rem;
+  }
+  .container { max-width: 980px; margin: 0 auto; }
+  .cover {
+    background: linear-gradient(180deg, var(--cream) 0%, #F2EBDD 100%);
+    padding: 3rem 2.5rem; border-radius: 12px;
+    border: 1px solid var(--rule); margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1rem;
+  }
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-size: 2.6rem; font-weight: 400;
+    font-style: italic; line-height: 1.1;
+  }
+  h1 em { color: var(--gold); }
+  .lede {
+    font-size: 1.1rem; color: var(--soft);
+    font-style: italic; margin-top: 1rem;
+    max-width: 720px;
+  }
+  .question-card {
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+  }
+  .question-num {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--gold); font-weight: 600;
+    font-size: 0.85rem; letter-spacing: 0.1em;
+  }
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.4rem; font-weight: 500;
+    margin: 0.4rem 0 1rem;
+  }
+  .question-meta {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    margin-top: 1rem; padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    font-size: 0.92rem;
+  }
+  .meta-label {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--soft); font-size: 0.78rem;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin-bottom: 0.3rem;
+  }
+  code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.88rem;
+    background: var(--cream);
+    padding: 2px 6px; border-radius: 4px;
+    color: var(--ink);
+  }
+  .footer {
+    text-align: center; color: var(--soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.82rem; padding: 2rem;
+    margin-top: 2rem; border-top: 2px solid var(--ink);
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="cover">
+    <div class="eyebrow">ARTI · Təlim Texnologiyaları Mərkəzi · 2026</div>
+    <h1>Klient <em>sualları</em></h1>
+    <p class="lede">
+      Direktor müavini tərəfindən sifariş edilən və Offline Agent-də
+      birbaşa cavablandırılan 10 analitik sorğu. Hər sual müvafiq
+      cədvəl və SQL ilə dəstəklənir.
+    </p>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №1</div>
+    <h2>Əsas və ya əlavə iş yerlərində işləmə</h2>
+    <p>İşçilərin ad, soyad və FİN kodu əks olunmaqla əsas və ya əlavə iş yerlərində işləməsi.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>payroll.emek_haqqi.is_yeri</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026 (donem_id=18)
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №2</div>
+    <h2>Faktiki iş günü</h2>
+    <p>İşçilərin ad, soyad və FİN kodu əks olunmaqla faktiki neçə gün işlədikləri.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>hr.tabel_aylik.faktiki_gun</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №3</div>
+    <h2>Büdcədən maliyyələşən + layihə işçiləri</h2>
+    <p>İşçilərin layihəsi ilə birlikdə ad, soyad və FİN kodu əks olunmaqla büdcədən maliyyələşən əməkdaşların siyahısı.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>budce_meblegi &gt; 0 OR muqavile_tipi_id = 5</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №4</div>
+    <h2>Kart hesablarının siyahısı</h2>
+    <p>İşçilərin ad, soyad və FİN kodu əks olunmaqla kart hesablarının siyahısı.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>bank_kodu, hesab_nomresi</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №5</div>
+    <h2>Qadın işçilərin əmək haqqları</h2>
+    <p>Qadın işçilərin ad, soyad və FİN kodu əks olunmaqla hesablanmış əmək haqqları məlumatı.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>iscci.cinsi = 'qadın'</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №6</div>
+    <h2>Hər ay üzrə vergidən azad məbləğlər</h2>
+    <p>Hər ay üzrə gəlir vergisindən azad olan məbləğlər və işçilərin sayı.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Hüquqi əsas</div>
+        AZ Vergi Məcəlləsi 102.1
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        2026 (12 ay)
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №7</div>
+    <h2>Tibbi sığortadan azad olan məbləğlər</h2>
+    <p>İcbari tibbi sığortaya cəlb olmayan məbləğlərin cəmi və işçi sayı – aylar üzrə.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>tibbi_sigorta = 0</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        2026 (12 ay)
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №8</div>
+    <h2>Sosial sığortadan azad olan məbləğlər</h2>
+    <p>Məcburi sosial sığorta haqqına cəlb olmayan məbləğlərin cəmi və işçi sayı – aylar üzrə.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>sosial_sigorta = 0</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        2026 (12 ay)
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №9</div>
+    <h2>Əmək haqqısı 501-550 olan əməkdaşlar</h2>
+    <p>Əmək haqqısı 501-550 olan əməkdaşların sayı və bu əməkdaşlar içində qadınların sayı.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>brut_eh BETWEEN 501 AND 550</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        Aprel 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="question-card">
+    <div class="question-num">SUAL №10</div>
+    <h2>Aylıq işə qəbul olunanlar</h2>
+    <p>Ay ərzində işə qəbul olmuş əməkdaşların siyahısı (ad, soyad, FİN kod) və hesablanmış əmək haqqları.</p>
+    <div class="question-meta">
+      <div>
+        <div class="meta-label">Mənbə</div>
+        <code>reyestr.ise_baslama_tarixi</code>
+      </div>
+      <div>
+        <div class="meta-label">Filtr</div>
+        İl + Ay (parametrik)
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Tariyel Talıbov · ARTI · 2026<br>
+    Offline Agent · http://localhost:4570 · "Klient sualları" tab
+  </div>
+
+</div>
+</body>
+</html>

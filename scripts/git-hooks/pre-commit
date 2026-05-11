@@ -1,0 +1,44 @@
+#!/usr/bin/env bash
+# ════════════════════════════════════════════════════════════════════════
+# pre-commit hook — şəxsi məlumat və API açarlarının commit-ə düşməsini bloklayır
+#
+# Wire: git config core.hooksPath scripts/git-hooks   (bootstrap.sh edir)
+# Bypass (TƏHLÜKƏLİ): git commit --no-verify
+# ════════════════════════════════════════════════════════════════════════
+set -e
+
+STAGED=$(git -c core.quotePath=false diff --cached --name-only --diff-filter=ACMR 2>/dev/null)
+[[ -z "$STAGED" ]] && exit 0
+
+problems=0
+
+# ── Excel: yalnız Numuneler/ və README.md icazəlidir ─────────────────────
+excel_leak=$(echo "$STAGED" \
+  | grep -E '^Excel_Fayllar/' \
+  | grep -vE '^Excel_Fayllar/(Numuneler/|README\.md$)' \
+  || true)
+if [[ -n "$excel_leak" ]]; then
+  echo "❌ Excel commit BLOKLANDI — şəxsi maaş/işçi məlumatı:"
+  echo "$excel_leak" | sed 's/^/   → /'
+  problems=$((problems+1))
+fi
+
+# ── .env: yalnız *.env.example icazəlidir ───────────────────────────────
+env_leak=$(echo "$STAGED" \
+  | grep -E '(^|/)\.env(\.[^/]*)?$' \
+  | grep -vE '\.env\.example$' \
+  || true)
+if [[ -n "$env_leak" ]]; then
+  echo "❌ .env commit BLOKLANDI — API açarı / DB parolu:"
+  echo "$env_leak" | sed 's/^/   → /'
+  problems=$((problems+1))
+fi
+
+if [[ $problems -gt 0 ]]; then
+  echo ""
+  echo "Bu məlumat git tarixinə getməməlidir. Seçimlər:"
+  echo "  • Stage-dən çıxar:  git reset HEAD <fayl>"
+  echo "  • Tam sil:          git rm --cached <fayl>"
+  echo "  • Bypass (TƏHLÜKƏLİ): git commit --no-verify"
+  exit 1
+fi

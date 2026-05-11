@@ -1,0 +1,128 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   Editorial Finance — TTM_TAM_Claude
+   Tariyel üçün böyük və oxunaqlı fontlarla
+   ═══════════════════════════════════════════════════════════ */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply font-sans text-base text-navy-900 bg-cream-100;
+    font-feature-settings: "kern", "liga", "calt", "ss01", "ss02";
+    background-image:
+      radial-gradient(at 0% 0%,    rgba(180, 83, 9, 0.04) 0px, transparent 40%),
+      radial-gradient(at 100% 0%,  rgba(10, 37, 64, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(180, 83, 9, 0.02) 0px, transparent 50%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-medium tracking-tight text-navy-900;
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 12px; height: 12px; }
+  ::-webkit-scrollbar-track { background: theme('colors.cream.100'); }
+  ::-webkit-scrollbar-thumb {
+    background: theme('colors.navy.200');
+    border-radius: 6px;
+    border: 2px solid theme('colors.cream.100');
+  }
+  ::-webkit-scrollbar-thumb:hover { background: theme('colors.navy.400'); }
+
+  /* Selection */
+  ::selection { background: theme('colors.gold.200'); color: theme('colors.navy.900'); }
+
+  /* Number tabular figures */
+  .tabular { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  /* Editorial card */
+  .ed-card {
+    @apply bg-white rounded-card shadow-card border border-navy-100/60
+           transition-all duration-300;
+  }
+  .ed-card:hover { @apply shadow-hover; }
+
+  /* Section header */
+  .ed-eyebrow {
+    @apply text-xs font-mono font-medium tracking-[0.2em] uppercase
+           text-gold-600;
+  }
+
+  /* Display number (KPI) */
+  .ed-number {
+    @apply font-display font-medium tabular text-navy-900
+           tracking-tight leading-none;
+  }
+
+  /* Editorial input */
+  .ed-input {
+    @apply w-full px-4 py-3 text-base bg-white border border-navy-200
+           rounded-soft text-navy-900 placeholder-navy-300
+           focus:outline-none focus:ring-2 focus:ring-gold-500/30
+           focus:border-gold-500 transition-all;
+  }
+
+  /* Editorial button */
+  .ed-btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 text-base font-medium
+           bg-navy-900 text-cream-50
+           rounded-soft shadow-editorial
+           hover:bg-navy-800 hover:shadow-hover
+           active:scale-[0.98]
+           transition-all duration-200;
+  }
+
+  .ed-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 text-base font-medium
+           bg-cream-50 text-navy-900 border border-navy-200
+           rounded-soft
+           hover:bg-cream-100 hover:border-navy-300
+           transition-all duration-200;
+  }
+
+  .ed-btn-gold {
+    @apply inline-flex items-center justify-center gap-2
+           px-6 py-3 text-base font-medium
+           bg-gold-600 text-white
+           rounded-soft shadow-editorial
+           hover:bg-gold-700 hover:shadow-hover
+           transition-all duration-200;
+  }
+
+  /* Decorative serif divider */
+  .ed-divider {
+    @apply flex items-center gap-4 text-gold-600;
+  }
+  .ed-divider::before, .ed-divider::after {
+    content: '';
+    @apply flex-1 h-px bg-gold-300;
+  }
+
+  /* Status pills */
+  .pill-active   { @apply text-xs font-medium px-3 py-1 rounded-full bg-forest-500/10 text-forest-600; }
+  .pill-pending  { @apply text-xs font-medium px-3 py-1 rounded-full bg-gold-100 text-gold-700; }
+  .pill-error    { @apply text-xs font-medium px-3 py-1 rounded-full bg-red-100 text-red-700; }
+  .pill-info     { @apply text-xs font-medium px-3 py-1 rounded-full bg-navy-100 text-navy-700; }
+}
+
+@layer utilities {
+  /* Decorative paper texture */
+  .paper-texture {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+}

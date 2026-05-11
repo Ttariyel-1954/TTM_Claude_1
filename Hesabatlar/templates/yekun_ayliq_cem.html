@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="az">
+<head><meta charset="UTF-8"><title>Yekun — {{hesabat_dovru}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css"></head>
+<body><div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>Hesabat:</strong> Aylıq yekun</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">YEKUN AYLIQ HESABAT</div>
+  <h1>Əmək haqqı yekunu</h1>
+  <div class="period">{{hesabat_dovru}}</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> "Mühasibat uçotu haqqında" qanun, maddə 15.
+  Direktor və baş mühasib tərəfindən imzalanaraq maliyyə-uçot sənədlərinə əlavə edilir.
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">1. İşçi heyəti</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="label">Ümumi işçi</div><div class="value">{{umumi_isci}}</div></div>
+  <div class="kpi-card"><div class="label">Cins bölgüsü</div><div class="value">♀ {{qadin}} · ♂ {{kisi}}</div></div>
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">2. Hesablamalar</h2>
+
+<table class="report-table">
+  <tr><td>Tarif əmək haqqı</td><td class="num">{{tarif_cemi}}</td></tr>
+  <tr><td>Mükafat</td><td class="num">{{mukafat_cemi}}</td></tr>
+  <tr class="total"><td>Cəmi brut</td><td class="num">{{brut_cemi}}</td></tr>
+</table>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">3. Tutulmalar</h2>
+
+<table class="report-table">
+  <tr><td>Gəlir vergisi (14%)</td><td class="num">{{vergi}}</td></tr>
+  <tr><td>Sosial sığorta (3%)</td><td class="num">{{dsmf}}</td></tr>
+  <tr><td>İşsizlik sığortası (0.5%)</td><td class="num">{{issizlik}}</td></tr>
+  <tr><td>Tibbi sığorta (2%)</td><td class="num">{{tibbi}}</td></tr>
+  <tr class="total"><td>Cəmi tutulmalar</td><td class="num">{{cemi_tutulma}}</td></tr>
+</table>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">4. Yekun ödəniş</h2>
+
+<div style="background: #F2EBDD; padding: 14pt 18pt; border: 1pt solid #1a1a1a; margin: 12pt 0;">
+  <div style="font-family: Inter, sans-serif; font-size: 9pt; letter-spacing: 0.1em; text-transform: uppercase; color: #555;">NET ÖDƏNİŞ MƏBLƏĞİ</div>
+  <div style="font-size: 22pt; font-weight: bold; margin-top: 4pt;">{{net_odenis}}</div>
+</div>
+
+<div class="signature-block">
+  <h3 style="font-size: 11pt; margin-bottom: 8pt; font-family: Inter, sans-serif;">İmzalar və təsdiq</h3>
+  <div class="signature-grid">
+    <div class="signature-box"><div class="role">Direktor</div><div class="name">_____________________<br>(imza, ad, soyad)</div></div>
+    <div class="signature-box"><div class="role">Baş mühasib</div><div class="name">_____________________<br>(imza, ad, soyad)</div></div>
+  </div>
+  <div class="muher-yeri">M.Y.</div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div></body></html>

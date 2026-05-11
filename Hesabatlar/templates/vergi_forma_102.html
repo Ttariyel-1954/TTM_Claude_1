@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="az">
+<head><meta charset="UTF-8"><title>Vergi Forma 102 — {{hesabat_dovru}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css"></head>
+<body><div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>VÖEN:</strong> {{voen}}<br><strong>Hesabat:</strong> Aylıq</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">FORMA № 102</div>
+  <h1>Aylıq gəlir vergisi hesabatı</h1>
+  <div class="period">{{hesabat_dovru}}</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> Azərbaycan Respublikası Vergi Məcəlləsi, maddə 101 — fiziki şəxslərin əmək haqqından gəlir vergisi.
+  200 AZN-dək — 0%; 200 AZN-dən artıq — 14%. Hesabat <strong>növbəti ayın 20-dək</strong> DVS-ə təqdim olunur.
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">Vergi pillələrinə görə bölgü</h2>
+
+<table class="report-table">
+  <thead>
+    <tr><th>Qrup</th><th class="num">İşçi sayı</th><th class="num">Cəmi brut</th><th class="num">Cəmi vergi</th><th class="num">Orta vergi</th></tr>
+  </thead>
+  <tbody>{{qrup_satirlari}}</tbody>
+  <tfoot>
+    <tr class="total">
+      <td>YEKUN CƏM</td>
+      <td class="num">{{yekun_isci}}</td>
+      <td class="num">{{yekun_brut}}</td>
+      <td class="num">{{yekun_vergi}}</td>
+      <td class="num">—</td>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="signature-block">
+  <div class="signature-grid">
+    <div class="signature-box"><div class="role">Direktor</div><div class="name">_____________________</div></div>
+    <div class="signature-box"><div class="role">Baş mühasib</div><div class="name">_____________________</div></div>
+  </div>
+  <div class="muher-yeri">M.Y.</div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div></body></html>

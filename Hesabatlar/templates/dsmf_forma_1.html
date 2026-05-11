@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<title>DSMF Forma 1 — {{hesabat_dovru}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css">
+</head>
+<body>
+<div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>VÖEN:</strong> {{voen}}<br><strong>Hesabat:</strong> Aylıq</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">FORMA DSMF-1</div>
+  <h1>Aylıq sosial sığorta hesabatı</h1>
+  <div class="period">{{hesabat_dovru}}</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> "Sosial sığorta haqqında" Azərbaycan Respublikasının Qanunu (18.02.1997, № 250-IQ).
+  İşçi tərəfindən brut maaşdan <strong>3% sosial sığorta haqqı</strong>, işəgötürən tərəfindən isə <strong>22%</strong> ödənilir.
+  Bu hesabat növbəti ayın <strong>15-i</strong>nə qədər DSMF-ə təqdim olunmalıdır.
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">1. Ümumi göstəricilər</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="label">İşçi sayı</div><div class="value">{{isci_sayi}}</div></div>
+  <div class="kpi-card"><div class="label">Cəmi əmək haqqı (brut)</div><div class="value">{{cemi_brut}}</div></div>
+  <div class="kpi-card"><div class="label">İşçi 3% — Faktiki</div><div class="value">{{dsmf_3}}</div></div>
+  <div class="kpi-card"><div class="label">İşçi 3% — Gözlənilən</div><div class="value">{{gozlenilen}}</div></div>
+  <div class="kpi-card" style="grid-column: span 2;"><div class="label">İşəgötürən 22% (məlumat üçün)</div><div class="value">{{isegoturen_22}}</div></div>
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">2. Cins üzrə bölgü</h2>
+
+<table class="report-table">
+  <thead>
+    <tr><th>Cinsi</th><th class="num">İşçi sayı</th><th class="num">Cəmi brut</th><th class="num">DSMF (3%)</th></tr>
+  </thead>
+  <tbody>
+    {{cins_satirlari}}
+  </tbody>
+</table>
+
+<div class="signature-block">
+  <h3 style="font-size: 11pt; margin-bottom: 8pt; font-family: Inter, sans-serif;">İmzalar</h3>
+  <div class="signature-grid">
+    <div class="signature-box">
+      <div class="role">Direktor</div>
+      <div class="name">_____________________</div>
+    </div>
+    <div class="signature-box">
+      <div class="role">Baş mühasib</div>
+      <div class="name">_____________________</div>
+    </div>
+  </div>
+  <div class="muher-yeri">M.Y.</div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div>
+</body>
+</html>

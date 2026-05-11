@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="az">
+<head><meta charset="UTF-8"><title>DSK 1-Ə — {{hesabat_dovru}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css"></head>
+<body><div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>Hesabat:</strong> Aylıq · DSK</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">FORMA 1-Ə</div>
+  <h1>Aylıq əmək haqqı statistikası</h1>
+  <div class="period">{{hesabat_dovru}}</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> "Dövlət statistikası haqqında" qanun (1994) və DSK qaydaları.
+  Forma <strong>növbəti ayın 8-dək</strong> Dövlət Statistika Komitəsinə təqdim olunur.
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">1. Ümumi göstəricilər</h2>
+
+<div class="kpi-grid">
+  <div class="kpi-card"><div class="label">Orta işçi sayı</div><div class="value">{{orta_isci}}</div></div>
+  <div class="kpi-card"><div class="label">Əmək haqqı fondu</div><div class="value">{{eh_fondu}}</div></div>
+  <div class="kpi-card"><div class="label">Qadın işçilər</div><div class="value">{{qadin_say}}</div></div>
+  <div class="kpi-card"><div class="label">Kişi işçilər</div><div class="value">{{kisi_say}}</div></div>
+  <div class="kpi-card"><div class="label">Orta brut maaş</div><div class="value">{{orta_brut}}</div></div>
+  <div class="kpi-card"><div class="label">Orta net maaş</div><div class="value">{{orta_net}}</div></div>
+</div>
+
+<h2 style="font-size: 12pt; margin: 16pt 0 8pt; font-family: Inter, sans-serif;">2. Vəzifə üzrə bölgü (Top 20)</h2>
+
+<table class="report-table">
+  <thead>
+    <tr><th>Vəzifə</th><th class="num">İşçi</th><th class="num">Cəmi brut</th><th class="num">Orta brut</th></tr>
+  </thead>
+  <tbody>{{vezife_satirlari}}</tbody>
+</table>
+
+<div class="signature-block">
+  <div class="signature-grid">
+    <div class="signature-box"><div class="role">Direktor</div><div class="name">_____________________</div></div>
+    <div class="signature-box"><div class="role">Baş mühasib</div><div class="name">_____________________</div></div>
+  </div>
+  <div class="muher-yeri">M.Y.</div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div></body></html>

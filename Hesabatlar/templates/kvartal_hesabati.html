@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="az">
+<head><meta charset="UTF-8"><title>{{kvartal_no}} {{il}}</title>
+<link rel="stylesheet" href="../../templates/_styles.css"></head>
+<body><div class="page">
+
+<header class="doc-header">
+  <div class="org-line-1">{{parent}}</div>
+  <div class="org-line-2">{{muessise_ad}}</div>
+  <div class="meta">
+    <div><strong>Sənəd №:</strong> {{sened_no}}<br><strong>Tarix:</strong> {{sened_tarixi}}</div>
+    <div><strong>Hesabat:</strong> Kvartal · Maliyyə Nazirliyi</div>
+  </div>
+</header>
+
+<div class="doc-title">
+  <div class="form-no">KVARTAL HESABATI</div>
+  <h1>{{kvartal_no}} {{il}}-cü il</h1>
+  <div class="period">3 ay üzrə yekun</div>
+  <hr>
+</div>
+
+<div class="legal-ref">
+  <strong>Hüquqi əsas:</strong> "Büdcə sistemi haqqında" qanun, maddə 14.
+  Hər kvartalın sonundan <strong>25 gün ərzində</strong> Maliyyə Nazirliyinə təqdim olunur.
+</div>
+
+<table class="report-table">
+  <thead>
+    <tr><th>Ay</th><th class="num">İşçi</th><th class="num">Brut</th><th class="num">Vergi</th><th class="num">DSMF</th><th class="num">Net</th></tr>
+  </thead>
+  <tbody>{{ay_satirlari}}</tbody>
+  <tfoot>
+    <tr class="total">
+      <td>{{kvartal_no}} {{il}} — CƏMİ</td>
+      <td class="num">{{yekun_isci}}</td>
+      <td class="num">{{yekun_brut}}</td>
+      <td class="num">{{yekun_vergi}}</td>
+      <td class="num">{{yekun_dsmf}}</td>
+      <td class="num">{{yekun_net}}</td>
+    </tr>
+  </tfoot>
+</table>
+
+<div class="signature-block">
+  <div class="signature-grid">
+    <div class="signature-box"><div class="role">Direktor</div><div class="name">_____________________</div></div>
+    <div class="signature-box"><div class="role">Baş mühasib</div><div class="name">_____________________</div></div>
+  </div>
+  <div class="muher-yeri">M.Y.</div>
+</div>
+
+<footer class="doc-footer">
+  <div>{{muessise_ad}}</div>
+  <div>{{sened_no}}</div>
+</footer>
+
+</div></body></html>
