@@ -1,242 +1,227 @@
-# TTM_TAM_Claude
+# TTM_TAM — Universal AI Analytical Agent
 
-> **Təlim Texnologiyaları Mərkəzi (ARTI)** — Buxalteriya analitik sistemi
-> 
-> **Versiya:** v1.0 (Stable, Production)
-> **Dövrlər:** Yanvar–Aprel 2026 (4 ay, donem_id 15–18)
-> **Platforma:** macOS + Windows
+> Azərbaycan Respublikası Təhsil İnstitutu (ARTI) üçün hazırlanmış əmək haqqı və personal idarəetmə analitika platforması.
+> **Stack:** R Shiny + PostgreSQL + Node.js + Claude API
 
 ---
 
-## 📦 Sistem komponentləri
+## 📋 Layihə haqqında
 
-| Komponent | Texnologiya | Port | Təyinatı |
+TTM_TAM (Təmir-Tikinti Müəssisəsi — Tam Analitik Modul) — Təmir-Tikinti İdarəsinin əmək haqqı, personal və müqavilə məlumatlarını analiz edən universal AI agent sistemidir.
+
+### Əsas komponentlər
+
+| Komponent | Port | Texnologiya | Təyinat |
 |---|---|---|---|
-| **🚀 Launcher** | R Shiny | 3138 | Mərkəzi idarəetmə paneli |
-| **📊 TTM_TAM Dashboard** | React + Node.js + PostgreSQL | 5173 | Əsas baza idarəetmə paneli |
-| **📈 Offline Agent** | R Shiny | 4570 | **50 hazır sorğu** + analitika |
-| **🤖 Online Agent** | R Shiny + Claude API | 4571 | AI analitik agent (təbii dildə sual) |
-| **📄 Hesabatlar** | R + DOCX/PDF | – | DSMF, Vergi 102, ƏM 70 və s. |
+| **Offline_Agent** | 4570 | R Shiny | 58 hazır sorğu (5 kateqoriya), Excel/CSV/TSV ixrac |
+| **Online_Agent** | 4571 | R Shiny + Claude API | Təbii dildə soruşma, AI-driven SQL yaradılması |
+| **Launcher** | 3838 | R Shiny | Mərkəzi idarəetmə paneli |
+| **TTM_TAM_Claude Backend** | 3001 | Node.js + Express | REST API |
+| **TTM_TAM_Claude Frontend** | 5173 | React + Vite + Tailwind | Modern web UI |
+
+### Əsas funksiyalar
+
+**Offline_Agent (58 sorğu):**
+- 💰 Maliyyə (20 sorğu): əmək haqqı statistikası, vergi hesabı, ödəmələr
+- 👥 HR (10 sorğu): işçi profili, müqavilə tarixi, kateqoriya analizi
+- 🕐 Tabel (10 sorğu): iş günləri, qaim/qiyabi, məzuniyyət
+- ⚖️ Az qanunvericilik (8 sorğu): DSMF, vergi forma 102, dövlət hesabatları
+- 👨‍💼 Klient sualları (10 sorğu): bank hesabları, qadın işçilər, kart paylanması
+
+**Online_Agent:**
+- Azərbaycan dilində sual qoyma
+- Claude Sonnet 4.5 ilə SQL yaradılması
+- 8 təhlükəsizlik filterı (yalnız oxuma sorğusu)
+- Cost (xərc) hesablanması
 
 ---
 
-## 🎯 Sual sistemi (50 sorğu)
+## 🚀 Quraşdırma
 
-| Kateqoriya | Sayı | Mövzular |
-|---|---|---|
-| 💰 **Maliyyə** | 20 | Əmək haqqı, vergi, DSMF, sığorta, net |
-| 👥 **HR** | – | İşçi statistikası, profil |
-| 🕐 **Tabel** | – | İş günləri, saatlar |
-| ⚖ **Az qanunvericilik** | 8 | DSMF, Vergi Məcəlləsi |
-| 🧾 **Klient sualları** | **10** | Direktor müavini sifarişi |
+Sənin əməliyyat sistemin üçün təlimat:
 
-### Klient sualları (Q41–Q50)
+- 🖥️ **macOS:** [INSTALL_MAC.md](docs/INSTALL_MAC.md)
+- 🪟 **Windows:** [INSTALL_WINDOWS.md](docs/INSTALL_WINDOWS.md)
 
-1. Q41 — Əsas və ya əlavə iş yerlərində işləmə
-2. Q42 — Faktiki iş günü
-3. Q43 — Layihə + büdcədən maliyyələşən işçilər
-4. Q44 — Kart hesablarının siyahısı
-5. Q45 — Qadın işçilərin əmək haqqları
-6. Q46 — Vergidən azad məbləğlər (aylar üzrə)
-7. Q47 — Tibbi sığortadan azad məbləğlər
-8. Q48 — Sosial sığortadan azad məbləğlər
-9. Q49 — Maaşı 501-550 olan əməkdaşlar
-10. Q50 — Aylıq işə qəbul olunanlar
-
-Hər sual üçün: 📋 Cədvəl · 📈 Qrafik · 💻 SQL kod + 📊 Excel/CSV/TSV ixrac (bütün sətirlər).
+Hər iki sənəd **çox detallı**, A-dan Z-ə addım-addım hazırlanıb. Heç bir proqramlaşdırma təcrübəsi tələb olunmur.
 
 ---
 
-## 🚀 Sürətli başlanğıc
+## ⚡ Tez başlatma (artıq quraşdırılmış sistem üçün)
 
-### macOS
+### macOS:
 
 ```bash
-git clone https://github.com/Ttariyel-1954/TTM_Claude_1.git ~/Desktop/TTM_Claude_1
-cd ~/Desktop/TTM_Claude_1
-bash scripts/bootstrap.sh
+# Offline_Agent
+cd ~/Desktop/TTM_Claude_1/Offline_Agent
+Rscript -e "shiny::runApp(port = 4570, launch.browser = TRUE)"
+
+# Online_Agent (yeni Terminal pəncərəsi)
+cd ~/Desktop/TTM_Claude_1/Online_Agent
+Rscript -e "shiny::runApp(port = 4571, launch.browser = TRUE)"
 ```
 
-### Windows
+### Windows (PowerShell):
 
 ```powershell
-# PowerShell-i Administrator kimi aç
-git clone https://github.com/Ttariyel-1954/TTM_Claude_1.git C:\Users\$env:USERNAME\Desktop\TTM_Claude_1
-cd C:\Users\$env:USERNAME\Desktop\TTM_Claude_1
-.\scripts\bootstrap-windows.ps1
+# Offline_Agent
+cd C:\Users\$env:USERNAME\Desktop\TTM_Claude_1\Offline_Agent
+Rscript -e "shiny::runApp(appDir = getwd(), port = 4570, host = '127.0.0.1', launch.browser = TRUE)"
+
+# Online_Agent (yeni PowerShell pəncərəsi)
+cd C:\Users\$env:USERNAME\Desktop\TTM_Claude_1\Online_Agent
+Rscript -e "shiny::runApp(appDir = getwd(), port = 4571, host = '127.0.0.1', launch.browser = TRUE)"
 ```
 
-Detallı təlimat üçün: [`docs/SETUP_WINDOWS.md`](docs/SETUP_WINDOWS.md) və [`INSTALL_WINDOWS_BOOTSTRAP.md`](INSTALL_WINDOWS_BOOTSTRAP.md).
+Brauzerdə açıq saxla:
+- 📊 http://127.0.0.1:4570 (Offline)
+- 🤖 http://127.0.0.1:4571 (Online)
 
 ---
 
-## 📂 Layihə strukturu
+## 🗃️ Baza strukturu
+
+PostgreSQL 17 baza adı: `TTM_TAM_Claude`
+
+**Sxemalar:**
+- `period` — Aylıq dövrlər
+- `ref` — Referans cədvəlləri (vəzifə, iş məkanı, müqavilə tipi)
+- `hr` — Personal məlumatları (işçi, müqavilə reyestri, tabel)
+- `payroll` — Əmək haqqı və hesablanmalar
+- `audit` — Audit jurnalı
+- `api` — API qeydləri
+
+**Əsas cədvəllər (təxmini həcm):**
+- `hr.iscci` — 3,392 işçi
+- `hr.reyestr` — 14,605 müqavilə
+- `payroll.emek_haqqi` — 13,219 əmək haqqı qeydi
+- `hr.tabel_aylik` — 13,264 tabel qeydi
+- `period.donem` — 5 dövr (Yanvar — May 2026)
+
+---
+
+## 🔐 Mühit dəyişənləri (.env)
+
+⚠️ **Vacib:** `.env` faylları GitHub-a YÜKLƏNMIR (təhlükəsizlik üçün). Hər kompüterdə əl ilə yaradılmalıdır.
+
+Hər tətbiq üçün ayrı `.env`:
+
+```
+Offline_Agent/.env          — DB parametrləri
+Online_Agent/.env            — DB + ANTHROPIC_API_KEY
+TTM_TAM_Claude/backend/.env  — DB parametrləri
+```
+
+Şablonlar: `*.env.example` faylları layihədə var.
+
+**Mac və Windows arasında əsas fərq:**
+
+| Parametr | macOS | Windows |
+|---|---|---|
+| `DB_USER` | `whoami` çıxışı (məs: `royatalibova`) | `postgres` |
+| `DB_PASSWORD` | (boş — trust auth) | `TTM2026` (PostgreSQL quraşdırarkən təyin etdiyin parol) |
+
+---
+
+## 🛠️ Texniki tələblər
+
+| Komponent | Minimum | Tövsiyə |
+|---|---|---|
+| OS | macOS 12+ / Windows 10+ | macOS 14+ / Windows 11 |
+| RAM | 4 GB | 8 GB |
+| Disk | 2 GB boş yer | 5 GB |
+| Git | 2.40+ | 2.50+ |
+| R | 4.3+ | 4.4.3 |
+| Node.js | 18+ | 20 LTS |
+| PostgreSQL | 16+ | 17 |
+| İnternet | Online_Agent üçün lazımdır | — |
+
+---
+
+## 📁 Layihə strukturu
 
 ```
 TTM_Claude_1/
-├── Launcher/              # Mərkəzi idarəetmə paneli (R Shiny)
-├── Offline_Agent/         # 50 sorğu analitika (R Shiny)
-│   ├── R/
-│   │   ├── queries.R      # Bütün 50 sual (QUERIES list)
-│   │   ├── ui_helpers.R   # Sidebar (sticky kateqoriyalar)
-│   │   ├── server_helpers.R # DT cədvəl konfiqurasiyası
-│   │   ├── charts.R       # Plotly qrafiklər
-│   │   ├── theme.R        # Tema və CSS
-│   │   └── db.R           # PostgreSQL bağlantı
-│   └── app.R              # Əsas Shiny tətbiqi
-├── Online_Agent/          # AI analitik agent (Claude API)
-├── TTM_TAM_Claude/        # React Dashboard + Node.js backend
-├── Hesabatlar/            # DOCX/PDF hesabat şablonları
-├── Excel_Fayllar/         # Aylıq Excel fayl giriş yeri (gitignored)
-├── docs/                  # Sənədləşmə
-├── scripts/               # Bootstrap + idarəetmə skriptləri
-│   ├── bootstrap.sh                # macOS quraşdırma
-│   ├── bootstrap-windows.ps1       # Windows quraşdırma
-│   ├── import_all.sh / .ps1        # Bütün dövrləri import
-│   ├── update.sh / .ps1            # Yenilə
-│   ├── check.sh / .ps1             # Sağlamlıq yoxlaması
-│   └── backup.sh                   # Yedəkləmə
-├── start/                 # Tətbiq başlatma skriptləri
-│   ├── start_launcher.bat
-│   ├── start_offline.bat
-│   └── start_online.bat
-├── templates/             # Konfiqurasiya şablonları
-└── README.md
+├── Offline_Agent/          # R Shiny offline analitika (58 sorğu)
+│   ├── app.R
+│   ├── R/                  # Modullar (db, charts, queries, theme...)
+│   ├── www/                # CSS, JS
+│   └── .env                # ⚠ GitHub-da yox
+├── Online_Agent/           # R Shiny + Claude API
+│   ├── app.R
+│   ├── R/                  # SQL safety, NL2SQL, pricing...
+│   └── .env                # ⚠ GitHub-da yox
+├── Launcher/               # Mərkəzi idarəetmə paneli
+│   └── app.R
+├── TTM_TAM_Claude/         # Modern web tətbiq (React + Node.js)
+│   ├── backend/            # Express API
+│   ├── frontend/           # React + Vite
+│   ├── pipeline/           # ETL pipeline (Python + R)
+│   └── sql/                # Sxema və başlanğıc məlumatlar
+├── Hesabatlar/             # PDF hesabat yaradıcısı (DSMF, Forma 102...)
+├── Excel_Fayllar/          # Nümunə fayllar
+├── docs/                   # Sənədlər
+│   ├── INSTALL_MAC.md
+│   ├── INSTALL_WINDOWS.md
+│   └── archive/            # Köhnə tapşırıq sənədləri
+├── scripts/                # Köməkçi skriptlər
+├── start/                  # Windows .bat başladıcılar
+├── templates/              # Şablonlar (.env.example, və s.)
+├── web/                    # Statik HTML demolar
+├── README.md               # Bu fayl
+├── CLAUDE.md               # AI üçün təlimatlar
+├── .gitignore
+├── .gitattributes
+├── bootstrap.sh            # macOS/Linux quraşdırma
+└── bootstrap.ps1           # Windows quraşdırma
 ```
 
 ---
 
-## 🔧 Tələblər
+## 🔄 Mac və Windows arasında köçürmə
 
-### Bütün platformalar
-- **PostgreSQL 17** (database: `TTM_TAM_Claude`)
-- **R 4.4+** (paketlər: `shiny`, `bslib`, `DT`, `plotly`, `openxlsx`, `RPostgres`, `DBI`)
-- **Node.js 20+** (Dashboard üçün)
-- **Python 3.12+** (data pipeline üçün)
-- **Git** (klon və yeniləmə üçün)
-
-### Windows-da əlavə
-- **PowerShell 7+** (icraçı siyasəti `RemoteSigned` olmalıdır)
-- **Chocolatey** (paket meneceri — bootstrap avtomatik quraşdırır)
-
----
-
-## 📥 Yeni dövr import (Excel → PostgreSQL)
-
-Hər ay 3 Excel fayl gəlir:
-- `01-Reyestr.xlsx` (işçi reyestri)
-- `02-Hesablama.xlsx` (əmək haqqı)
-- `03-Tabel.xlsx` (iş günləri)
-
-### Avtomatik import
-
-Launcher-də (port 3138):
-1. **📥 Yeni dövr import** klik
-2. Ay seç (məs. May)
-3. ▶ İmport başlat — pipeline avtomatik işləyir
-
-### Manual import
+Layihə **cross-platform**-dur. Bir kompüterdə dəyişiklik etdikdən sonra başqasına köçürmək:
 
 ```bash
-# macOS
-cd ~/Desktop/TTM_Claude_1
-python3 TTM_TAM_Claude/pipeline/python/orchestrator.py --year 2026 --month 5
+# Mac və ya Windows-da
+git add .
+git commit -m "Açıqlayıcı mesaj"
+git push origin main
+
+# Digər kompüterdə
+cd ~/Desktop/TTM_Claude_1  # və ya Windows-da uyğun yol
+git pull origin main
 ```
 
-```powershell
-# Windows
-cd C:\Users\$env:USERNAME\Desktop\TTM_Claude_1
-python TTM_TAM_Claude\pipeline\python\orchestrator.py --year 2026 --month 5
-```
+⚠️ **`.env` faylları köçürülmür** — hər kompüterdə əl ilə yaradılır (təhlükəsizlik üçün).
 
 ---
 
-## 🔑 Konfiqurasiya
+## 🆘 Problem həlli
 
-### `.env` faylları (gitignored — manual yaradılmalı)
-
-`templates/` qovluğunda nümunələr var:
-
-```bash
-# Online Agent üçün Claude API açarı
-cp templates/Online_Agent.env.example Online_Agent/.env
-# Sonra .env-i redaktə edin və ANTHROPIC_API_KEY əlavə edin
-
-# Backend üçün PostgreSQL parametrləri
-cp templates/backend.env.example TTM_TAM_Claude/backend/.env
-```
-
-### PostgreSQL parametrləri
-
-| Platform | İstifadəçi | Parol |
-|---|---|---|
-| macOS (Homebrew) | `royatalibova` (sistem user) | (boş) |
-| Windows | `postgres` | `postgres` |
-
-Database adı hər iki platformada: **`TTM_TAM_Claude`**
+- macOS problemləri: [INSTALL_MAC.md → Hissə 6](docs/INSTALL_MAC.md#hissə-6--problem-həlli-faq)
+- Windows problemləri: [INSTALL_WINDOWS.md → Hissə 6](docs/INSTALL_WINDOWS.md#hissə-6--problem-həlli-faq)
 
 ---
 
-## 📊 Database strukturu
+## 📞 Əlaqə
 
-| Sxema | Cədvəl | Təyinatı |
-|---|---|---|
-| `hr` | `iscci` | İşçi reyestri (FİN, ad, cinsi, doğum tarixi) |
-| `hr` | `reyestr` | Müqavilə qeydləri (donem üzrə) |
-| `hr` | `tabel_aylik` | Aylıq tabel (faktiki gün, normativ gün) |
-| `hr` | `tabel_gunluk` | Günlük tabel |
-| `payroll` | `emek_haqqi` | Əmək haqqı (brut, net, vergilər, sığortalar) |
-| `period` | `donem` | Dövrlər (id 15–18 = Yanvar–Aprel 2026) |
-| `ref` | `vezife` | 129 vəzifə |
-| `ref` | `is_mekani` | 14 iş məkanı |
-| `ref` | `muqavile_tipi` | 5 müqavilə tipi |
-| `ref` | `sened_tipi` | 6 sənəd tipi |
-
----
-
-## 🆕 Son dəyişikliklər
-
-### v1.0 (May 2026) — Production stable
-
-- ✅ **10 klient sualı** mövcud `QUERIES` sisteminə inteqrasiya
-- ✅ **Excel ixrac** server-side (bütün sətirlər, bütün 50 sual üçün)
-- ✅ **Sidebar sticky** kateqoriya başlıqları (ümumi scroll)
-- ✅ **Cross-platform Launcher** (macOS + Windows tam dəstək)
-- ✅ **Windows Bootstrap** sistemi (Chocolatey əsasında)
-- ✅ Bütün **AZN simvolu** silindi (ARTI rəsmi tələbi)
-- ✅ **Plotly qrafiklər** klient sualları üçün
-
----
-
-## 🛠 Texniki dəstək
-
-| Problem | Həll |
-|---|---|
-| Klient sualları görünmür | Brauzerdə **Cmd+Shift+R** (hard refresh) |
-| Excel boşdur | Sorğu icra edildimi? **▶ İcra et** klik et |
-| PostgreSQL bağlanmır | `pg_isready` (Mac) və ya `Get-Service postgresql*` (Win) |
-| Port 4570 məşğuldur | `lsof -ti:4570 \| xargs kill -9` (Mac) |
-| Bootstrap işləmir | İcraçı siyasəti: `Set-ExecutionPolicy RemoteSigned -Scope CurrentUser -Force` |
-
----
-
-## 👤 Müəllif
-
-**Tariyel Talıbov** — Direktor müavini  
-Qiymətləndirmə, Təhlil və Monitorinq Şöbəsi  
-**ARTI** — Azerbaycan Respublikası Təhsil İnstitutu
-
-📧 ttariyel@gmail.com  
-🌐 [ttariyel.tech](https://ttariyel.tech)  
-💻 [@Ttariyel-1954](https://github.com/Ttariyel-1954)
+**Müəllif:** Tariyel Talibov (Talıbov Tariyel İsmayıl oğlu)
+**Vəzifə:** Departament Direktor Müavini — Qiymətləndirmə, Təhlil və Monitorinq Departamenti
+**Müəssisə:** Azərbaycan Respublikası Təhsil İnstitutu (ARTI)
+**GitHub:** [@Ttariyel-1954](https://github.com/Ttariyel-1954)
+**Şəxsi sayt:** [ttariyel.tech](https://ttariyel.tech)
 
 ---
 
 ## 📜 Lisenziya
 
-Bu layihə daxili istifadə üçündür. Bütün hüquqlar ARTI-yə məxsusdur.
+Bu layihə şəxsi və klientə təhvil üçündür. Bütün hüquqlar saxlanılır.
+
+© 2026 Tariyel Talibov, ARTI
 
 ---
 
-**Son yenilənmə:** May 2026  
-**Versiya:** v1.0 (Stable)
+**Versiya:** 1.0
+**Son yenilənmə:** 11 May 2026
+**Stack:** R 4.4.3 + Node.js 20 + PostgreSQL 17 + Claude Sonnet 4.5

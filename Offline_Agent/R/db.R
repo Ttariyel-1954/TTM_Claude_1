@@ -1,23 +1,23 @@
 #  ─────────────────────────────────────────────────────────────────────────────
-#  TTM_TAM_Claude — DB qoşulma katmanı (çoxaylı)
+#  TTM_TAM_Claude — DB qoşulma katmanı (cross-platform: Mac/Linux/Windows)
+#  Bütün parametrlər .env faylından oxunur
 #  ─────────────────────────────────────────────────────────────────────────────
 
-DB_CONFIG <- list(
-  dbname = "TTM_TAM_Claude",
-  host   = "localhost",
-  port   = 5432,
-  user   = "royatalibova"
-)
+# .env yüklə (əgər hələ yüklənməyibsə)
+if (Sys.getenv("DB_HOST") == "") {
+  if (file.exists(".env")) readRenviron(".env")
+}
 
 #  Yeni qoşulma yarat
 ttm_connect <- function() {
   DBI::dbConnect(
     RPostgres::Postgres(),
-    dbname = DB_CONFIG$dbname,
-    host   = DB_CONFIG$host,
-    port   = DB_CONFIG$port,
-    user   = DB_CONFIG$user,
-    bigint = "numeric"
+    dbname   = Sys.getenv("DB_NAME", "TTM_TAM_Claude"),
+    host     = Sys.getenv("DB_HOST", "localhost"),
+    port     = as.integer(Sys.getenv("DB_PORT", "5432")),
+    user     = Sys.getenv("DB_USER", "postgres"),
+    password = Sys.getenv("DB_PASSWORD", ""),
+    bigint   = "numeric"
   )
 }
 
@@ -28,7 +28,7 @@ ttm_disconnect <- function(con) {
   }
 }
 
-#  Mövcud dövrlərin siyahısı (sidebar üçün)
+#  Mövcud dövrlərin siyahısı (yalnız verisi olanlar)
 ttm_donemler <- function(con) {
   tryCatch({
     DBI::dbGetQuery(con, "
@@ -41,7 +41,7 @@ ttm_donemler <- function(con) {
   }, error = function(e) data.frame())
 }
 
-#  Mövcud kvartalların siyahısı
+#  Mövcud kvartalların siyahısı (yalnız verisi olanlar)
 ttm_kvartallar <- function(con) {
   tryCatch({
     DBI::dbGetQuery(con, "
