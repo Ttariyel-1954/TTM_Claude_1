@@ -56,3 +56,38 @@ ttm_head <- function() {
     )
   )
 }
+
+
+# ═══════════════════════════════════════════════════════════
+#  Selectize dropdown — maksimum 10 sual göstərir, qalanı scroll
+# ═══════════════════════════════════════════════════════════
+selectize_max_height_css <- function() {
+  tags$style(HTML("
+    /* Selectize açılan menyu — maksimum hündürlük */
+    .selectize-dropdown-content {
+      max-height: 320px !important;  /* təxminən 10 element */
+      overflow-y: auto !important;
+    }
+    
+    /* Hər element üçün hündürlük */
+    .selectize-dropdown-content .option {
+      padding: 8px 12px;
+      line-height: 1.4;
+    }
+    
+    /* Scrollbar gözəl görünüş */
+    .selectize-dropdown-content::-webkit-scrollbar {
+      width: 8px;
+    }
+    .selectize-dropdown-content::-webkit-scrollbar-track {
+      background: #FAF6EF;
+    }
+    .selectize-dropdown-content::-webkit-scrollbar-thumb {
+      background: #C04A22;
+      border-radius: 4px;
+    }
+    .selectize-dropdown-content::-webkit-scrollbar-thumb:hover {
+      background: #9B3A1A;
+    }
+  "))
+}

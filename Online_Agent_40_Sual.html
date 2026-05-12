@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTM_TAM Online_Agent • 40 Demo Sualı • Beynəlxalq Standartlara Uyğun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EF;
+    --bg-alt:#F4EEE2;
+    --paper:#FFFCF6;
+    --ink:#1F2433;
+    --ink-soft:#5A6175;
+    --line:#D9CFB9;
+    --line-soft:#E9DFCB;
+    --accent:#C04A22;
+    --accent-deep:#8C2F12;
+    --blue:#355789;
+    --green:#2D7A3F;
+    --yellow:#B8861F;
+    --purple:#6B4E8C;
+    --teal:#1F7A7A;
+    --rose:#A1364D;
+    --slate:#4A5568;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    font-size:15.5px;
+  }
+
+  .hero{
+    background:linear-gradient(180deg,#F4EEE2 0%,#FAF6EF 100%);
+    border-bottom:1px solid var(--line);
+    padding:64px 0 48px;
+    text-align:center;
+  }
+  .hero-inner{max-width:980px;margin:0 auto;padding:0 32px}
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.74rem;letter-spacing:0.2em;
+    text-transform:uppercase;color:var(--accent);
+    margin-bottom:18px;font-weight:600;
+  }
+  .hero h1{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;font-size:clamp(2rem,4.5vw,3.2rem);
+    line-height:1.1;letter-spacing:-0.02em;margin-bottom:14px;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  .hero-sub{
+    font-family:'Newsreader',Georgia,serif;font-style:italic;
+    font-size:1.15rem;color:var(--ink-soft);
+    max-width:720px;margin:0 auto 24px;line-height:1.5;
+  }
+  .hero-meta{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-top:28px}
+  .hero-meta div{
+    padding:10px 18px;background:var(--paper);
+    border:1px solid var(--line-soft);border-radius:6px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;color:var(--ink-soft);
+  }
+  .hero-meta div strong{color:var(--accent);font-weight:600}
+
+  .container{max-width:1180px;margin:0 auto;padding:48px 32px 80px}
+
+  .filter-bar{
+    background:var(--paper);border:1px solid var(--line);
+    border-radius:10px;padding:18px 22px;
+    margin-bottom:36px;position:sticky;top:12px;z-index:10;
+    box-shadow:0 4px 16px rgba(31,36,51,0.04);
+  }
+  .filter-title{
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+    letter-spacing:0.18em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:12px;font-weight:600;
+  }
+  .filter-pills{display:flex;flex-wrap:wrap;gap:8px}
+  .pill{
+    border:1px solid var(--line);background:white;color:var(--ink-soft);
+    padding:6px 14px;border-radius:20px;font-size:0.82rem;
+    cursor:pointer;transition:all 0.15s;
+    font-family:'Inter',sans-serif;font-weight:500;
+  }
+  .pill:hover{border-color:var(--accent);color:var(--accent)}
+  .pill.active{background:var(--ink);color:white;border-color:var(--ink)}
+  .pill .count{opacity:0.6;font-size:0.72rem;margin-left:4px;font-family:'JetBrains Mono',monospace}
+
+  .cat-section{margin-bottom:48px;scroll-margin-top:120px}
+  .cat-header{
+    display:flex;align-items:baseline;gap:14px;
+    padding-bottom:14px;margin-bottom:24px;
+    border-bottom:2px solid var(--ink);
+  }
+  .cat-letter{
+    font-family:'Newsreader',Georgia,serif;font-style:italic;
+    font-size:2.4rem;font-weight:500;color:var(--accent);line-height:1;
+  }
+  .cat-title{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.65rem;font-weight:500;letter-spacing:-0.01em;
+  }
+  .cat-meta{
+    margin-left:auto;font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;letter-spacing:0.1em;
+    text-transform:uppercase;color:var(--ink-soft);
+  }
+  .cat-desc{
+    font-family:'Newsreader',Georgia,serif;font-style:italic;
+    color:var(--ink-soft);font-size:1rem;
+    margin-top:-8px;margin-bottom:24px;max-width:780px;
+  }
+
+  .q-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));gap:16px}
+
+  .q-card{
+    background:var(--paper);border:1px solid var(--line-soft);
+    border-radius:8px;padding:20px 22px;
+    display:flex;flex-direction:column;gap:12px;
+    transition:all 0.15s;position:relative;
+    border-left:4px solid var(--cat-color,var(--accent));
+  }
+  .q-card:hover{
+    border-color:var(--line);
+    box-shadow:0 6px 20px rgba(31,36,51,0.06);
+    transform:translateY(-2px);
+  }
+  .q-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .q-num{
+    font-family:'JetBrains Mono',monospace;font-size:0.78rem;
+    font-weight:600;color:var(--cat-color,var(--accent));letter-spacing:0.05em;
+  }
+  .q-std{
+    font-family:'JetBrains Mono',monospace;font-size:0.65rem;
+    letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-soft);
+    background:var(--bg-alt);padding:3px 8px;border-radius:3px;
+  }
+  .q-text{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.04rem;line-height:1.45;color:var(--ink);
+    font-weight:400;flex:1;
+  }
+  .q-actions{
+    display:flex;gap:8px;margin-top:6px;
+    padding-top:12px;border-top:1px dashed var(--line-soft);
+  }
+  .btn-copy{
+    flex:1;background:var(--cat-color,var(--accent));color:white;
+    border:none;padding:8px 14px;border-radius:5px;cursor:pointer;
+    font-family:'Inter',sans-serif;font-size:0.82rem;font-weight:600;
+    transition:all 0.15s;
+    display:flex;align-items:center;justify-content:center;gap:6px;
+  }
+  .btn-copy:hover{filter:brightness(1.1)}
+  .btn-copy.copied{background:var(--green)}
+
+  .cat-A{--cat-color:var(--blue)}
+  .cat-B{--cat-color:var(--accent)}
+  .cat-C{--cat-color:var(--green)}
+  .cat-D{--cat-color:var(--purple)}
+  .cat-E{--cat-color:var(--teal)}
+  .cat-F{--cat-color:var(--yellow)}
+  .cat-G{--cat-color:var(--rose)}
+  .cat-H{--cat-color:var(--slate)}
+
+  footer{
+    background:var(--bg-alt);border-top:1px solid var(--line);
+    padding:36px 32px;text-align:center;
+    color:var(--ink-soft);font-size:0.86rem;
+  }
+  footer strong{color:var(--ink);font-weight:600}
+
+  .hidden{display:none !important}
+
+  .top-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:32px}
+  @media(max-width:760px){.top-stats{grid-template-columns:repeat(2,1fr)}}
+  .stat-card{
+    background:var(--paper);border:1px solid var(--line-soft);
+    border-radius:8px;padding:18px 20px;
+  }
+  .stat-card .num{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:2.2rem;font-weight:500;color:var(--accent);line-height:1;
+  }
+  .stat-card .lbl{
+    font-family:'JetBrains Mono',monospace;font-size:0.7rem;
+    letter-spacing:0.12em;text-transform:uppercase;
+    color:var(--ink-soft);margin-top:6px;
+  }
+
+  @media print{
+    .filter-bar{display:none}
+    .q-card{break-inside:avoid;page-break-inside:avoid}
+    .btn-copy{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Online_Agent • Demo Sualları</div>
+    <h1>40 Sual — <em>Beynəlxalq mühasibatlıq standartlarına uyğun</em></h1>
+    <p class="hero-sub">TTM_TAM Online AI Agent-in tam funksional imkanlarını nümayiş etdirən, IAS 1, IAS 12, IAS 19, IFRS S1/S2 standartlarına əsaslanan analitik suallar toplusu. Hər sual bir kliklə kopyalanır.</p>
+    <div class="hero-meta">
+      <div><strong>40</strong> sual</div>
+      <div><strong>8</strong> kateqoriya</div>
+      <div><strong>IFRS</strong> əsaslı</div>
+      <div><strong>Claude AI</strong> təhlili</div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="top-stats">
+    <div class="stat-card"><div class="num">SQL</div><div class="lbl">Avtomatik yaradılır</div></div>
+    <div class="stat-card"><div class="num">📊</div><div class="lbl">Cədvəl + qrafik</div></div>
+    <div class="stat-card"><div class="num">🤖</div><div class="lbl">AI mətn izahı</div></div>
+    <div class="stat-card"><div class="num">💰</div><div class="lbl">Cost izlənmə</div></div>
+  </div>
+
+  <div class="filter-bar">
+    <div class="filter-title">Kateqoriya filtri</div>
+    <div class="filter-pills">
+      <button class="pill active" data-cat="all">Hamısı <span class="count">40</span></button>
+      <button class="pill" data-cat="A">A · Demoqrafiya <span class="count">5</span></button>
+      <button class="pill" data-cat="B">B · Əmək haqqı strukturu <span class="count">6</span></button>
+      <button class="pill" data-cat="C">C · Müqayisəli analitika <span class="count">5</span></button>
+      <button class="pill" data-cat="D">D · Vergi və ayırmalar <span class="count">5</span></button>
+      <button class="pill" data-cat="E">E · Məhsuldarlıq <span class="count">5</span></button>
+      <button class="pill" data-cat="F">F · Maliyyə hesabatı <span class="count">6</span></button>
+      <button class="pill" data-cat="G">G · ESG açıqlamalar <span class="count">4</span></button>
+      <button class="pill" data-cat="H">H · Risk və uyğunluq <span class="count">4</span></button>
+    </div>
+  </div>
+
+  <section class="cat-section cat-A" id="cat-A" data-cat="A">
+    <div class="cat-header">
+      <div class="cat-letter">A</div>
+      <div class="cat-title">Personel strukturu və demoqrafiya</div>
+      <div class="cat-meta">5 sual · IAS 19</div>
+    </div>
+    <p class="cat-desc">İşçi heyətinin tərkibi, demoqrafik profili və müqavilə strukturu — IAS 19 (Employee Benefits) və ESG açıqlamaları üçün baza məlumatı.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-A" data-cat="A">
+        <div class="q-card-head"><span class="q-num">Q01</span><span class="q-std">IAS 19.5</span></div>
+        <p class="q-text">Hazırkı dövrdə ümumi işçi sayını vəzifə kateqoriyasına görə göstər və hər kateqoriyanın faiz payını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Hazırkı dövrdə ümumi işçi sayını vəzifə kateqoriyasına görə göstər və hər kateqoriyanın faiz payını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-A" data-cat="A">
+        <div class="q-card-head"><span class="q-num">Q02</span><span class="q-std">IFRS S1</span></div>
+        <p class="q-text">Qadın və kişi işçilərin nisbəti hansı vəzifə kateqoriyalarında daha balanslıdır? Cinsiyyət üzrə paylanmanı vəzifə üzrə göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Qadın və kişi işçilərin nisbəti hansı vəzifə kateqoriyalarında daha balanslıdır? Cinsiyyət üzrə paylanmanı vəzifə üzrə göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-A" data-cat="A">
+        <div class="q-card-head"><span class="q-num">Q03</span><span class="q-std">IAS 19.158</span></div>
+        <p class="q-text">İşçilərin yaş qruplarına görə paylanmasını göstər (18-30, 31-45, 46-60, 60+) və hər qrup üçün orta yaş və median yaşı hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="İşçilərin yaş qruplarına görə paylanmasını göstər (18-30, 31-45, 46-60, 60+) və hər qrup üçün orta yaş və median yaşı hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-A" data-cat="A">
+        <div class="q-card-head"><span class="q-num">Q04</span><span class="q-std">IAS 19.8</span></div>
+        <p class="q-text">İşçilərin orta iş stajını hesabla və 5-dən az, 5-10 il, 10-20 il, 20+ il staj qruplarında neçə işçi olduğunu göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="İşçilərin orta iş stajını hesabla və 5-dən az, 5-10 il, 10-20 il, 20+ il staj qruplarında neçə işçi olduğunu göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-A" data-cat="A">
+        <div class="q-card-head"><span class="q-num">Q05</span><span class="q-std">IAS 19.5</span></div>
+        <p class="q-text">Müqavilə növləri (əsas iş yeri / əlavə iş yeri) üzrə işçi paylanmasını göstər və hər kateqoriyanın orta əmək haqqını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Müqavilə növləri (əsas iş yeri / əlavə iş yeri) üzrə işçi paylanmasını göstər və hər kateqoriyanın orta əmək haqqını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-B" id="cat-B" data-cat="B">
+    <div class="cat-header">
+      <div class="cat-letter">B</div>
+      <div class="cat-title">Əmək haqqı strukturu və komponentlər</div>
+      <div class="cat-meta">6 sual · IAS 19 · IFRS 2</div>
+    </div>
+    <p class="cat-desc">Kompensasiya paketinin tam analizi — gross-to-net, komponent strukturu, paylanma metrikləri və pay equity. IAS 19 short-term benefits və IFRS 2 share-based payment açıqlamaları üçün.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q06</span><span class="q-std">IAS 19.9</span></div>
+        <p class="q-text">Cari ayda ümumi əmək haqqı xərclərinin strukturunu göstər: gross, vergi və ayırmalar (DSMF, sığortalar), net məbləğ və hər birinin ümumi xərcdə payı.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari ayda ümumi əmək haqqı xərclərinin strukturunu göstər: gross, vergi və ayırmalar (DSMF, sığortalar), net məbləğ və hər birinin ümumi xərcdə payı.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q07</span><span class="q-std">IAS 1.106</span></div>
+        <p class="q-text">Hər vəzifə kateqoriyası üzrə minimum, maksimum, median və average gross əmək haqqını hesabla və standart deviasiyanı göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Hər vəzifə kateqoriyası üzrə minimum, maksimum, median və average gross əmək haqqını hesabla və standart deviasiyanı göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q08</span><span class="q-std">IAS 19.5</span></div>
+        <p class="q-text">Əmək haqqının komponentlər üzrə paylanmasını göstər: əsas maaş, əlavələr, mükafat, ezamiyyət xərcləri və digər ödənişlər. Hər komponentin ümumi gross-da payını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Əmək haqqının komponentlər üzrə paylanmasını göstər: əsas maaş, əlavələr, mükafat, ezamiyyət xərcləri və digər ödənişlər. Hər komponentin ümumi gross-da payını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q09</span><span class="q-std">IFRS S1.32</span></div>
+        <p class="q-text">Cari ayda ən yüksək gross əmək haqqı alan top 10 işçinin siyahısını, onların vəzifə və iş yerini göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari ayda ən yüksək gross əmək haqqı alan top 10 işçinin siyahısını, onların vəzifə və iş yerini göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q10</span><span class="q-std">Living wage</span></div>
+        <p class="q-text">Cari ayda ən aşağı gross əmək haqqı alan 15 işçinin məbləğini göstər və minimum əmək haqqı dövlət həddi (400 AZN) ilə müqayisə et — uyğunluq yoxlaması.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari ayda ən aşağı gross əmək haqqı alan 15 işçinin məbləğini göstər və minimum əmək haqqı dövlət həddi (400 AZN) ilə müqayisə et — uyğunluq yoxlaması.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-B" data-cat="B">
+        <div class="q-card-head"><span class="q-num">Q11</span><span class="q-std">CEO Pay Ratio</span></div>
+        <p class="q-text">Pay equity ratio hesabla — ən yüksək gross əmək haqqı / median əmək haqqı nisbəti və ən yüksək / ən aşağı nisbəti. SEC-style CEO-to-median worker pay ratio formatında.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Pay equity ratio hesabla — ən yüksək gross əmək haqqı / median əmək haqqı nisbəti və ən yüksək / ən aşağı nisbəti. SEC-style CEO-to-median worker pay ratio formatında.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-C" id="cat-C" data-cat="C">
+    <div class="cat-header">
+      <div class="cat-letter">C</div>
+      <div class="cat-title">Müqayisəli analitika — dövrlər üzrə</div>
+      <div class="cat-meta">5 sual · IAS 1.38</div>
+    </div>
+    <p class="cat-desc">Trend analizi, period-over-period müqayisələri, year-over-year artım göstəriciləri. IAS 1.38 (Comparative Information) və IAS 8 (Accounting Policies) tələbləri.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-C" data-cat="C">
+        <div class="q-card-head"><span class="q-num">Q12</span><span class="q-std">IAS 1.38</span></div>
+        <p class="q-text">Son 5 ayın ümumi əmək haqqı xərclərini ay üzrə göstər və hər ayın əvvəlki aya görə artım faizini hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Son 5 ayın ümumi əmək haqqı xərclərini ay üzrə göstər və hər ayın əvvəlki aya görə artım faizini hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-C" data-cat="C">
+        <div class="q-card-head"><span class="q-num">Q13</span><span class="q-std">IAS 19.158</span></div>
+        <p class="q-text">Hər ayın işçi sayı dəyişməsini göstər — qoşulan (new hires) və ayrılan (terminations) işçilərin sayını, turnover rate-i hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Hər ayın işçi sayı dəyişməsini göstər — qoşulan (new hires) və ayrılan (terminations) işçilərin sayını, turnover rate-i hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-C" data-cat="C">
+        <div class="q-card-head"><span class="q-num">Q14</span><span class="q-std">IAS 19.135</span></div>
+        <p class="q-text">Vəzifə kateqoriyaları üzrə Yanvar 2026 və May 2026 ayları arasında orta əmək haqqı artımını faizlə göstər — wage inflation analizi.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Vəzifə kateqoriyaları üzrə Yanvar 2026 və May 2026 ayları arasında orta əmək haqqı artımını faizlə göstər — wage inflation analizi.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-C" data-cat="C">
+        <div class="q-card-head"><span class="q-num">Q15</span><span class="q-std">IAS 34</span></div>
+        <p class="q-text">Q1 (Yanvar-Mart) və Q2 (Aprel-May) əmək haqqı statistikasını müqayisə et — ümumi xərc, orta əmək haqqı, işçi sayı və vergi yükü.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Q1 (Yanvar-Mart) və Q2 (Aprel-May) əmək haqqı statistikasını müqayisə et — ümumi xərc, orta əmək haqqı, işçi sayı və vergi yükü.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-C" data-cat="C">
+        <div class="q-card-head"><span class="q-num">Q16</span><span class="q-std">IAS 1.106</span></div>
+        <p class="q-text">Hansı vəzifə kateqoriyasında ən yüksək əmək haqqı artımı qeydə alınıb? Bütün vəzifələri Yanvar-May 2026 fərqi ilə sırala (azalan qaydada).</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Hansı vəzifə kateqoriyasında ən yüksək əmək haqqı artımı qeydə alınıb? Bütün vəzifələri Yanvar-May 2026 fərqi ilə sırala (azalan qaydada).">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-D" id="cat-D" data-cat="D">
+    <div class="cat-header">
+      <div class="cat-letter">D</div>
+      <div class="cat-title">Vergi və ayırmalar</div>
+      <div class="cat-meta">5 sual · IAS 12</div>
+    </div>
+    <p class="cat-desc">Gəlir vergisi, sosial sığorta ayırmaları, vergi forma 102 üçün analitika. IAS 12 (Income Taxes) və yerli Azərbaycan vergi qanunvericiliyi tələbləri.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-D" data-cat="D">
+        <div class="q-card-head"><span class="q-num">Q17</span><span class="q-std">IAS 12.79</span></div>
+        <p class="q-text">Cari dövrdə ümumi gəlir vergisi məbləğini hesabla və ümumi gross əmək haqqına nisbətdə effektiv vergi dərəcəsini göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari dövrdə ümumi gəlir vergisi məbləğini hesabla və ümumi gross əmək haqqına nisbətdə effektiv vergi dərəcəsini göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-D" data-cat="D">
+        <div class="q-card-head"><span class="q-num">Q18</span><span class="q-std">IAS 19.16</span></div>
+        <p class="q-text">DSMF (sosial sığorta) ayırmalarının ümumi məbləğini ayrı-ayrılıqda işçi hissəsi və işəgötürən hissəsi olaraq göstər — aylar üzrə paylanma ilə.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="DSMF (sosial sığorta) ayırmalarının ümumi məbləğini ayrı-ayrılıqda işçi hissəsi və işəgötürən hissəsi olaraq göstər — aylar üzrə paylanma ilə.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-D" data-cat="D">
+        <div class="q-card-head"><span class="q-num">Q19</span><span class="q-std">IAS 19.16</span></div>
+        <p class="q-text">İşsizlikdən sığorta və icbari tibbi sığorta ayırmalarının ümumi məbləğini ayrı-ayrılıqda göstər və ümumi sığorta yükünə nisbətini hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="İşsizlikdən sığorta və icbari tibbi sığorta ayırmalarının ümumi məbləğini ayrı-ayrılıqda göstər və ümumi sığorta yükünə nisbətini hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-D" data-cat="D">
+        <div class="q-card-head"><span class="q-num">Q20</span><span class="q-std">IAS 12.81</span></div>
+        <p class="q-text">Vergi rejimi (sadələşdirilmiş və ya digər) üzrə işçi paylanmasını və hər rejimin orta effektiv vergi yükünü göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Vergi rejimi (sadələşdirilmiş və ya digər) üzrə işçi paylanmasını və hər rejimin orta effektiv vergi yükünü göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-D" data-cat="D">
+        <div class="q-card-head"><span class="q-num">Q21</span><span class="q-std">Forma 102</span></div>
+        <p class="q-text">Aylıq Forma 102 hesabatı üçün ümumi məlumat hazırla: vergi tutulan işçi sayı, ümumi gross gəlir, ümumi tutulan vergi, ödəyici eyniləşdirmə nömrəsi sayı.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Aylıq Forma 102 hesabatı üçün ümumi məlumat hazırla: vergi tutulan işçi sayı, ümumi gross gəlir, ümumi tutulan vergi, ödəyici eyniləşdirmə nömrəsi sayı.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-E" id="cat-E" data-cat="E">
+    <div class="cat-header">
+      <div class="cat-letter">E</div>
+      <div class="cat-title">İşçi məhsuldarlığı və iş vaxtı</div>
+      <div class="cat-meta">5 sual · IAS 19</div>
+    </div>
+    <p class="cat-desc">Faktiki və normativ iş günü, qaim/qiyabi analizi, məzuniyyət istifadəsi, xəstəlik günləri və məhsuldarlıq əmsalları. IAS 19 short-term employee benefits açıqlamaları üçün.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-E" data-cat="E">
+        <div class="q-card-head"><span class="q-num">Q22</span><span class="q-std">IAS 19.13</span></div>
+        <p class="q-text">Cari ayda orta faktiki iş günü ilə normativ iş günü arasındakı fərqi vəzifə kateqoriyası üzrə göstər və ümumi itki faizini hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari ayda orta faktiki iş günü ilə normativ iş günü arasındakı fərqi vəzifə kateqoriyası üzrə göstər və ümumi itki faizini hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-E" data-cat="E">
+        <div class="q-card-head"><span class="q-num">Q23</span><span class="q-std">IAS 19.16</span></div>
+        <p class="q-text">Ən çox qaim/qiyabi olan top 10 vəzifə kateqoriyasını göstər və hər birində orta qaim günü sayını hesabla — devamsizlik analizi.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Ən çox qaim/qiyabi olan top 10 vəzifə kateqoriyasını göstər və hər birində orta qaim günü sayını hesabla — devamsizlik analizi.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-E" data-cat="E">
+        <div class="q-card-head"><span class="q-num">Q24</span><span class="q-std">IAS 19.13</span></div>
+        <p class="q-text">Hansı işçilər cari ildə məzuniyyət götürməyib və ya 5-dən az gün götürüb? Tam siyahını vəzifə və iş yeri ilə göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Hansı işçilər cari ildə məzuniyyət götürməyib və ya 5-dən az gün götürüb? Tam siyahını vəzifə və iş yeri ilə göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-E" data-cat="E">
+        <div class="q-card-head"><span class="q-num">Q25</span><span class="q-std">IAS 19.16</span></div>
+        <p class="q-text">Xəstəlik vərəqəsi statistikası — bu il ümumi xəstəlik günü və orta davam müddəti, ən çox xəstələnən vəzifə kateqoriyaları.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Xəstəlik vərəqəsi statistikası — bu il ümumi xəstəlik günü və orta davam müddəti, ən çox xəstələnən vəzifə kateqoriyaları.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-E" data-cat="E">
+        <div class="q-card-head"><span class="q-num">Q26</span><span class="q-std">KPI</span></div>
+        <p class="q-text">Əmək haqqı / faktiki iş günü əmsalını (gündəlik məhsuldarlıq proxy) vəzifə kateqoriyası üzrə hesabla və azalan qaydada sırala.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Əmək haqqı / faktiki iş günü əmsalını (gündəlik məhsuldarlıq proxy) vəzifə kateqoriyası üzrə hesabla və azalan qaydada sırala.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-F" id="cat-F" data-cat="F">
+    <div class="cat-header">
+      <div class="cat-letter">F</div>
+      <div class="cat-title">Maliyyə hesabatları üçün analitika</div>
+      <div class="cat-meta">6 sual · IAS 1 · IAS 19</div>
+    </div>
+    <p class="cat-desc">Personnel cost klassifikasiyası, cash flow proqnozu, accrued liabilities, materiality threshold və cost center analizi. Statutory financial reporting tələbləri.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q27</span><span class="q-std">IAS 1.99</span></div>
+        <p class="q-text">Personnel cost klassifikasiyası — direct labor (istehsal, sahə işçiləri) və indirect labor (idarəetmə, dəstək) xərclərinin ayrılması və hər birinin ümumidə payı.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Personnel cost klassifikasiyası — direct labor (istehsal, sahə işçiləri) və indirect labor (idarəetmə, dəstək) xərclərinin ayrılması və hər birinin ümumidə payı.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q28</span><span class="q-std">IAS 7.10</span></div>
+        <p class="q-text">Cari ayın əmək haqqı cash outflow proqnozunu hazırla — ödəmə tarixləri (1-15, 16-30) üzrə paylanma və hər tarixdə ödəniləcək məbləğ.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cari ayın əmək haqqı cash outflow proqnozunu hazırla — ödəmə tarixləri (1-15, 16-30) üzrə paylanma və hər tarixdə ödəniləcək məbləğ.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q29</span><span class="q-std">IAS 19.13</span></div>
+        <p class="q-text">Accrued vacation liability hesabla — qazanılmış, lakin istifadə edilməmiş məzuniyyət günlərinin pul dəyəri (gündəlik orta əmək haqqı × istifadə edilməmiş günlər).</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Accrued vacation liability hesabla — qazanılmış, lakin istifadə edilməmiş məzuniyyət günlərinin pul dəyəri (gündəlik orta əmək haqqı × istifadə edilməmiş günlər).">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q30</span><span class="q-std">IAS 1.38</span></div>
+        <p class="q-text">Son 3 ayın əmək haqqı və işçi sayını eyni cədvəldə göstər — Restated comparatives formatında (ay, işçi sayı, ümumi gross, orta əmək haqqı).</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Son 3 ayın əmək haqqı və işçi sayını eyni cədvəldə göstər — Restated comparatives formatında (ay, işçi sayı, ümumi gross, orta əmək haqqı).">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q31</span><span class="q-std">Cost Center</span></div>
+        <p class="q-text">Cost center analizi — iş yerinin tipinə (mərkəz, filial, sahə) görə əmək haqqı xərclərinin paylanmasını və hər birində orta əmək haqqını göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Cost center analizi — iş yerinin tipinə (mərkəz, filial, sahə) görə əmək haqqı xərclərinin paylanmasını və hər birində orta əmək haqqını göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-F" data-cat="F">
+        <div class="q-card-head"><span class="q-num">Q32</span><span class="q-std">IAS 1.7</span></div>
+        <p class="q-text">Materiality threshold üçün — ümumi əmək haqqı xərclərinin 5%-dən artıq olan vəzifə kateqoriyalarını göstər və hər birinin xərcdəki payını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Materiality threshold üçün — ümumi əmək haqqı xərclərinin 5%-dən artıq olan vəzifə kateqoriyalarını göstər və hər birinin xərcdəki payını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-G" id="cat-G" data-cat="G">
+    <div class="cat-header">
+      <div class="cat-letter">G</div>
+      <div class="cat-title">ESG və açıqlama göstəriciləri</div>
+      <div class="cat-meta">4 sual · IFRS S1/S2</div>
+    </div>
+    <p class="cat-desc">Sustainability disclosure göstəriciləri — gender pay gap, diversity ratio, living wage compliance, workforce stability. IFRS S1 (General Disclosures) və ESG reporting frameworks (GRI 405, SASB).</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-G" data-cat="G">
+        <div class="q-card-head"><span class="q-num">Q33</span><span class="q-std">GRI 405-2</span></div>
+        <p class="q-text">Gender pay gap analizi — eyni vəzifə kateqoriyasında kişi və qadın işçilərin orta əmək haqqı arasındakı faiz fərqi (gender pay gap %).</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Gender pay gap analizi — eyni vəzifə kateqoriyasında kişi və qadın işçilərin orta əmək haqqı arasındakı faiz fərqi (gender pay gap %).">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-G" data-cat="G">
+        <div class="q-card-head"><span class="q-num">Q34</span><span class="q-std">GRI 405-1</span></div>
+        <p class="q-text">Diversity ratio — hər vəzifə kateqoriyasında qadın işçi faizini göstər və ümumi işçi sayında qadın payını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Diversity ratio — hər vəzifə kateqoriyasında qadın işçi faizini göstər və ümumi işçi sayında qadın payını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-G" data-cat="G">
+        <div class="q-card-head"><span class="q-num">Q35</span><span class="q-std">SASB HC</span></div>
+        <p class="q-text">Living wage compliance — minimum əmək haqqı alan işçilərin dövlət minimumundan (400 AZN) nə qədər yuxarı olduğunu və ən az fərqlə işləyən top 20 işçini göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Living wage compliance — minimum əmək haqqı alan işçilərin dövlət minimumundan (400 AZN) nə qədər yuxarı olduğunu və ən az fərqlə işləyən top 20 işçini göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-G" data-cat="G">
+        <div class="q-card-head"><span class="q-num">Q36</span><span class="q-std">GRI 401-1</span></div>
+        <p class="q-text">Workforce stability — son 12 ayda işçi tərkibinin dəyişmə əmsalını hesabla (turnover rate %) və yaş qrupları üzrə paylanmasını göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Workforce stability — son 12 ayda işçi tərkibinin dəyişmə əmsalını hesabla (turnover rate %) və yaş qrupları üzrə paylanmasını göstər.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="cat-section cat-H" id="cat-H" data-cat="H">
+    <div class="cat-header">
+      <div class="cat-letter">H</div>
+      <div class="cat-title">Risk və uyğunluq (audit indicators)</div>
+      <div class="cat-meta">4 sual · ISA 240</div>
+    </div>
+    <p class="cat-desc">İnternal control aşkarlama, anomaliya identifikasiyası, müqavilə uyğunluğu, outlier analizi və turnover risk göstəriciləri. ISA 240 (Auditor's Responsibilities Relating to Fraud) və internal audit best practices.</p>
+    <div class="q-grid">
+
+      <article class="q-card cat-H" data-cat="H">
+        <div class="q-card-head"><span class="q-num">Q37</span><span class="q-std">ISA 240</span></div>
+        <p class="q-text">Anomaliya aşkarlama — eyni vəzifə kateqoriyasında olub, lakin vəzifə kateqoriyasının orta əmək haqqından 2σ-dan kənar (yüksək) olan işçiləri göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Anomaliya aşkarlama — eyni vəzifə kateqoriyasında olub, lakin vəzifə kateqoriyasının orta əmək haqqından 2σ-dan kənar (yüksək) olan işçiləri göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-H" data-cat="H">
+        <div class="q-card-head"><span class="q-num">Q38</span><span class="q-std">Compliance</span></div>
+        <p class="q-text">Müqavilə uyğunluğu — müqavilə bitmə tarixi növbəti 90 gün ərzində olan işçiləri vəzifə, iş yeri və müqavilə tarixi ilə göstər.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Müqavilə uyğunluğu — müqavilə bitmə tarixi növbəti 90 gün ərzində olan işçiləri vəzifə, iş yeri və müqavilə tarixi ilə göstər.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-H" data-cat="H">
+        <div class="q-card-head"><span class="q-num">Q39</span><span class="q-std">Audit Flag</span></div>
+        <p class="q-text">Eyni FİN nömrəsi ilə həm əsas, həm də əlavə iş yerində işləyən işçiləri göstər və hər birində iş saatları və ümumi gross əmək haqqını hesabla.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Eyni FİN nömrəsi ilə həm əsas, həm də əlavə iş yerində işləyən işçiləri göstər və hər birində iş saatları və ümumi gross əmək haqqını hesabla.">📋 Kopyala</button></div>
+      </article>
+
+      <article class="q-card cat-H" data-cat="H">
+        <div class="q-card-head"><span class="q-num">Q40</span><span class="q-std">Turnover Risk</span></div>
+        <p class="q-text">Son 3 ayda işdən çıxan işçilərin sayı, orta staj müddəti, çıxma səbəbinin paylanması və əvəzləmə xərclərinin orta hesablanması.</p>
+        <div class="q-actions"><button class="btn-copy" data-text="Son 3 ayda işdən çıxan işçilərin sayı, orta staj müddəti, çıxma səbəbinin paylanması və əvəzləmə xərclərinin orta hesablanması.">📋 Kopyala</button></div>
+      </article>
+
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p><strong>TTM_TAM Online_Agent</strong> — 40 Demo Sualı</p>
+  <p style="margin-top:8px">Beynəlxalq Mühasibatlıq Standartları: IAS 1, IAS 7, IAS 8, IAS 12, IAS 19, IAS 34</p>
+  <p>Sustainability Frameworks: IFRS S1, IFRS S2, GRI 401, GRI 405, SASB HC</p>
+  <p style="margin-top:14px;font-size:0.78rem">Müəllif: Tariyel Talibov · ARTI · 12 May 2026</p>
+</footer>
+
+<script>
+  document.querySelectorAll('.btn-copy').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-text');
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (err) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      const original = btn.innerHTML;
+      btn.innerHTML = '✓ Kopyalandı';
+      btn.classList.add('copied');
+      setTimeout(() => {
+        btn.innerHTML = original;
+        btn.classList.remove('copied');
+      }, 1500);
+    });
+  });
+
+  document.querySelectorAll('.pill').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      const cat = pill.getAttribute('data-cat');
+      document.querySelectorAll('.cat-section').forEach(section => {
+        const sectionCat = section.getAttribute('data-cat');
+        if (cat === 'all' || sectionCat === cat) {
+          section.classList.remove('hidden');
+        } else {
+          section.classList.add('hidden');
+        }
+      });
+      if (cat !== 'all') {
+        const target = document.getElementById('cat-' + cat);
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      } else {
+        window.scrollTo({top: 0, behavior: 'smooth'});
+      }
+    });
+  });
+</script>
+
+</body>
+</html>

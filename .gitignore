@@ -1,102 +1,40 @@
-# ════════════════════════════════════════
-# TTM_Claude_1 — .gitignore
-# ════════════════════════════════════════
-
-# ── macOS ──
+﻿# Operating system
 .DS_Store
-*.DS_Store
-**/.DS_Store
+Thumbs.db
 
-# ── Sensitive (API açarları!) ──
-.env
-**/.env
-.env.local
-.env.production
-!.env.example
-!**/.env.example
-!templates/*.env.example
-
-# ── R ──
+# R
 .Rhistory
 .RData
-.Ruserdata
-*.Rcheck/
 .Rproj.user/
+*.Rproj.user
+.Rapp.history
 
-# ── Python ──
-__pycache__/
-**/__pycache__/
-*.pyc
-*.pyo
-*.egg-info/
-.pytest_cache/
-venv/
-.venv/
-build/
-dist/
+# Environment & secrets
+.env
+*.env.local
 
-# ── Node.js (BÖYÜK — 200+ MB!) ──
-node_modules/
-**/node_modules/
-npm-debug.log*
-yarn-error.log*
-yarn.lock
-.npm/
+# Backup files
+app_KOHNE_*.R
+*.broken_*
+db.R.broken*
 
-# ── Logs ──
-logs/
-**/logs/
+# Local backup folders
+_backup_*/
+Online_Agent/R/_backup_*/
+Offline_Agent/R/_backup_*/
+
+# Logs & temp
 *.log
+*.tmp
+~$*
 
-# ── Data (yaradılır, böyükdür) ──
-data/clean/
-data/raw/
-data/exports/
-**/data/clean/
-**/data/raw/
-**/data/exports/
-
-# ── Şəxsi məlumat — Excel fayllar ──
-Excel_Fayllar/Yanvar/
-Excel_Fayllar/Fevral/
-Excel_Fayllar/Mart/
-Excel_Fayllar/Aprel/
-Excel_Fayllar/May/
-Excel_Fayllar/İyun/
-Excel_Fayllar/İyul/
-Excel_Fayllar/Avqust/
-Excel_Fayllar/Sentyabr/
-Excel_Fayllar/Oktyabr/
-Excel_Fayllar/Noyabr/
-Excel_Fayllar/Dekabr/
-**/data/input/2026_*/
-**/data/input/2027_*/
-TTM_TAM_Claude/data/input/
-
-# ── Ham Excel (root-da gəzən şablonlar) ──
-/*.xlsx
-
-# ── Hesabatlar output (yaradılır) ──
-Hesabatlar/output/
-
-# ── PostgreSQL dump ──
-*.dump
-*.sql.gz
-
-# ── Backups ──
-*.bak
-*.backup_*
-*~
-.swp
-.swo
-
-# ── IDE ──
+# IDE
 .vscode/
 .idea/
 
-# ── Claude Code (local) ──
-.claude/local/
-.claude/cache/
-
-# ── Local backups (TTM_Backup_YYYYMMDD_HHMMSS) ──
-TTM_Backup_*/
+# Output files (avtomatik yaranan)
+Excel_Fayllar/*.xlsx
+Hesabatlar/*.docx
+Hesabatlar/*.pdf
+!Excel_Fayllar/.gitkeep
+!Hesabatlar/.gitkeep

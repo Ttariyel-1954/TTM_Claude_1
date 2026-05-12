@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTM_TAM • Quraşdırma və İstifadə Dərsi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EF;
+    --bg-alt:#F4EEE2;
+    --paper:#FFFCF6;
+    --ink:#1F2433;
+    --ink-soft:#5A6175;
+    --line:#D9CFB9;
+    --line-soft:#E9DFCB;
+    --accent:#C04A22;
+    --accent-deep:#8C2F12;
+    --blue:#355789;
+    --green:#2D7A3F;
+    --yellow:#E0A52F;
+    --red:#B23226;
+    --code-bg:#1E2330;
+    --code-ink:#E8E2D4;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',-apple-system,'Segoe UI',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.65;
+    font-size:16px;
+  }
+
+  /* ─── Header ─── */
+  .hero{
+    background:linear-gradient(180deg,#F4EEE2 0%,#FAF6EF 100%);
+    border-bottom:1px solid var(--line);
+    padding:80px 0 60px;
+    text-align:center;
+  }
+  .hero-inner{max-width:880px;margin:0 auto;padding:0 32px}
+  .hero-eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--accent);
+    margin-bottom:24px;
+    font-weight:600;
+  }
+  .hero h1{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;
+    font-size:clamp(2.2rem,5vw,3.6rem);
+    line-height:1.1;
+    letter-spacing:-0.02em;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+  .hero-sub{
+    font-family:'Newsreader',Georgia,serif;
+    font-style:italic;
+    font-size:1.25rem;
+    color:var(--ink-soft);
+    max-width:680px;
+    margin:0 auto 36px;
+    line-height:1.5;
+  }
+  .hero-meta{
+    display:flex;justify-content:center;gap:48px;
+    padding-top:32px;border-top:1px solid var(--line);
+    margin-top:36px;flex-wrap:wrap;
+  }
+  .hero-meta div{text-align:center}
+  .hero-meta .label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:6px;
+  }
+  .hero-meta .value{
+    font-family:'Newsreader',Georgia,serif;
+    font-size:1.05rem;color:var(--ink);
+  }
+
+  /* ─── Layout ─── */
+  .container{max-width:1280px;margin:0 auto;padding:0 32px;display:grid;grid-template-columns:260px 1fr;gap:64px}
+  @media(max-width:1024px){.container{grid-template-columns:1fr;gap:0}.toc{display:none}}
+
+  /* ─── TOC ─── */
+  .toc{
+    position:sticky;top:32px;align-self:start;
+    padding-top:64px;font-size:0.88rem;
+    max-height:calc(100vh - 64px);overflow-y:auto;
+  }
+  .toc-title{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:18px;padding-bottom:12px;
+    border-bottom:1px solid var(--line);
+  }
+  .toc a{
+    display:block;padding:8px 0;color:var(--ink-soft);
+    text-decoration:none;border-left:2px solid transparent;
+    padding-left:14px;margin-left:-14px;transition:all 0.15s;
+  }
+  .toc a:hover{color:var(--accent);border-left-color:var(--accent)}
+  .toc a .n{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--accent);font-size:0.75rem;margin-right:10px;
+  }
+  .toc a .t{font-size:0.55rem;color:var(--ink-soft);margin-left:6px}
+
+  /* ─── Main content ─── */
+  main{padding:64px 0 120px;max-width:760px}
+  section{margin-bottom:88px;scroll-margin-top:32px}
+  .sec-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.8rem;letter-spacing:0.18em;
+    color:var(--accent);font-weight:600;margin-bottom:8px;
+    text-transform:uppercase;
+  }
+  .sec-num .badge{
+    display:inline-block;width:36px;height:36px;
+    border:2px solid var(--accent);border-radius:50%;
+    text-align:center;line-height:32px;
+    font-size:0.85rem;margin-right:14px;color:var(--accent);
+  }
+  h2{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;font-size:2.1rem;line-height:1.15;
+    letter-spacing:-0.015em;margin:8px 0 24px;
+  }
+  h3{
+    font-family:'Newsreader',Georgia,serif;
+    font-weight:500;font-size:1.4rem;margin:36px 0 14px;
+    color:var(--ink);
+  }
+  h4{
+    font-family:'Inter',sans-serif;
+    font-weight:600;font-size:1rem;margin:24px 0 10px;
+    color:var(--accent-deep);
+  }
+  p{margin-bottom:14px;color:#2A2F3F}
+  ul,ol{margin:14px 0 16px 22px}
+  li{margin-bottom:6px}
+
+  strong{color:var(--ink);font-weight:600}
+  em{font-style:italic;color:var(--accent-deep)}
+  code:not(pre code){
+    background:var(--bg-alt);
+    padding:1px 7px;border-radius:4px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.86em;color:var(--accent-deep);
+    border:1px solid var(--line-soft);
+  }
+
+  /* ─── Code blocks ─── */
+  .code-block{
+    margin:18px 0;background:var(--code-bg);
+    border-radius:8px;overflow:hidden;
+    box-shadow:0 4px 24px rgba(30,35,48,0.12);
+  }
+  .code-head{
+    display:flex;align-items:center;justify-content:space-between;
+    background:#161A24;padding:10px 18px;
+    border-bottom:1px solid #2A3040;
+  }
+  .code-head .lbl{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
+    color:#8B92A7;
+  }
+  .code-head .lbl::before{content:'▸ ';color:var(--accent)}
+  .copy-btn{
+    background:transparent;border:1px solid #3A4258;
+    color:#A8AFC2;font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;padding:4px 12px;border-radius:4px;
+    cursor:pointer;transition:all 0.15s;
+  }
+  .copy-btn:hover{background:#2A3040;color:#E8E2D4}
+  pre{
+    margin:0;padding:18px;overflow-x:auto;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.82rem;line-height:1.7;
+    color:var(--code-ink);
+  }
+  pre .cmt{color:#7B8290;font-style:italic}
+  pre .kw{color:#F0A45D}
+  pre .str{color:#9BCD8C}
+  pre .var{color:#7DB8E8}
+
+  /* ─── Callouts ─── */
+  .callout{
+    border-left:3px solid;
+    padding:18px 22px;margin:20px 0;border-radius:0 6px 6px 0;
+    background:var(--paper);
+  }
+  .callout.info{border-color:var(--blue);background:#EAF1FB}
+  .callout.warn{border-color:var(--yellow);background:#FFF8E5}
+  .callout.danger{border-color:var(--red);background:#FBEEEC}
+  .callout.success{border-color:var(--green);background:#E9F5EC}
+  .callout .ico{
+    display:inline-block;font-weight:700;margin-right:8px;
+  }
+  .callout h4{margin-top:0;margin-bottom:8px;color:inherit}
+
+  /* ─── Tables ─── */
+  table{
+    width:100%;border-collapse:collapse;margin:18px 0;
+    font-size:0.92rem;background:var(--paper);
+    border:1px solid var(--line);border-radius:6px;overflow:hidden;
+  }
+  th{
+    background:var(--bg-alt);
+    font-family:'Inter',sans-serif;font-weight:600;
+    text-align:left;padding:12px 16px;font-size:0.82rem;
+    text-transform:uppercase;letter-spacing:0.05em;
+    color:var(--ink-soft);border-bottom:2px solid var(--line);
+  }
+  td{padding:12px 16px;border-bottom:1px solid var(--line-soft)}
+  tr:last-child td{border-bottom:none}
+
+  /* ─── Step list ─── */
+  .step{
+    display:flex;gap:18px;margin:18px 0;
+    padding:16px;background:var(--paper);
+    border:1px solid var(--line-soft);border-radius:6px;
+  }
+  .step-n{
+    flex:0 0 36px;height:36px;
+    background:var(--accent);color:white;
+    border-radius:50%;text-align:center;line-height:36px;
+    font-family:'JetBrains Mono',monospace;font-weight:600;
+    font-size:0.95rem;
+  }
+  .step-body{flex:1}
+  .step-body strong{display:block;margin-bottom:4px;font-size:0.95rem}
+
+  /* ─── TOC contents in hero ─── */
+  .lesson-outline{
+    max-width:760px;margin:48px auto 0;
+    display:grid;grid-template-columns:repeat(2,1fr);
+    gap:14px;
+  }
+  @media(max-width:640px){.lesson-outline{grid-template-columns:1fr}}
+  .lesson-outline-item{
+    background:var(--paper);border:1px solid var(--line-soft);
+    border-radius:6px;padding:14px 18px;
+    display:flex;justify-content:space-between;align-items:center;
+    font-size:0.92rem;
+  }
+  .lesson-outline-item .title{font-weight:500}
+  .lesson-outline-item .time{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.72rem;color:var(--ink-soft);
+  }
+
+  /* ─── New: RStudio specific styling ─── */
+  .rstudio-flow{
+    background:linear-gradient(135deg,#F4EEE2 0%,#FAF6EF 100%);
+    border:2px solid var(--accent);border-radius:10px;
+    padding:24px 28px;margin:20px 0;
+  }
+  .rstudio-flow .flow-title{
+    font-family:'Newsreader',Georgia,serif;
+    font-style:italic;font-size:1.15rem;color:var(--accent-deep);
+    margin-bottom:14px;
+  }
+  .keyboard-shortcut{
+    display:inline-block;background:white;border:1px solid var(--line);
+    border-bottom-width:2px;border-radius:4px;
+    padding:2px 8px;font-family:'JetBrains Mono',monospace;
+    font-size:0.82em;color:var(--ink);font-weight:500;
+  }
+
+  /* ─── Footer ─── */
+  footer{
+    background:var(--bg-alt);border-top:1px solid var(--line);
+    padding:48px 32px;text-align:center;
+    color:var(--ink-soft);font-size:0.88rem;
+  }
+  footer strong{color:var(--ink);font-weight:600}
+  footer a{color:var(--accent);text-decoration:none}
+
+  /* ─── Section dividers ─── */
+  .sec-divider{
+    text-align:center;margin:60px 0;
+    color:var(--line);font-size:1.5rem;letter-spacing:1em;
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow">TTM_TAM • Tam Quraşdırma Bələdçisi</div>
+    <h1>Quraşdırma və <em>İstifadə Dərsi</em></h1>
+    <p class="hero-sub">Sıfırdan tam mənimsəməyə qədər — Windows üçün addım-addım təlimat. Universal AI Analitik Agent sisteminin yeni Windows kompüterində quraşdırılması və hər gün istifadəsi. Heç bir əvvəlki təcrübə tələb olunmur.</p>
+
+    <div class="hero-meta">
+      <div>
+        <div class="label">Versiya</div>
+        <div class="value">2.0 — RStudio</div>
+      </div>
+      <div>
+        <div class="label">Tarix</div>
+        <div class="value">12 May 2026</div>
+      </div>
+      <div>
+        <div class="label">Müəllif</div>
+        <div class="value">Tariyel Talibov · ARTI</div>
+      </div>
+      <div>
+        <div class="label">Stack</div>
+        <div class="value">R + RStudio · PostgreSQL · Claude</div>
+      </div>
+    </div>
+
+    <div class="lesson-outline">
+      <a href="#s00" class="lesson-outline-item"><span class="title">00 — TTM_TAM təqdimat</span><span class="time">10 dəq</span></a>
+      <a href="#s01" class="lesson-outline-item"><span class="title">01 — Proqramların quraşdırılması</span><span class="time">35 dəq</span></a>
+      <a href="#s02" class="lesson-outline-item"><span class="title">02 — PowerShell əsasları</span><span class="time">15 dəq</span></a>
+      <a href="#s03" class="lesson-outline-item"><span class="title">03 — Layihəni klone</span><span class="time">10 dəq</span></a>
+      <a href="#s04" class="lesson-outline-item"><span class="title">04 — Bazanı qurma</span><span class="time">15 dəq</span></a>
+      <a href="#s05" class="lesson-outline-item"><span class="title">05 — .env faylları</span><span class="time">15 dəq</span></a>
+      <a href="#s06" class="lesson-outline-item"><span class="title">06 — R və Node paketləri</span><span class="time">20 dəq</span></a>
+      <a href="#s07" class="lesson-outline-item"><span class="title">07 — Offline_Agent başlat</span><span class="time">5 dəq</span></a>
+      <a href="#s08" class="lesson-outline-item"><span class="title">08 — Online_Agent başlat</span><span class="time">5 dəq</span></a>
+      <a href="#s09" class="lesson-outline-item"><span class="title">09 — Brauzerdə istifadə</span><span class="time">20 dəq</span></a>
+      <a href="#s10" class="lesson-outline-item"><span class="title">10 — Gündəlik rutin</span><span class="time">3 dəq</span></a>
+      <a href="#s11" class="lesson-outline-item"><span class="title">11 — FAQ və problemlər</span><span class="time">10 dəq</span></a>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+  <nav class="toc">
+    <div class="toc-title">Mündəricat</div>
+    <a href="#s00"><span class="n">00</span>Başlanğıc</a>
+    <a href="#s01"><span class="n">01</span>Hazırlıq</a>
+    <a href="#s02"><span class="n">02</span>Terminal</a>
+    <a href="#s03"><span class="n">03</span>Klone</a>
+    <a href="#s04"><span class="n">04</span>Baza</a>
+    <a href="#s05"><span class="n">05</span>Konfiqurasiya</a>
+    <a href="#s06"><span class="n">06</span>Asılılıqlar</a>
+    <a href="#s07"><span class="n">07</span>Offline başlat</a>
+    <a href="#s08"><span class="n">08</span>Online başlat</a>
+    <a href="#s09"><span class="n">09</span>İstifadə</a>
+    <a href="#s10"><span class="n">10</span>Rutin</a>
+    <a href="#s11"><span class="n">11</span>FAQ</a>
+    <a href="#s12"><span class="n">12</span>Yedək</a>
+  </nav>
+
+  <main>
+
+    <!-- ════════ SECTION 00 ════════ -->
+    <section id="s00">
+      <div class="sec-num"><span class="badge">00</span>Başlanğıc</div>
+      <h2>TTM_TAM nədir? — Layihənin təqdimatı</h2>
+
+      <p><strong>TTM_TAM</strong> (Təmir-Tikinti Müəssisəsi — Tam Analitik Modul) Təmir-Tikinti İdarəsinin əmək haqqı, personal və müqavilə məlumatlarını analiz edən universal AI agent sistemidir. Sistem <strong>PostgreSQL bazası</strong>ndakı 30+ min qeydi vizual cədvəl, qrafik və əmsallar şəklində təqdim edir, eyni zamanda <strong>Claude AI</strong> ilə təbii dildə soruşmağa imkan verir.</p>
+
+      <h3>Sistemin iki əsas komponenti</h3>
+
+      <h4>1. Offline_Agent (Port 4570) — Hazır sorğular paneli</h4>
+      <p>58 ədəd əvvəldən hazırlanmış sorğunu istifadə edən vizual interfeys. İnternet bağlantısı tələb etmir. 5 kateqoriyaya bölünüb:</p>
+      <ul>
+        <li>💰 <strong>Maliyyə</strong> (20 sorğu) — Əmək haqqı statistikası, vergi hesabı, ödəmə təfərrüatları</li>
+        <li>👥 <strong>HR</strong> (10 sorğu) — İşçi profili, müqavilə tarixi, kateqoriya analizi</li>
+        <li>🕐 <strong>Tabel</strong> (10 sorğu) — İş günləri, qaim/qiyabi, məzuniyyət təfərrüatları</li>
+        <li>⚖️ <strong>Az qanunvericilik</strong> (8 sorğu) — DSMF, vergi forma 102, dövlət hesabatları</li>
+        <li>👨‍💼 <strong>Klient sualları</strong> (10 sorğu) — Bank hesabları, qadın işçilər, kart paylanması</li>
+      </ul>
+
+      <h4>2. Online_Agent (Port 4571) — Claude AI ilə canlı soruşma</h4>
+      <p>Azərbaycan dilində sual qoyub Claude AI-dan SQL sorğusu yaradıb cavab almaq imkanı verən tətbiq. İnternet bağlantısı və Anthropic API açarı tələb edir.</p>
+
+      <div class="callout success">
+        <h4>🎯 Bu dərsin məqsədi</h4>
+        Sıfırdan başlayıb, yeni Windows kompüterində 2-3 saat ərzində tam işləyən sistem əldə etmək. Hər addım izah olunub. Hər PowerShell əmri kopyalanmaq üçün hazırdır.
+      </div>
+
+      <h3>Texniki tələblər</h3>
+      <table>
+        <thead><tr><th>Komponent</th><th>Minimum</th><th>Tövsiyə</th></tr></thead>
+        <tbody>
+          <tr><td>OS</td><td>Windows 10</td><td>Windows 11</td></tr>
+          <tr><td>RAM</td><td>4 GB</td><td>8 GB və ya çox</td></tr>
+          <tr><td>Disk boş yeri</td><td>2 GB</td><td>5 GB</td></tr>
+          <tr><td>İnternet</td><td>İlk quraşdırma və Online_Agent üçün lazımdır</td><td>Daimi əlaqə</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ════════ SECTION 01 ════════ -->
+    <section id="s01">
+      <div class="sec-num"><span class="badge">01</span>Hazırlıq</div>
+      <h2>Lazımi proqramların quraşdırılması</h2>
+
+      <p>Sistem <strong>5 ədəd əsas proqramdan</strong> asılıdır. Bunların hamısı pulsuz, açıq mənbədir. Hər birini ardıcıl quraşdırırıq.</p>
+
+      <table>
+        <thead><tr><th>#</th><th>Proqram</th><th>Niyə lazımdır</th><th>Versiya</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Git</td><td>GitHub-dan layihəni endirmək və yenilənmələri almaq üçün</td><td>2.50+</td></tr>
+          <tr><td>2</td><td>R</td><td>Shiny tətbiqləri R proqramlama dilində yazılıb</td><td>4.4+</td></tr>
+          <tr><td>3</td><td><strong>RStudio Desktop</strong></td><td><strong>Tətbiqləri açıb işə salmaq üçün vizual mühit</strong></td><td><strong>Ən son</strong></td></tr>
+          <tr><td>4</td><td>Node.js</td><td>Backend (Express) və frontend (React) üçün</td><td>20 LTS</td></tr>
+          <tr><td>5</td><td>PostgreSQL</td><td>Bütün verilər bu bazada saxlanılır</td><td>17</td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.1 — Git quraşdırma</h3>
+      <div class="callout info">
+        <strong>Git nədir?</strong> Git proqram kodunun versiyalarını idarə edən sistemdir. Sənin layihən GitHub-da saxlanılır və hər yerdə (Mac, Windows, başqa kompüter) eyni kodu almaq üçün git əmrindən istifadə edirik.
+      </div>
+
+      <div class="step"><div class="step-n">1</div><div class="step-body"><strong>Brauzerdə bu linki aç:</strong> <code>https://git-scm.com/download/win</code></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><strong>"Click here to download"</strong> düyməsinə bas. <code>Git-2.x.x-64-bit.exe</code> faylı endiriləcək.</div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body">Endirilmiş faylı <strong>iki dəfə klik</strong> edib aç. Hər ekranda "Next" bas (default parametrlər ən yaxşıdır). Sonda "Install" → gözlə → "Finish".</div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body"><strong>Yoxla.</strong> Windows menyusu → "PowerShell" axtar → aç:
+        <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('git --version');this.textContent='✓'">Kopyala</button></div><pre>git --version</pre></div>
+        Çıxış olmalıdır: <code>git version 2.50.0.windows.1</code> və ya yaxın bir versiya.
+      </div></div>
+
+      <h3>1.2 — R quraşdırma</h3>
+      <div class="callout info">
+        <strong>R nədir?</strong> R — statistika və data analizi üçün hazırlanmış proqramlaşdırma dili. Bizim Shiny tətbiqləri (Offline_Agent, Online_Agent) bu dildə yazılıb.
+      </div>
+
+      <div class="step"><div class="step-n">1</div><div class="step-body"><code>https://cran.r-project.org/bin/windows/base/</code> aç</div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><strong>"Download R-4.4.x for Windows"</strong> linkinə bas</div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body">Faylı iki dəfə klik. Dil → <strong>English</strong>. Hər addımda → <strong>Next</strong> → sonda <strong>Install</strong> → <strong>Finish</strong></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body">Yoxla:
+        <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('Rscript --version');this.textContent='✓'">Kopyala</button></div><pre>Rscript --version</pre></div>
+        Çıxış: <code>Rscript (R) version 4.4.3</code>
+      </div></div>
+
+      <h3 style="color:var(--accent-deep)">1.3 — RStudio Desktop quraşdırma ⭐</h3>
+      <div class="callout success">
+        <strong>RStudio nədir və niyə lazımdır?</strong> RStudio — R üçün ən populyar inkişaf mühitidir (IDE). Bizim tətbiqləri (Offline və Online app.R) RStudio-da <strong>"▶ Run App" düyməsinə basaraq</strong> birbaşa açacayıq. Terminal yazılarına ehtiyac qalmayacaq. Bu yanaşma yeni klientlər üçün dəfələrlə asandır.
+      </div>
+
+      <div class="step"><div class="step-n">1</div><div class="step-body">Brauzerdə aç: <code>https://posit.co/download/rstudio-desktop/</code></div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body">Səhifədə <strong>"DOWNLOAD RSTUDIO DESKTOP FOR WINDOWS"</strong> yaşıl düyməsinə bas. <code>RStudio-2024.xx.x-xxx.exe</code> endiriləcək.</div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body">Faylı iki dəfə klik. Hər addımda <strong>Next</strong> → sonda <strong>Install</strong> → <strong>Finish</strong></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body">Yoxla. Windows menyusu → <strong>"RStudio"</strong> yaz → açılış ekranı görünməlidir. R-i avtomatik tapacaq.</div></div>
+
+      <h3>1.4 — Node.js quraşdırma</h3>
+      <div class="callout info">
+        <strong>Node.js nədir?</strong> JavaScript-i serverdə işlətməyə imkan verən platforma. Bizim TTM_TAM_Claude tətbiqinin backend və frontend hissəsi Node.js-ə ehtiyac duyur.
+      </div>
+
+      <div class="step"><div class="step-n">1</div><div class="step-body"><code>https://nodejs.org/</code> aç</div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body"><strong>"LTS"</strong> yaşıl düyməsinə bas</div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body"><code>node-v20.x.x-x64.msi</code> endirilir. İki dəfə klik. <strong>Next</strong> → <strong>I accept</strong> → <strong>Next</strong> → <strong>Install</strong> → <strong>Finish</strong></div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body">Yoxla (<strong>yeni PowerShell pəncərəsi aç!</strong>):
+        <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('node --version\nnpm --version');this.textContent='✓'">Kopyala</button></div><pre>node --version
+npm --version</pre></div>
+      </div></div>
+
+      <h3>1.5 — PostgreSQL quraşdırma</h3>
+      <div class="callout info">
+        <strong>PostgreSQL nədir?</strong> Açıq mənbəli professional relyasiya bazası sistemidir. 3,392 işçi, 13,219 əmək haqqı və s. burada saxlanılır.
+      </div>
+
+      <div class="callout danger">
+        <h4>⚠ ÇOX VACİB: Parolu yaddaşda saxla!</h4>
+        PostgreSQL quraşdırarkən təyin etdiyin parol sistemə yeganə açar olacaq. Tövsiyə edilən parol: <code>TTM2026</code>
+      </div>
+
+      <div class="step"><div class="step-n">1</div><div class="step-body"><code>https://www.postgresql.org/download/windows/</code> aç → "Download the installer" → PostgreSQL 17.x Windows x86-64 endirin</div></div>
+      <div class="step"><div class="step-n">2</div><div class="step-body">Quraşdırma:
+        <ul>
+          <li><strong>Next</strong> → default qovluq</li>
+          <li>Komponentlər: hamısı seçili (Server, pgAdmin 4, Stack Builder, Command Line Tools)</li>
+          <li>Data Directory: default</li>
+          <li>🔑 <strong>Parol:</strong> <code>TTM2026</code></li>
+          <li>Port: 5432</li>
+          <li>Locale: Default</li>
+          <li><strong>Install</strong> → gözlə</li>
+          <li>Stack Builder → <strong>Cancel</strong></li>
+        </ul>
+      </div></div>
+      <div class="step"><div class="step-n">3</div><div class="step-body">PATH-a əlavə et (PowerShell):
+        <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('[Environment]::SetEnvironmentVariable(&quot;Path&quot;, $env:Path + &quot;;C:\\Program Files\\PostgreSQL\\17\\bin&quot;, [EnvironmentVariableTarget]::User)');this.textContent='✓'">Kopyala</button></div><pre>[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files\PostgreSQL\17\bin", [EnvironmentVariableTarget]::User)</pre></div>
+        PowerShell-i bağla və yenidən aç.
+      </div></div>
+      <div class="step"><div class="step-n">4</div><div class="step-body">Yoxla:
+        <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('psql --version');this.textContent='✓'">Kopyala</button></div><pre>psql --version</pre></div>
+        Çıxış: <code>psql (PostgreSQL) 17.x</code>
+      </div></div>
+
+      <div class="callout success">
+        <h4>✓ 1-ci bölmə tamamlandı!</h4>
+        Sənin Windows-da indi 5 əsas proqram var: <strong>Git, R, RStudio, Node.js, PostgreSQL</strong>. Növbəti bölmədə terminal əsaslarını öyrənirik.
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 02 ════════ -->
+    <section id="s02">
+      <div class="sec-num"><span class="badge">02</span>Terminal</div>
+      <h2>PowerShell — terminal əsasları</h2>
+
+      <p><strong>PowerShell</strong> — Windows-un güclü terminal proqramıdır. Quraşdırma və konfiqurasiya üçün PowerShell-dən istifadə edirik. Tətbiqi <strong>işə salmaq</strong> üçün isə RStudio-dan istifadə edəcəyik.</p>
+
+      <h3>2.1 — PowerShell necə açılır?</h3>
+      <ul>
+        <li><strong>Üsul 1 (Tövsiyə):</strong> Windows menyusu → "PowerShell" yaz → "Windows PowerShell" aç</li>
+        <li><strong>Üsul 2:</strong> <span class="keyboard-shortcut">Win</span> + <span class="keyboard-shortcut">X</span> → menyudan "Windows PowerShell" seç</li>
+        <li><strong>Üsul 3 (Administrator):</strong> Yuxarıdakı üsulda sağ klik → "Run as Administrator"</li>
+      </ul>
+
+      <h3>2.2 — Əsas əmrlər</h3>
+      <table>
+        <thead><tr><th>Əmr</th><th>İzah</th><th>Nümunə</th></tr></thead>
+        <tbody>
+          <tr><td><code>cd</code></td><td>Qovluğu dəyişdir</td><td><code>cd C:\Users\User\Desktop</code></td></tr>
+          <tr><td><code>pwd</code></td><td>Hazırkı qovluq</td><td><code>pwd</code></td></tr>
+          <tr><td><code>ls</code></td><td>Qovluqdakı fayllar</td><td><code>ls</code></td></tr>
+          <tr><td><code>Get-Content</code></td><td>Faylın məzmunu</td><td><code>Get-Content .env</code></td></tr>
+          <tr><td><code>Remove-Item</code></td><td>Fayl/qovluq sil</td><td><code>Remove-Item test.txt</code></td></tr>
+          <tr><td><code>Test-Path</code></td><td>Mövcuddur?</td><td><code>Test-Path C:\Users</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.3 — Xüsusi dəyişənlər</h3>
+      <table>
+        <thead><tr><th>Simvol</th><th>Mənası</th></tr></thead>
+        <tbody>
+          <tr><td><code>$env:USERPROFILE</code></td><td>İstifadəçi qovluğu, məs. <code>C:\Users\User</code></td></tr>
+          <tr><td><code>$env:USERNAME</code></td><td>İstifadəçi adı</td></tr>
+          <tr><td><code>$HOME</code></td><td>İstifadəçi qovluğu (qısa forma)</td></tr>
+          <tr><td><code>$pwd</code></td><td>Hazırkı qovluq</td></tr>
+        </tbody>
+      </table>
+
+      <div class="callout warn">
+        <h4>⚠ Yapışdırma qaydaları</h4>
+        Birdən çox sətirli əmri yapışdırarkən hamısı bir blokda yapışdırılmalıdır. Sonunda Enter bas. Xəta görsən, dərhal mənə göndər, davam etmə.
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 03 ════════ -->
+    <section id="s03">
+      <div class="sec-num"><span class="badge">03</span>Klone</div>
+      <h2>Layihəni GitHub-dan endirmə</h2>
+
+      <p>İndi <strong>TTM_Claude_1</strong> layihəsini GitHub-dan <strong>Desktop</strong>-a klone edirik.</p>
+
+      <h3>3.1 — Köhnə qovluğu sil (əgər varsa)</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('Test-Path &quot;$HOME\\Desktop\\TTM_Claude_1&quot;');this.textContent='✓'">Kopyala</button></div><pre>Test-Path "$HOME\Desktop\TTM_Claude_1"</pre></div>
+
+      <p><strong>True</strong> çıxırsa, sil:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('Remove-Item -Path &quot;$HOME\\Desktop\\TTM_Claude_1&quot; -Recurse -Force');this.textContent='✓'">Kopyala</button></div><pre>Remove-Item -Path "$HOME\Desktop\TTM_Claude_1" -Recurse -Force</pre></div>
+
+      <h3>3.2 — GitHub-dan klone et</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('cd $HOME\\Desktop\ngit clone https://github.com/Ttariyel-1954/TTM_Claude_1.git');this.textContent='✓'">Kopyala</button></div><pre>cd $HOME\Desktop
+git clone https://github.com/Ttariyel-1954/TTM_Claude_1.git</pre></div>
+
+      <p>Çıxış:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">Nəticə</span></div><pre>Cloning into 'TTM_Claude_1'...
+remote: Enumerating objects: 162, done.
+remote: Total 162 (delta 0)
+Receiving objects: 100% (162/162), 1.09 MiB | 1.71 MiB/s, done.</pre></div>
+
+      <h3>3.3 — Layihəni yoxla</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('cd $HOME\\Desktop\\TTM_Claude_1\nGet-ChildItem | Select-Object Name | Format-Table');this.textContent='✓'">Kopyala</button></div><pre>cd $HOME\Desktop\TTM_Claude_1
+Get-ChildItem | Select-Object Name | Format-Table</pre></div>
+      <p>Qovluqlar: <code>docs</code>, <code>Excel_Fayllar</code>, <code>Hesabatlar</code>, <code>Offline_Agent</code>, <code>Online_Agent</code>, <code>scripts</code>, <code>start</code>, <code>templates</code>, <code>TTM_TAM_Claude</code>, <code>web</code></p>
+    </section>
+
+    <!-- ════════ SECTION 04 ════════ -->
+    <section id="s04">
+      <div class="sec-num"><span class="badge">04</span>Verilənlər bazası</div>
+      <h2>PostgreSQL bazasını qurma</h2>
+
+      <h3>4.1 — Bazanı yarat</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('psql -U postgres -c &quot;CREATE DATABASE \\&quot;TTM_TAM_Claude\\&quot; WITH ENCODING=\\&quot;UTF8\\&quot;;&quot;');this.textContent='✓'">Kopyala</button></div><pre>psql -U postgres -c "CREATE DATABASE \"TTM_TAM_Claude\" WITH ENCODING='UTF8';"</pre></div>
+      <p>Parol: <code>TTM2026</code>. Uğurlu çıxış: <code>CREATE DATABASE</code></p>
+
+      <h3>4.2 — Bazaya veri import et</h3>
+      <p>Əgər <code>TTM_TAM_Claude_dump.sql</code> faylın varsa:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('psql -U postgres -d TTM_TAM_Claude -f &quot;$HOME\\Desktop\\TTM_TAM_Claude_dump.sql&quot;');this.textContent='✓'">Kopyala</button></div><pre>psql -U postgres -d TTM_TAM_Claude -f "$HOME\Desktop\TTM_TAM_Claude_dump.sql"</pre></div>
+      <p>Bu <strong>2-5 dəqiqə</strong> çəkər.</p>
+
+      <h3>4.3 — Bazanı yoxla</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('psql -U postgres -d TTM_TAM_Claude -c &quot;SELECT \\&quot;period.donem\\&quot; AS jedvel, COUNT(*) FROM period.donem UNION ALL SELECT \\&quot;hr.iscci\\&quot;, COUNT(*) FROM hr.iscci UNION ALL SELECT \\&quot;payroll.emek_haqqi\\&quot;, COUNT(*) FROM payroll.emek_haqqi;&quot;');this.textContent='✓'">Kopyala</button></div><pre>psql -U postgres -d TTM_TAM_Claude -c "SELECT 'period.donem' AS jedvel, COUNT(*) FROM period.donem UNION ALL SELECT 'hr.iscci', COUNT(*) FROM hr.iscci UNION ALL SELECT 'payroll.emek_haqqi', COUNT(*) FROM payroll.emek_haqqi;"</pre></div>
+
+      <div class="code-block"><div class="code-head"><span class="lbl">Nəticə</span></div><pre>       jedvel       |  say
+--------------------+-------
+ period.donem       |     5
+ hr.iscci           |  3392
+ payroll.emek_haqqi | 13219</pre></div>
+
+      <div class="callout success">
+        <h4>✓ Baza hazırdır!</h4>
+        3,392 işçi, 13,219 əmək haqqı qeydi, 5 dövr (Yanvar - May 2026).
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 05 ════════ -->
+    <section id="s05">
+      <div class="sec-num"><span class="badge">05</span>Konfiqurasiya</div>
+      <h2>.env fayllarının yaradılması</h2>
+
+      <p><code>.env</code> faylları — mühit dəyişənlərini saxlayır (parol, API açar, port). Bu fayllar <strong>GitHub-da yox</strong>, çünki məxfi məlumat saxlayırlar.</p>
+
+      <div class="callout warn">
+        <strong>BOM problemi:</strong> PowerShell-in standart <code>Out-File -Encoding utf8</code> faylın başına gizli simvol əlavə edir (BOM). R bu simvolu oxuya bilmir. Buna görə <code>[System.IO.File]::WriteAllText</code> .NET üsulundan istifadə edirik — BOM olmadan yazır.
+      </div>
+
+      <h3>5.1 — Offline_Agent\.env</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('env-offline').textContent.trim());this.textContent='✓'">Kopyala</button></div><pre id="env-offline">cd $HOME\Desktop\TTM_Claude_1
+
+$envOffline = @'
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=TTM_TAM_Claude
+DB_USER=postgres
+DB_PASSWORD=TTM2026
+APP_PORT=4570
+APP_TIMEZONE=Asia/Baku
+'@
+
+[System.IO.File]::WriteAllText("$pwd\Offline_Agent\.env", $envOffline, [System.Text.UTF8Encoding]::new($false))
+Write-Host "OK: Offline_Agent\.env yaradildi" -ForegroundColor Green</pre></div>
+
+      <h3>5.2 — Online_Agent\.env</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('env-online').textContent.trim());this.textContent='✓'">Kopyala</button></div><pre id="env-online">$envOnline = @'
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=TTM_TAM_Claude
+DB_USER=postgres
+DB_PASSWORD=TTM2026
+ANTHROPIC_API_KEY=BURAYA_API_KEY_YAZ
+ANTHROPIC_MODEL=claude-sonnet-4-5
+APP_PORT=4571
+APP_TIMEZONE=Asia/Baku
+'@
+
+[System.IO.File]::WriteAllText("$pwd\Online_Agent\.env", $envOnline, [System.Text.UTF8Encoding]::new($false))
+Write-Host "OK: Online_Agent\.env yaradildi - API key elave et!" -ForegroundColor Yellow</pre></div>
+
+      <h3>5.3 — API key əlavə et</h3>
+      <p>API key: <code>https://console.anthropic.com/settings/keys</code></p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('apikey').textContent.trim());this.textContent='✓'">Kopyala</button></div><pre id="apikey">$apiKey = "sk-ant-api03-..."
+$path = "$HOME\Desktop\TTM_Claude_1\Online_Agent\.env"
+
+if ($apiKey.Length -lt 30) {
+    Write-Host "XETA: API key duzgun deyil" -ForegroundColor Red
+} else {
+    $content = Get-Content $path -Raw
+    $content = $content -replace "BURAYA_API_KEY_YAZ", $apiKey
+    [System.IO.File]::WriteAllText($path, $content, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "OK: API key elave olundu" -ForegroundColor Green
+}</pre></div>
+
+      <h3>5.4 — BOM yoxlanışı</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>@("Offline_Agent\.env", "Online_Agent\.env") | ForEach-Object {
+    $bytes = [System.IO.File]::ReadAllBytes("$pwd\$_")[0..2]
+    $hex = ($bytes | ForEach-Object { "{0:X2}" -f $_ }) -join " "
+    if ($hex -match "^EF BB BF") {
+        Write-Host "XETA: $_ BOM-lu" -ForegroundColor Red
+    } else {
+        Write-Host "OK: $_" -ForegroundColor Green
+    }
+}</pre></div>
+    </section>
+
+    <!-- ════════ SECTION 06 ════════ -->
+    <section id="s06">
+      <div class="sec-num"><span class="badge">06</span>Asılılıqlar</div>
+      <h2>R və Node.js paketlərinin quraşdırılması</h2>
+
+      <h3>6.1 — R paketləri (10-15 dəq)</h3>
+      <p>Bu addımı atlayara da bilərsiniz — yeni <code>app.R</code> fayllarımız <strong>çatışmayan paketləri özü avtomatik yükləyir</strong>. Amma bir dəfədə hamısını qurmaq daha sürətlidir:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText(document.getElementById('r-pkg').textContent.trim());this.textContent='✓'">Kopyala</button></div><pre id="r-pkg">cd $HOME\Desktop\TTM_Claude_1
+
+$pkgInstall = @'
+pkgs <- c(
+  "shiny", "bslib", "DT", "plotly",
+  "DBI", "RPostgres",
+  "htmltools", "openxlsx",
+  "httr2", "jsonlite", "commonmark",
+  "future", "promises", "ipc",
+  "rstudioapi"
+)
+missing <- pkgs[!pkgs %in% installed.packages()[,"Package"]]
+if (length(missing) > 0) {
+  install.packages(missing, repos = "https://cloud.r-project.org")
+} else cat("Butun paketler qurasdirilib\n")
+'@
+
+[System.IO.File]::WriteAllText("$pwd\install_r_pkgs.R", $pkgInstall, [System.Text.UTF8Encoding]::new($false))
+Rscript install_r_pkgs.R</pre></div>
+
+      <h3>6.2 — Node.js paketləri</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell — backend</span></div><pre>cd $HOME\Desktop\TTM_Claude_1\TTM_TAM_Claude\backend
+npm install --no-audit --no-fund</pre></div>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell — frontend</span></div><pre>cd $HOME\Desktop\TTM_Claude_1\TTM_TAM_Claude\frontend
+npm install --no-audit --no-fund</pre></div>
+    </section>
+
+    <div class="sec-divider">· · ·</div>
+
+    <!-- ════════ SECTION 07 — REWRITTEN ════════ -->
+    <section id="s07">
+      <div class="sec-num"><span class="badge">07</span>Başlatma — Offline</div>
+      <h2>Offline_Agent — RStudio ilə açılış</h2>
+
+      <p><strong>Offline_Agent</strong> — 58 hazır sorğu paneli. İnternet tələb etmir. <strong>PowerShell yazılarına ehtiyac yoxdur</strong> — sadəcə RStudio-da <code>app.R</code> faylını açıb düyməyə basacayıq.</p>
+
+      <div class="rstudio-flow">
+        <div class="flow-title">RStudio ilə Offline_Agent — 4 sadə addım</div>
+
+        <div class="step"><div class="step-n">1</div><div class="step-body">
+          <strong>RStudio-nu aç</strong><br>
+          Windows menyusu → <strong>"RStudio"</strong> yaz → açılış (Enter)
+        </div></div>
+
+        <div class="step"><div class="step-n">2</div><div class="step-body">
+          <strong>app.R faylını aç</strong><br>
+          Yuxarı menyu: <strong>File → Open File...</strong> (və ya <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">O</span>)<br>
+          Bu yola get və <code>app.R</code>-ı seç:
+          <div class="code-block" style="margin-top:8px"><div class="code-head"><span class="lbl">Yol</span></div><pre>C:\Users\User\Desktop\TTM_Claude_1\Offline_Agent\app.R</pre></div>
+        </div></div>
+
+        <div class="step"><div class="step-n">3</div><div class="step-body">
+          <strong>▶ Run App düyməsinə bas</strong><br>
+          Editorun (kod görünən pəncərənin) <strong>sağ-yuxarısında</strong> yaşıl üçbucaqlı düymə var: <strong>▶ Run App ▾</strong><br>
+          Düymənin yanındakı kiçik ▾ oxuna basıb <strong>"Run External"</strong> seçin (brauzerdə açılsın).<br>
+          Sonra <strong>▶ Run App</strong>-a bas.
+        </div></div>
+
+        <div class="step"><div class="step-n">4</div><div class="step-body">
+          <strong>Gözlə — brauzer öz-özünə açılacaq</strong><br>
+          İlk dəfə paketlər yüklənəcəkdir (5-10 dəq). RStudio console-da görəcəksən:
+          <div class="code-block" style="margin-top:8px"><div class="code-head"><span class="lbl">RStudio Console</span></div><pre>📂 Tətbiq qovluğu: C:/Users/User/Desktop/TTM_Claude_1/Offline_Agent
+✓ .env faylı oxundu
+✓ 12 modul yükləndi
+Listening on http://127.0.0.1:4570</pre></div>
+          Brauzer öz-özünə açılır: <code>http://127.0.0.1:4570</code>
+        </div></div>
+      </div>
+
+      <div class="callout warn">
+        <h4>⚠ RStudio pəncərəsini BAĞLAMA!</h4>
+        Shiny server RStudio-nun içində işləyir. Pəncərə bağlanarsa, tətbiq də dayanar. Sadəcə <strong>minimize</strong> edə bilərsən və brauzerdə işləməyə davam et.
+      </div>
+
+      <div class="callout info">
+        <h4>💡 RStudio-da ilk dəfə açılanda</h4>
+        Aşağıdakı sual çıxa bilər:<br>
+        <em>"This appears to be a Shiny application. Would you like to open it in the Shiny App window?"</em><br>
+        <strong>Cavab:</strong> Yes → <strong>"Run External"</strong> seç (brauzerdə açılması üçün, RStudio-nun daxili pəncərəsi yerinə).
+      </div>
+
+      <div class="callout success">
+        <h4>✓ Offline_Agent işləyir</h4>
+        Brauzerdə <code>http://127.0.0.1:4570</code> — TTM_TAM analitik göstəricilər paneli açılıb. KPI kartları (5 dövr, 3,392 işçi, 13,219 əmək haqqı qeydi) görünməlidir. Sol panelda 58 sorğu seçimi var.
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 08 — REWRITTEN ════════ -->
+    <section id="s08">
+      <div class="sec-num"><span class="badge">08</span>Başlatma — Online</div>
+      <h2>Online_Agent — Claude AI ilə canlı sual</h2>
+
+      <p><strong>Online_Agent</strong> — Claude AI ilə canlı sual-cavab paneli. İnternet və API açar lazımdır. Açılış üsulu Offline ilə eynidir — sadəcə fərqli <code>app.R</code> faylı.</p>
+
+      <div class="callout warn">
+        <strong>Vacib:</strong> Offline_Agent-i <strong>bağlamadan</strong> Online_Agent-i açırıq — eyni anda hər ikisi işləməlidir. Bunun üçün RStudio-da <strong>yeni R seansı</strong> açacayıq.
+      </div>
+
+      <div class="rstudio-flow">
+        <div class="flow-title">Online_Agent açılışı — yeni RStudio seansı</div>
+
+        <div class="step"><div class="step-n">1</div><div class="step-body">
+          <strong>Yeni RStudio seansı aç</strong><br>
+          RStudio-nun üst menyusundan: <strong>File → New Session...</strong><br>
+          Açılan dialoq pəncərəsində <strong>"Start"</strong> düyməsinə bas. Yeni RStudio pəncərəsi açılacaq.<br>
+          <em>(Köhnə RStudio pəncərəsi — Offline_Agent-li — minimize olur, bağlanmır)</em>
+        </div></div>
+
+        <div class="step"><div class="step-n">2</div><div class="step-body">
+          <strong>Online_Agent\app.R faylını aç</strong><br>
+          Yeni pəncərədə: <strong>File → Open File...</strong> (<span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">O</span>)
+          <div class="code-block" style="margin-top:8px"><div class="code-head"><span class="lbl">Yol</span></div><pre>C:\Users\User\Desktop\TTM_Claude_1\Online_Agent\app.R</pre></div>
+        </div></div>
+
+        <div class="step"><div class="step-n">3</div><div class="step-body">
+          <strong>▶ Run App düyməsinə bas</strong><br>
+          Editorun sağ-yuxarısında: <strong>▶ Run App</strong>
+        </div></div>
+
+        <div class="step"><div class="step-n">4</div><div class="step-body">
+          <strong>Brauzer öz-özünə açılır</strong><br>
+          RStudio Console-da:
+          <div class="code-block" style="margin-top:8px"><div class="code-head"><span class="lbl">RStudio Console</span></div><pre>📂 Tətbiq qovluğu: C:/Users/User/Desktop/TTM_Claude_1/Online_Agent
+✓ .env faylı oxundu
+✓ 8 modul yükləndi
+Listening on http://127.0.0.1:4571</pre></div>
+          Brauzer açılır: <code>http://127.0.0.1:4571</code>
+        </div></div>
+      </div>
+
+      <div class="callout success">
+        <h4>✓ İndi 2 tətbiqin var!</h4>
+        İki brauzer tabı (və ya iki ayrı brauzer pəncərəsi):<br>
+        📊 <code>http://127.0.0.1:4570</code> — <strong>Offline_Agent</strong> (hazır sorğular)<br>
+        🤖 <code>http://127.0.0.1:4571</code> — <strong>Online_Agent</strong> (Claude AI)<br><br>
+        Və 2 RStudio pəncərəsi minimize olub işləyir.
+      </div>
+
+      <div class="callout danger">
+        <h4>⚠ API açarı yoxdursa</h4>
+        Online_Agent açılır, amma sual göndərdikdə xəta verir: <em>"401 Unauthorized"</em>.<br>
+        Həll: Bölmə 5.3-ə qayıd, <code>Online_Agent\.env</code> faylına real API açarını yaz.
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 09 ════════ -->
+    <section id="s09">
+      <div class="sec-num"><span class="badge">09</span>İstifadə</div>
+      <h2>Brauzerdə tətbiqdən istifadə — Detallı tur</h2>
+
+      <h3>9.1 — Offline_Agent interfeysi</h3>
+      <p>Brauzerdə <code>http://127.0.0.1:4570</code> açıldıqda görəcəksən:</p>
+
+      <h4>Yuxarıda — Başlıq və KPI kartları</h4>
+      <ul>
+        <li>Başlıq: "TTM_TAM analitik göstəricilər"</li>
+        <li>5 KPI kartı: <strong>DÖVR</strong> (5), <strong>İŞÇİ</strong> (3,392), <strong>MÜQAVİLƏ</strong> (14,605), <strong>ƏH QEYDİ</strong> (13,219), <strong>TABEL QEYDİ</strong> (13,264)</li>
+        <li>Status: "TTM_TAM_Claude · qoşulu" (yaşıl)</li>
+      </ul>
+
+      <h4>Sol panel — Sorğu seçimi</h4>
+      <ul>
+        <li>💰 Maliyyə (20 sorğu) — Q01-Q20</li>
+        <li>👥 HR (10 sorğu) — Q21-Q30</li>
+        <li>🕐 Tabel (10 sorğu) — Q31-Q40</li>
+        <li>⚖️ Az qanunvericilik (8 sorğu)</li>
+        <li>👨‍💼 Klient sualları (10 sorğu) — Q41-Q50</li>
+      </ul>
+
+      <h4>Mərkəz — 3 tab</h4>
+      <ul>
+        <li>📋 <strong>Cədvəl</strong> — sətir-sütun şəklində nəticə</li>
+        <li>📈 <strong>Qrafik</strong> — pie, bar, histogram</li>
+        <li>💻 <strong>SQL</strong> — arxa-planda işləyən kod</li>
+      </ul>
+
+      <h4>Yükləmə düymələri (hər sorğu üçün 3)</h4>
+      <ul>
+        <li>🟢 <strong>Excel (.xlsx)</strong></li>
+        <li>🔵 <strong>CSV</strong></li>
+        <li>⚫ <strong>TSV</strong> (Excel-ə yapışdırmaq üçün)</li>
+      </ul>
+
+      <h3>9.2 — Nümunə: Q41 işə salmaq</h3>
+      <ol>
+        <li>Sol paneldə <strong>"Klient sualları"</strong> bölməsinə klik</li>
+        <li>Açılan siyahıdan <strong>"Q41 — İş yeri tipi üzrə işçi sayı"</strong> seç</li>
+        <li>Mərkəzdə cədvəl görünər: <em>Əsas — 2,158, Əlavə — 1,170</em></li>
+        <li><strong>📈 Qrafik</strong> tabına bas — pie chart görəcəksən</li>
+        <li><strong>💻 SQL</strong> tabına bas — sorğunun kodunu gör</li>
+        <li>🟢 <strong>Excel</strong> düyməsinə bas — .xlsx faylı yüklə</li>
+      </ol>
+
+      <h3>9.3 — Online_Agent interfeysi</h3>
+      <p>Brauzerdə <code>http://127.0.0.1:4571</code> açıldıqda:</p>
+      <ul>
+        <li><strong>Yuxarıda:</strong> sahə "Sualınızı yazın..."</li>
+        <li><strong>Aşağıda:</strong> hazır sorğular siyahısı</li>
+        <li><strong>Sağ tərəfdə:</strong> cost (xərc) göstəricisi</li>
+      </ul>
+
+      <h4>Necə istifadə etmək?</h4>
+      <ol>
+        <li>Sual yaz: <em>"Aprel 2026 ayında neçə qadın işçi var?"</em></li>
+        <li><span class="keyboard-shortcut">Enter</span> bas və ya <strong>"Soruş"</strong> düyməsi</li>
+        <li>Claude AI:
+          <ul>
+            <li>Sualı oxuyur</li>
+            <li>Uyğun SQL yaradır</li>
+            <li>SQL təhlükəsizlik filterindən keçir (yalnız SELECT)</li>
+            <li>Bazada işlədilir</li>
+            <li>Nəticə cədvəl və izahla təqdim olunur</li>
+          </ul>
+        </li>
+        <li>Sağda cost görünür (məsələn $0.003)</li>
+      </ol>
+    </section>
+
+    <!-- ════════ SECTION 10 — REWRITTEN ════════ -->
+    <section id="s10">
+      <div class="sec-num"><span class="badge">10</span>Rutin</div>
+      <h2>Hər gün başlatma rutini</h2>
+
+      <p>Layihə bir dəfə quraşdırıldıqdan sonra hər səhər kompüter açıldıqda sadəcə <strong>RStudio-da iki seans</strong> açıb hər birində <strong>▶ Run App</strong> düyməsinə basırsan. Heç bir PowerShell yazısı yoxdur.</p>
+
+      <h3>10.1 — PostgreSQL yoxlanışı (yalnız ehtiyat üçün)</h3>
+      <p>PostgreSQL Windows başlayanda avtomatik açılır. Əgər tətbiq <em>"Bağlantı yoxdur"</em> göstərirsə:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span><button class="copy-btn" onclick="navigator.clipboard.writeText('Get-Service -Name &quot;postgresql*&quot;');this.textContent='✓'">Kopyala</button></div><pre>Get-Service -Name "postgresql*"</pre></div>
+      <p><strong>Status: Running</strong> olmalıdır. <code>Stopped</code>-dirsə:</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>Start-Service -Name "postgresql-x64-17"</pre></div>
+
+      <h3>10.2 — Tətbiqləri başlat</h3>
+
+      <div class="rstudio-flow">
+        <div class="flow-title">Gündəlik 3 sadə addım</div>
+
+        <div class="step"><div class="step-n">1</div><div class="step-body">
+          <strong>RStudio-nu aç</strong><br>
+          Windows menyusu → <strong>"RStudio"</strong> → Enter
+        </div></div>
+
+        <div class="step"><div class="step-n">2</div><div class="step-body">
+          <strong>Offline_Agent\app.R-i aç və işə sal</strong><br>
+          <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">O</span> → <code>...\Offline_Agent\app.R</code> seç<br>
+          Sağ-yuxarıda: <strong>▶ Run App</strong><br>
+          Brauzer açılır — <code>http://127.0.0.1:4570</code>
+        </div></div>
+
+        <div class="step"><div class="step-n">3</div><div class="step-body">
+          <strong>Yeni seansda Online_Agent\app.R-i aç və işə sal</strong><br>
+          RStudio menyu: <strong>File → New Session...</strong> → <strong>Start</strong><br>
+          Yeni pəncərədə: <span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">O</span> → <code>...\Online_Agent\app.R</code> seç<br>
+          Sağ-yuxarıda: <strong>▶ Run App</strong><br>
+          Brauzer açılır — <code>http://127.0.0.1:4571</code>
+        </div></div>
+      </div>
+
+      <h3>10.3 — Brauzerdə yer ayır</h3>
+      <p>Brauzerin tab-larını saxla:</p>
+      <ul>
+        <li>📊 <code>http://127.0.0.1:4570</code> — Offline</li>
+        <li>🤖 <code>http://127.0.0.1:4571</code> — Online</li>
+      </ul>
+      <p>İki brauzer tabını <strong>bookmark</strong> edə bilərsən (<span class="keyboard-shortcut">Ctrl</span> + <span class="keyboard-shortcut">D</span>) ki, hər səhər tez açıla bilsin.</p>
+
+      <h3>10.4 — İşi bitirdikdə bağlamaq</h3>
+      <ol>
+        <li>Brauzerdəki tabları bağla</li>
+        <li>Hər iki RStudio pəncərəsinə qayıt</li>
+        <li>RStudio Console-un yuxarısında <strong>qırmızı dayan düyməsi</strong> (⏹) var — bas</li>
+        <li>İndi RStudio pəncərələrini bağla (saxlama soruşsa <strong>"Don't Save"</strong>)</li>
+      </ol>
+
+      <div class="callout success">
+        <h4>💡 Tövsiyə</h4>
+        Adətən RStudio-nu bağlamağa ehtiyac yoxdur. Sadəcə RStudio pəncərələrini <strong>minimize</strong> edirsən. İkinci dəfə açanda fayllar onsuz da açıq qalır — yenidən <strong>▶ Run App</strong> basmaq kifayətdir.
+      </div>
+    </section>
+
+    <!-- ════════ SECTION 11 ════════ -->
+    <section id="s11">
+      <div class="sec-num"><span class="badge">11</span>Dəstək</div>
+      <h2>Problemlər və həlləri (FAQ)</h2>
+
+      <h3>Q1: <code>psql</code> əmri tanınmır</h3>
+      <p><strong>Səbəb:</strong> PostgreSQL PATH-a əlavə olunmayıb.</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>[Environment]::SetEnvironmentVariable("Path", $env:Path + ";C:\Program Files\PostgreSQL\17\bin", [EnvironmentVariableTarget]::User)</pre></div>
+      <p>PowerShell-i bağla və yenidən aç.</p>
+
+      <h3>Q2: "fe_sendauth: no password supplied"</h3>
+      <p><strong>Səbəb:</strong> <code>.env</code> faylı BOM-ludur.</p>
+      <p><strong>Həll:</strong> Bölmə 5.4-də BOM yoxlamasını işə sal. Əgər BOM varsa, bölmə 5-i yenidən et.</p>
+
+      <h3>Q3: RStudio-da "Run App" düyməsi görünmür</h3>
+      <p><strong>Səbəb:</strong> Açılan fayl <code>app.R</code> adlandırılmayıb (məs. <code>app_KOHNE.R</code>).</p>
+      <p><strong>Həll:</strong> RStudio-da yalnız <code>app.R</code>, <code>ui.R</code>, <code>server.R</code> adlı faylları açanda Shiny düyməsi çıxır. Düzgün faylı aç.</p>
+
+      <h3>Q4: "could not find function 'ttm_connect'" (R)</h3>
+      <p><strong>Səbəb:</strong> <code>R/</code> alt-qovluğu tapılmadı. Tətbiq xəta səhifəsi göstərir.</p>
+      <p><strong>Həll:</strong> <code>Get-ChildItem $HOME\Desktop\TTM_Claude_1\Offline_Agent\R</code> ilə R/ qovluğunu yoxla. Boşdursa, GitHub-dan layihəni yenidən klone et.</p>
+
+      <h3>Q5: KPI kartları boş göstərir (0)</h3>
+      <p><strong>Səbəb:</strong> PostgreSQL xidməti dayanıb.</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>Start-Service -Name "postgresql-x64-17"</pre></div>
+
+      <h3>Q6: Port artıq tutulub (Address in use)</h3>
+      <p><strong>Səbəb:</strong> Əvvəlki seans bağlanmayıb.</p>
+      <p><strong>Həll:</strong> RStudio-nu tam bağla (Task Manager-dən <code>rsession.exe</code> proseslərini sonlandır), sonra yenidən aç.</p>
+
+      <h3>Q7: Online_Agent "API error" verir</h3>
+      <p><strong>Səbəb 1:</strong> <code>Online_Agent\.env</code>-də API key səhv yazılıb.</p>
+      <p><strong>Səbəb 2:</strong> İnternet bağlantısı yoxdur.</p>
+      <p><strong>Səbəb 3:</strong> API key tarixi keçib və ya credit qalmayıb.</p>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell — Yoxlama</span></div><pre>Get-Content $HOME\Desktop\TTM_Claude_1\Online_Agent\.env | Select-String "ANTHROPIC_API_KEY"</pre></div>
+      <p>API key <code>sk-ant-api03-...</code> ilə başlamalı və 100+ simvol olmalıdır.</p>
+
+      <h3>Q8: Excel (.xlsx) açılmır</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>Rscript -e "install.packages('openxlsx', repos='https://cloud.r-project.org')"</pre></div>
+    </section>
+
+    <!-- ════════ SECTION 12 ════════ -->
+    <section id="s12">
+      <div class="sec-num"><span class="badge">12</span>Əlavə</div>
+      <h2>Yenilənmələr və yedək</h2>
+
+      <h3>12.1 — GitHub-dan yenilənmə almaq</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>cd $HOME\Desktop\TTM_Claude_1
+git pull origin main</pre></div>
+      <p>Bu əmr <code>.env</code> fayllarını dəyişmir — təhlükəsizdir.</p>
+
+      <h3>12.2 — Bazanın yedəyi</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>$today = Get-Date -Format "yyyyMMdd"
+pg_dump -U postgres -d TTM_TAM_Claude > "$HOME\Desktop\TTM_TAM_Claude_dump_$today.sql"
+Write-Host "OK: yedek yaradildi" -ForegroundColor Green</pre></div>
+
+      <h3>12.3 — Layihənin yedəyi</h3>
+      <div class="code-block"><div class="code-head"><span class="lbl">PowerShell</span></div><pre>$today = Get-Date -Format "yyyyMMdd"
+Compress-Archive -Path $HOME\Desktop\TTM_Claude_1 -DestinationPath "$HOME\Desktop\TTM_Claude_1_backup_$today.zip" -Force</pre></div>
+
+      <div class="callout success" style="margin-top:48px">
+        <h4>✓ Dərs tamamlandı!</h4>
+        Sənin Windows-da indi tam işləyən TTM_TAM sistemi var. <strong>RStudio-da ▶ Run App</strong> ilə hər iki tətbiq açılır. Bütün 58 sorğu, Claude AI, Excel ixrac fəaliyyətdədir.
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  <p><strong>TTM_TAM</strong> — Universal AI Analytical Agent</p>
+  <p>Müəllif: Tariyel Talibov · ARTI · 2026</p>
+  <p>GitHub: <a href="https://github.com/Ttariyel-1954/TTM_Claude_1">github.com/Ttariyel-1954/TTM_Claude_1</a></p>
+  <p style="margin-top:14px;font-size:0.8rem">Stack: R 4.4 + RStudio + PostgreSQL 17 + Claude Sonnet 4.5</p>
+</footer>
+
+</body>
+</html>
